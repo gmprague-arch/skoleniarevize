@@ -6,11 +6,6 @@ const { dark = true } = Astro.props;
 const path = Astro.url.pathname;
 const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-active' : '');
 ---
-<div class="topbar">
-  <div class="container topbar__in">
-    <a href="/e-learning" class="topbar__news"><span class="pulse"></span><strong>Novinka:</strong> online školení startuje v lednu 2027 <Icon name="arrow-right" size={15} /></a>
-  </div>
-</div>
 <header class:list={['site-header', { 'on-dark': dark }]}>
   <div class="container site-header__in">
     <a href="/" class="logo" aria-label="REVIZE KUBÍČEK – úvod">
@@ -35,7 +30,7 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
         </div>
       </div>
       <a href="/osvedceni" class={active('/osvedceni')}>Osvědčení</a>
-      <a href="/e-learning" class={active('/e-learning')}>E‑learning</a>
+      <a href="/e-learning" class={`nav-new ${active('/e-learning')}`} title="Novinka: online školení startuje v lednu 2027">E‑learning <span class="nav-badge">Novinka</span></a>
       <a href="/caste-dotazy" class={active('/caste-dotazy')}>Časté dotazy</a>
       <a href="/kontakt" class={active('/kontakt')}>Kontakt</a>
     </nav>
@@ -54,7 +49,7 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
     {revize.map((r) => <a href={`/revize/${r.slug}`}><Icon name={r.ikona} size={18} />{r.nazev}</a>)}
     <p class="mobile-nav__label">Další</p>
     <a href="/osvedceni"><Icon name="badge-check" size={18} />Osvědčení</a>
-    <a href="/e-learning"><Icon name="laptop" size={18} />E‑learning</a>
+    <a href="/e-learning"><Icon name="laptop" size={18} />E‑learning <span class="nav-badge">Novinka 2027</span></a>
     <a href="/caste-dotazy"><Icon name="file-text" size={18} />Časté dotazy</a>
     <a href="/kontakt"><Icon name="map-pin" size={18} />Kontakt</a>
     <a href="/klientska-zona"><Icon name="user-round" size={18} />Klientská zóna</a>
@@ -66,21 +61,14 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
 </div>
 
 <style is:global>
-  .topbar { background: #060b16; color: #c4cfdf; font-size: .82rem; position: relative; z-index: 60; }
-  .topbar__in { display: flex; justify-content: center; align-items: center; gap: 1rem; min-height: 40px; text-align: center; }
-  .topbar__news { display: inline-flex; align-items: center; gap: .5em; color: #fff; }
-  .topbar__news strong { color: var(--yellow); font-weight: 700; }
-  .topbar__news:hover svg { transform: translateX(3px); }
-  .topbar__news svg { transition: transform .25s; }
   .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 0 rgba(255,198,26,.6); animation: pulse 2s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(255,198,26,0); } 100% { box-shadow: 0 0 0 0 rgba(255,198,26,0); } }
-  .topbar__contacts { display: flex; gap: 1.4rem; align-items: center; }
-  .topbar__contacts a { display: inline-flex; gap: .4em; align-items: center; transition: color .2s; }
-  .topbar__contacts a:hover { color: #fff; }
   .lang { opacity: .7; letter-spacing: .05em; }
   .lang span { opacity: .55; }
-  @media (max-width: 860px) { .topbar__contacts { display: none; } .topbar__in { justify-content: center; } }
 
+  .nav-badge { display: inline-block; margin-left: .15em; padding: .28em .5em; border-radius: 999px; background: var(--yellow); color: var(--ink); font: 800 .62rem/1 var(--font-head); letter-spacing: .04em; text-transform: uppercase; position: relative; top: -.55em; animation: badgeGlow 3s ease-in-out infinite; }
+  @keyframes badgeGlow { 50% { box-shadow: 0 0 0 4px rgba(255,198,26,.18); } }
+  .mobile-nav .nav-badge { top: 0; margin-left: .4em; }
   .site-header { position: sticky; top: 0; z-index: 50; transition: background .35s, box-shadow .35s, backdrop-filter .35s; background: rgba(255,255,255,.86); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); box-shadow: 0 1px 0 var(--line); }
   .site-header.on-dark:not(.is-scrolled) { background: var(--ink); box-shadow: 0 1px 0 var(--line-dark); color: #fff; }
   .site-header.on-dark.is-scrolled { background: rgba(10,17,32,.82); color: #fff; box-shadow: 0 10px 30px -12px rgba(0,0,0,.5); }
@@ -122,7 +110,7 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
     .nav { display: none; }
     .burger { display: block; }
     .site-header__cta { margin-left: auto; }
-    .mobile-nav { display: block; position: fixed; inset: 0; z-index: 45; background: var(--ink); color: #fff; padding-top: 160px; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+    .mobile-nav { display: block; position: fixed; inset: 0; z-index: 45; background: var(--ink); color: #fff; padding-top: 120px; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
     .menu-open .mobile-nav { opacity: 1; visibility: visible; }
     .menu-open { overflow: hidden; }
     .mobile-nav__in { width: min(100% - 2 * var(--gutter), 640px); margin: 0 auto 40px; display: grid; }

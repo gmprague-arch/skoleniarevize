@@ -65,11 +65,11 @@ p { margin: 0 0 1em; }
 .section-head .lead { margin: 0; }
 
 /* Tlačítka */
-.btn { --bg: var(--blue); --fg: #fff; position: relative; display: inline-flex; align-items: center; gap: .6em; padding: .95em 1.45em; border-radius: 999px; background: var(--bg); color: var(--fg); font: 700 .98rem/1 var(--font-head); border: 0; cursor: pointer; overflow: hidden; isolation: isolate; transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s; white-space: nowrap; }
-.btn svg { transition: transform .25s var(--ease); }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--bg) 70%, transparent); }
+.btn { --bg: var(--blue); --fg: #fff; position: relative; display: inline-flex; align-items: center; gap: .6em; padding: .95em 1.45em; border-radius: 999px; background: var(--bg); color: var(--fg); font: 700 .98rem/1 var(--font-head); border: 0; cursor: pointer; overflow: hidden; isolation: isolate; transition: transform .45s var(--ease), box-shadow .45s var(--ease), background .35s; white-space: nowrap; }
+.btn svg { transition: transform .45s var(--ease); }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--bg) 70%, transparent); }
 .btn:hover svg { transform: translateX(3px); }
-.btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); transform: translateX(-120%); transition: transform .7s var(--ease); z-index: -1; }
+.btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,.16) 50%, transparent 75%); transform: translateX(-130%); transition: transform 1.6s cubic-bezier(.25,.6,.3,1); z-index: -1; }
 .btn:hover::after { transform: translateX(120%); }
 .btn--yellow { --bg: var(--yellow); --fg: var(--ink); }
 .btn--ghost { --bg: transparent; --fg: currentColor; box-shadow: inset 0 0 0 1.5px currentColor; }
@@ -132,3 +132,4 @@ select.input { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg
 @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
 .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
 .hero-btns { margin-top: 1.3rem; align-items: center; }
+[data-inquiry] { scroll-margin-top: 120px; }
