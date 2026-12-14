@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { firma, skoleni, revize } from '../data/site';
+import { firma, skoleni, revize, revizeKategorie, skoleniKategorie } from '../data/site';
 interface Props { dark?: boolean }
 const { dark = true } = Astro.props;
 const path = Astro.url.pathname;
@@ -14,47 +14,65 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
     </a>
     <nav class="nav" aria-label="Hlavní navigace">
       <div class="nav__item has-menu">
-        <a href="/skoleni" class={active('/skoleni')}>Školení <Icon name="chevron-down" size={14} /></a>
-        <div class="mega">
-          {skoleni.map((s) => (
-            <a href={`/skoleni/${s.slug}`} class="mega__link"><span class="mega__ico"><Icon name={s.ikona} size={20} /></span><span><strong>{s.nazev}</strong><small>{s.kratce}</small></span></a>
+        <a href="/revize" class={active('/revize')}>Revize <Icon name="chevron-down" size={14} /></a>
+        <div class="mega mega--tree">
+          {revizeKategorie.map((k) => (
+            <div class="mega__col">
+              <a href={`/revize/${k.slug}`} class="mega__head"><span class="mega__ico"><Icon name={k.ikona} size={20} /></span><span><strong>{k.nazev}</strong><small>Zobrazit vše</small></span><Icon name="arrow-right" size={16} class="mega__arr" /></a>
+              <ul>{revize.filter((r) => r.kat === k.slug).map((r) => <li><a href={`/revize/${r.slug}`}>{r.nazev}{r.stav && <em>připravujeme</em>}</a></li>)}</ul>
+            </div>
           ))}
+          <a href="/poptavka?typ=revize" class="mega__cta"><Icon name="clipboard-list" size={18} /> Poskládat poptávku revizí <Icon name="arrow-right" size={16} /></a>
         </div>
       </div>
       <div class="nav__item has-menu">
-        <a href="/revize" class={active('/revize')}>Revize <Icon name="chevron-down" size={14} /></a>
-        <div class="mega mega--sm">
-          {revize.map((r) => (
-            <a href={`/revize/${r.slug}`} class="mega__link"><span class="mega__ico"><Icon name={r.ikona} size={20} /></span><span><strong>{r.nazev}</strong><small>{r.kratce}</small></span></a>
+        <a href="/skoleni" class={active('/skoleni')}>Školení <Icon name="chevron-down" size={14} /></a>
+        <div class="mega mega--tree">
+          {skoleniKategorie.map((k) => (
+            <div class="mega__col">
+              <a href={`/skoleni/${k.slug}`} class="mega__head"><span class="mega__ico"><Icon name={k.ikona} size={20} /></span><span><strong>{k.nazev}</strong><small>Zobrazit vše</small></span><Icon name="arrow-right" size={16} class="mega__arr" /></a>
+              <ul>{skoleni.filter((s) => s.kat === k.slug).map((s) => <li><a href={`/skoleni/${s.slug}`}>{s.nazev}</a></li>)}</ul>
+            </div>
           ))}
+          <a href="/poptavka?typ=skoleni" class="mega__cta"><Icon name="clipboard-list" size={18} /> Poskládat poptávku školení <Icon name="arrow-right" size={16} /></a>
         </div>
       </div>
-      <a href="/osvedceni" class={active('/osvedceni')}>Osvědčení</a>
       <a href="/e-learning" class={`nav-new ${active('/e-learning')}`} title="Novinka: online školení startuje v lednu 2027">E‑learning <span class="nav-badge">Novinka</span></a>
-      <a href="/caste-dotazy" class={active('/caste-dotazy')}>Časté dotazy</a>
+      <a href="/osvedceni" class={active('/osvedceni')}>Osvědčení</a>
+      <a href="/nas-tym" class={active('/nas-tym')}>Náš tým</a>
       <a href="/kontakt" class={active('/kontakt')}>Kontakt</a>
     </nav>
     <div class="site-header__cta">
       <a href="/klientska-zona" class={`btn-portal ${active('/klientska-zona')}`} title="Klientská zóna"><span class="btn-portal__ico"><Icon name="user-round" size={17} /></span><span class="btn-portal__txt">Klientská zóna</span></a>
-      <a href="/poptavka" class="btn btn--yellow btn--sm">Nezávazná poptávka <Icon name="arrow-right" size={16} /></a>
+      <a href="/poptavka" class="cartbtn" data-cart-link aria-label="Moje poptávka"><Icon name="clipboard-list" size={19} /><span class="cartbtn__txt">Poptávka</span><span class="cartbtn__n" data-cart-count hidden>0</span></a>
       <button class="burger" data-menu-toggle aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
     </div>
   </div>
 </header>
 <div class="mobile-nav" aria-label="Mobilní navigace">
   <div class="mobile-nav__in">
-    <p class="mobile-nav__label">Školení</p>
-    {skoleni.map((s) => <a href={`/skoleni/${s.slug}`}><Icon name={s.ikona} size={18} />{s.nazev}</a>)}
-    <p class="mobile-nav__label">Revize</p>
-    {revize.map((r) => <a href={`/revize/${r.slug}`}><Icon name={r.ikona} size={18} />{r.nazev}</a>)}
-    <p class="mobile-nav__label">Další</p>
-    <a href="/osvedceni"><Icon name="badge-check" size={18} />Osvědčení</a>
+    <a href="/poptavka" class="btn btn--yellow mobile-nav__top"><Icon name="clipboard-list" size={18} /> Moje poptávka <span class="cartbtn__n cartbtn__n--in" data-cart-count hidden>0</span></a>
+    <details class="mtree" open>
+      <summary>Revize <Icon name="chevron-down" size={16} /></summary>
+      {revizeKategorie.map((k) => (<>
+        <a href={`/revize/${k.slug}`} class="mtree__k"><Icon name={k.ikona} size={18} />{k.nazev}</a>
+        {revize.filter((r) => r.kat === k.slug).map((r) => <a href={`/revize/${r.slug}`} class="mtree__i">{r.nazev}</a>)}
+      </>))}
+    </details>
+    <details class="mtree">
+      <summary>Školení <Icon name="chevron-down" size={16} /></summary>
+      {skoleniKategorie.map((k) => (<>
+        <a href={`/skoleni/${k.slug}`} class="mtree__k"><Icon name={k.ikona} size={18} />{k.nazev}</a>
+        {skoleni.filter((s) => s.kat === k.slug).map((s) => <a href={`/skoleni/${s.slug}`} class="mtree__i">{s.nazev}</a>)}
+      </>))}
+    </details>
     <a href="/e-learning"><Icon name="laptop" size={18} />E‑learning <span class="nav-badge">Novinka 2027</span></a>
-    <a href="/caste-dotazy"><Icon name="file-text" size={18} />Časté dotazy</a>
+    <a href="/osvedceni"><Icon name="badge-check" size={18} />Osvědčení</a>
+    <a href="/nas-tym"><Icon name="users" size={18} />Náš tým</a>
     <a href="/kontakt"><Icon name="map-pin" size={18} />Kontakt</a>
+    <a href="/caste-dotazy"><Icon name="file-text" size={18} />Časté dotazy</a>
     <a href="/klientska-zona"><Icon name="user-round" size={18} />Klientská zóna</a>
     <div class="mobile-nav__cta">
-      <a href="/poptavka" class="btn btn--yellow">Nezávazná poptávka <Icon name="arrow-right" size={16} /></a>
       <a href={firma.telefonHref} class="btn btn--ghost"><Icon name="phone" size={16} /> {firma.telefon}</a>
     </div>
   </div>
@@ -93,6 +111,36 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
   .mega__link small { display: block; color: var(--muted); font-size: .83rem; line-height: 1.4; font-weight: 400; }
   .mega__ico { width: 40px; height: 40px; flex: none; border-radius: 11px; display: grid; place-items: center; background: var(--blue-soft); color: var(--blue); transition: background .2s, color .2s; }
   .mega__link:hover .mega__ico { background: var(--blue); color: #fff; }
+
+  .mega--tree { width: min(720px, 92vw); grid-template-columns: 1fr 1fr; gap: 6px 10px; padding: 14px; }
+  .mega__col { padding: 4px; }
+  .mega__head { display: flex; gap: .8rem; align-items: center; padding: 12px; border-radius: 14px; background: var(--paper); font-family: var(--font-body); transition: background .2s; }
+  .mega__head:hover { background: var(--blue-soft); }
+  .mega__head strong { display: block; font: 800 1rem/1.2 var(--font-head); }
+  .mega__head small { display: block; color: var(--blue); font-size: .8rem; font-weight: 600; }
+  .mega__head .mega__arr { margin-left: auto; color: var(--blue); }
+  .mega__col ul { list-style: none; margin: 6px 0 0; padding: 0; }
+  .mega__col li a { display: flex; align-items: center; gap: .5rem; padding: .62rem 12px; border-radius: 10px; font: 600 .93rem/1.25 var(--font-body); transition: background .2s, color .2s, padding .25s var(--ease); }
+  .mega__col li a::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #c6d2e2; flex: none; transition: background .2s; }
+  .mega__col li a:hover { background: var(--paper); color: var(--blue); padding-left: 16px; }
+  .mega__col li a:hover::before { background: var(--yellow); }
+  .mega__col em { margin-left: auto; font: 700 .66rem/1 var(--font-head); font-style: normal; text-transform: uppercase; letter-spacing: .05em; padding: .35em .5em; border-radius: 6px; background: #fff3d1; color: #8a6200; }
+  .mega__cta { grid-column: 1 / -1; display: flex; align-items: center; gap: .6rem; justify-content: center; padding: 12px; border-radius: 12px; background: var(--ink); color: #fff; font: 700 .92rem/1 var(--font-head); }
+  .mega__cta:hover { background: var(--blue); }
+  .cartbtn { position: relative; display: inline-flex; align-items: center; gap: .5rem; padding: .72em 1.15em; border-radius: 999px; background: var(--yellow); color: var(--ink); font: 800 .92rem/1 var(--font-head); white-space: nowrap; transition: transform .3s var(--ease), box-shadow .3s; }
+  .cartbtn:hover { transform: translateY(-1px); box-shadow: 0 12px 28px -10px rgba(255,198,26,.7); }
+  .cartbtn__n { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; display: inline-grid; place-items: center; background: var(--ink); color: var(--yellow); font: 800 .78rem/1 var(--font-head); }
+  .cartbtn__n[hidden] { display: none; }
+  .cartbtn.bump { animation: bump .6s var(--ease); }
+  @keyframes bump { 30% { transform: scale(1.14); } 60% { transform: scale(.96); } }
+  .mobile-nav__top { justify-content: center; margin-bottom: .6rem; }
+  .mtree { border-bottom: 1px solid var(--line-dark); }
+  .mtree summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 1rem 0 .8rem; font: 800 1.15rem/1 var(--font-head); color: var(--yellow); }
+  .mtree summary::-webkit-details-marker { display: none; }
+  .mtree[open] summary svg { rotate: 180deg; }
+  .mobile-nav .mtree a.mtree__k { border-bottom: 0; padding-bottom: .3rem; font-weight: 800; }
+  .mobile-nav .mtree a.mtree__i { padding: .45rem 0 .45rem 1.9rem; border-bottom: 0; font: 500 .98rem/1.3 var(--font-body); color: #c9d4e5; }
+  .mtree a.mtree__i:last-child { padding-bottom: 1rem; }
   .site-header__cta { display: flex; align-items: center; gap: .6rem; }
   .btn-portal { display: inline-flex; align-items: center; gap: .55rem; padding: .3rem 1rem .3rem .3rem; border-radius: 999px; font: 700 .9rem/1 var(--font-head); border: 1px solid rgba(127,140,160,.35); transition: border-color .25s, background .25s, color .25s; white-space: nowrap; }
   .btn-portal__ico { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue-2), var(--blue)); color: #fff; box-shadow: 0 6px 16px -6px rgba(27,132,224,.8); }
@@ -120,5 +168,6 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
     .mobile-nav__cta { display: grid; gap: .7rem; margin-top: 2rem; }
     .mobile-nav__cta .btn { justify-content: center; }
   }
-  @media (max-width: 520px) { .site-header__cta .btn { display: none; } .logo img { height: 50px; } }
+  @media (max-width: 520px) { .cartbtn__txt, .site-header__cta .btn-portal { display: none; } .cartbtn { padding: .7em .9em; } .logo img { height: 50px; } .site-header__in { gap: .6rem; } }
+  @media (max-width: 360px) { .logo img { height: 40px; } }
 </style>

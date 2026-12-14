@@ -1,88 +1,51 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { firma, cisla, skoleni, revize, osvedceni, faq, mestaCZ, mestaSK, fotky } from '../data/site';
-const vyhody = [
-  { ikona: 'printer', t: 'Protokol hned na místě', p: 'Revizní zprávu vytisknu u stroje. Technika může pokračovat v práci ještě ten den.' },
-  { ikona: 'zap', t: 'Zdvih i elektro najednou', p: 'Strojní i elektrickou část zreviduji při jedné návštěvě. Žádné shánění druhého technika.' },
-  { ikona: 'bell-ring', t: 'Termíny pohlídám za vás', p: 'Před vypršením revize nebo školení se ozvu sám. Žádná pokuta z inspekce.' },
-  { ikona: 'map-pin', t: 'Přijedu kamkoli v ČR i SR', p: 'Do skladu, do výroby i na stavbu. Školení přímo u vás, bez cestování zaměstnanců.' },
-  { ikona: 'shield-check', t: 'Osvědčení TIČR i TI SR', p: 'Státem ověřená odborná způsobilost pro revize v Česku i na Slovensku.' },
-  { ikona: 'wrench', t: 'Řešení závad, ne jen soupis', p: 'Navrhnu, jak závady opravit, a pomůžu s evidencí celé flotily strojů.' },
-];
+import Tile from '../components/Tile.astro';
+import { firma, cisla, faq, fotky, osvedceni, revize, skoleni } from '../data/site';
 const kroky = [
-  { t: 'Poptávka', p: 'Vyplníte krátký formulář nebo zavoláte. Stačí typ techniky nebo počet lidí.' },
-  { t: 'Nabídka a termín', p: 'Do druhého pracovního dne pošlu cenu a navrhnu termín, který vám nezastaví provoz.' },
-  { t: 'Revize nebo školení u vás', p: 'Přijedu na místo, udělám revizi nebo vyškolím vaše lidi přímo na vaší technice.' },
-  { t: 'Doklady a hlídání lhůt', p: 'Protokol nebo osvědčení dostanete hned. Další termín si zapíšu a ozvu se včas.' },
+  { ikona: 'mouse-pointer-click', t: 'Vyberte službu', p: 'Projděte revize a školení jako katalog. U každé položky zadáte počet strojů nebo lidí.' },
+  { ikona: 'clipboard-list', t: 'Přidejte do poptávky', p: 'Všechno se sbírá do jedné poptávky. Revize i školení můžete spojit do jedné návštěvy.' },
+  { ikona: 'file-text', t: 'Nabídka a termín', p: 'Do druhého pracovního dne pošleme cenu a navrhneme termín, který vám nezastaví provoz.' },
+  { ikona: 'badge-check', t: 'Hotovo u vás', p: 'Přijedeme, uděláme revizi nebo školení a doklady necháme na místě. Další termín pohlídáme.' },
 ];
-const hlavniOsv = osvedceni.slice(0, 4);
+const rychle = [
+  { t: 'Pracovní plošiny', h: '/revize/pracovni-plosiny', i: 'plosina' },
+  { t: 'Nakládací jeřáby', h: '/revize/nakladaci-jeraby', i: 'jerab' },
+  { t: 'Stavební výtahy', h: '/revize/stavebni-vytahy', i: 'vytah' },
+  { t: 'Elektro', h: '/revize/elektricka-zarizeni', i: 'elektro' },
+  { t: 'Školení VZV', h: '/skoleni/obsluha-vzv', i: 'vzv' },
+  { t: 'Práce ve výškách', h: '/skoleni/prace-ve-vyskach', i: 'vysky' },
+  { t: 'BOZP', h: '/skoleni/bozp', i: 'bozp' },
+];
 const pas = [...fotky, ...fotky];
 ---
 <Base title="home">
-  <!-- HERO -->
   <section class="hero">
     <div class="hero__grid" aria-hidden="true"></div>
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="container hero__in">
       <div class="hero__copy">
         <p class="eyebrow" data-reveal>Revize a školení · Česko a Slovensko</p>
-        <h1 data-reveal style="--d:1">Revize a školení, <span class="hl">díky kterým vaše technika jede dál.</span></h1>
-        <p class="lead" data-reveal style="--d:2">Revize plošin, jeřábů, stavebních výtahů a elektro. Školení obsluhy VZV, plošin, práce ve výškách, BOZP a PO. Přijedu k vám a protokol nechám rovnou u stroje.</p>
+        <h1 data-reveal style="--d:1">Revize a školení <span class="hl">objednáte jako v e‑shopu.</span></h1>
+        <p class="lead" data-reveal style="--d:2">Vyberte, co potřebujete, přidejte do poptávky a odešlete. Cenu a termín máte do druhého pracovního dne.</p>
         <div class="btns" data-reveal style="--d:3">
-          <a href="/poptavka?typ=revize" class="btn btn--yellow">Objednat revizi <Icon name="arrow-right" size={18} /></a>
-          <a href="/poptavka?typ=skoleni" class="btn btn--ghost">Zajistit školení <Icon name="arrow-right" size={18} /></a>
+          <a href="/poptavka" class="btn btn--yellow">Poskládat poptávku <Icon name="arrow-right" size={18} /></a>
+          <a href={firma.telefonHref} class="btn btn--ghost"><Icon name="phone" size={18} /> {firma.telefon}</a>
         </div>
-        <ul class="hero__trust" data-reveal style="--d:4">
-          <li><Icon name="badge-check" size={18} /> Osvědčení TIČR a TI SR</li>
-          <li><Icon name="printer" size={18} /> Protokol hned na místě</li>
-          <li><Icon name="map-pin" size={18} /> Celá ČR a SR</li>
-        </ul>
+        <div class="quick" data-reveal style="--d:4">
+          <span class="quick__l">Rychlý výběr:</span>
+          {rychle.map((q) => <a href={q.h}><Icon name={q.i} size={16} />{q.t}</a>)}
+        </div>
       </div>
       <div class="hero__visual" data-reveal="zoom" style="--d:2">
         <div class="hero__photo hero__photo--a"><img src="/img/foto/img_2305-960.webp" alt="Kloubová pracovní plošina" width="565" height="753" fetchpriority="high" /></div>
-        <div class="hero__photo hero__photo--b"><img src="/img/foto/img_2352-480.webp" alt="Závěsná plošina u komína elektrárny" width="480" height="640" /></div>
+        <div class="hero__photo hero__photo--b"><img src="/img/foto/img_2331-480.webp" alt="Závěsná plošina u komína elektrárny" width="480" height="640" /></div>
+        <div class="hero__chip"><Icon name="printer" size={18} /> Protokol hned na místě</div>
       </div>
     </div>
   </section>
 
-  <!-- ROZCESTNÍK -->
-  <section class="section split-sec">
-    <div class="container">
-      <div class="section-head">
-        <div><p class="eyebrow" data-reveal>Co potřebujete?</p><h2 data-reveal style="--d:1">Dvě služby, jeden člověk, kterému můžete zavolat.</h2></div>
-        <p class="lead" data-reveal style="--d:2">Vyberte, jestli potřebujete zrevidovat techniku, nebo proškolit lidi. Často se to dá spojit do jedné návštěvy.</p>
-      </div>
-      <div class="split">
-        <article class="split__panel card card--dark" data-reveal>
-          <div class="split__top">
-            <span class="icon-badge"><Icon name="plosina" size={26} /></span>
-            <span class="tag tag--dark">4 oblasti</span>
-          </div>
-          <h3>Revize technických zařízení</h3>
-          <p>Revize a zkoušky zdvihacích zařízení, plošin, stavebních výtahů, regálových zakladačů a elektro.</p>
-          <ul class="split__list">
-            {revize.map((r) => <li><a href={`/revize/${r.slug}`}><Icon name={r.ikona} size={18} />{r.nazev}<Icon name="arrow-right" size={16} class="arr" /></a></li>)}
-          </ul>
-          <a href="/poptavka?typ=revize" class="btn btn--yellow">Objednat revizi <Icon name="arrow-right" size={18} /></a>
-        </article>
-        <article class="split__panel card" data-reveal style="--d:1">
-          <div class="split__top">
-            <span class="icon-badge"><Icon name="graduation-cap" size={26} /></span>
-            <span class="tag">7 školení</span>
-          </div>
-          <h3>Školení obsluhy a zaměstnanců</h3>
-          <p>Vstupní i opakovací školení přímo ve vašem provozu, na technice, se kterou vaši lidé opravdu pracují.</p>
-          <ul class="split__list">
-            {skoleni.map((s) => <li><a href={`/skoleni/${s.slug}`}><Icon name={s.ikona} size={18} />{s.nazev}<Icon name="arrow-right" size={16} class="arr" /></a></li>)}
-          </ul>
-          <a href="/poptavka?typ=skoleni" class="btn">Zajistit školení <Icon name="arrow-right" size={18} /></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ČÍSLA -->
   <section class="stats">
     <div class="container stats__in">
       {cisla.map((c, i) => (
@@ -94,49 +57,46 @@ const pas = [...fotky, ...fotky];
     </div>
   </section>
 
-  <!-- PROČ -->
-  <section class="section section--paper">
+  <section class="section">
     <div class="container">
       <div class="section-head">
-        <div><p class="eyebrow" data-reveal>Proč REVIZE KUBÍČEK</p><h2 data-reveal style="--d:1">Méně papírování, žádné výpadky provozu.</h2></div>
-        <p class="lead" data-reveal style="--d:2">Za firmou stojí Robert Kubíček, revizní technik a školitel s praxí přes 20 let. Žádné call centrum, vždy jednáte přímo s ním.</p>
+        <div><p class="eyebrow" data-reveal>Co potřebujete?</p><h2 data-reveal style="--d:1">Vyberte, kam dál</h2></div>
+        <p class="lead" data-reveal style="--d:2">Revize i školení najdete jako přehledný katalog. Klikněte na dlaždici a vyberte konkrétní službu.</p>
       </div>
-      <div class="grid grid-3">
-        {vyhody.map((v, i) => (
-          <div class="card" data-reveal style={`--d:${i % 3}`}>
-            <span class="icon-badge"><Icon name={v.ikona} size={24} /></span>
-            <h3 class="mt-1">{v.t}</h3>
-            <p class="muted">{v.p}</p>
-          </div>
-        ))}
+      <div class="bento">
+        <Tile href="/revize" nazev="Revize" text="Plošiny, nakládací jeřáby, stavební výtahy, kladkostroje a elektro." foto="img_2303" ikona="plosina" meta={`${revize.length} druhů zařízení`} size="lg" d={0} />
+        <Tile href="/skoleni" nazev="Školení" text="Obsluha techniky, práce ve výškách, BOZP, PO a řidiči referenti." foto="img_2302" ikona="graduation-cap" meta={`${skoleni.length} školení`} size="lg" d={1} />
+        <Tile href="/poptavka" nazev="Chci objednat" text="Poskládejte poptávku a my pošleme nabídku s termínem." ikona="clipboard-list" tone="yellow" tag="2 minuty" size="lg" d={2} />
+        <Tile href="/e-learning" nazev="E‑learning" text="Teorie online, praxe u vás. Spouštíme v lednu 2027." ikona="laptop" tag="Novinka" d={0} />
+        <Tile href="/osvedceni" nazev="Osvědčení" text="Oprávnění TIČR a TI SR ke stažení." img={osvedceni[0].nahled} ikona="badge-check" d={1} />
+        <Tile href="/nas-tym" nazev="Náš tým a kontakt" text="Jednáte přímo s lidmi, kteří k vám přijedou." foto="20130606_103443" ikona="users" d={2} />
       </div>
     </div>
   </section>
 
-  <!-- POSTUP -->
-  <section class="section">
+  <section class="section section--paper">
     <div class="container">
       <div class="section-head">
-        <div><p class="eyebrow" data-reveal>Jak to probíhá</p><h2 data-reveal style="--d:1">Od poptávky k protokolu ve čtyřech krocích.</h2></div>
-        <a href="/poptavka" class="btn" data-reveal style="--d:2">Začít poptávkou <Icon name="arrow-right" size={18} /></a>
+        <div><p class="eyebrow" data-reveal>Jak objednávka probíhá</p><h2 data-reveal style="--d:1">Čtyři kroky. Bez papírování.</h2></div>
+        <a href="/poptavka" class="btn" data-reveal style="--d:2">Začít poptávku <Icon name="arrow-right" size={18} /></a>
       </div>
-      <ol class="steps">
+      <ol class="flow">
         {kroky.map((k, i) => (
-          <li class="step" data-reveal style={`--d:${i}`}>
-            <span class="step__n">0{i + 1}</span>
+          <li class="flow__s" data-reveal style={`--d:${i}`}>
+            <span class="flow__n">{i + 1}</span>
+            <span class="flow__ico"><Icon name={k.ikona} size={26} /></span>
             <h3>{k.t}</h3>
-            <p class="muted">{k.p}</p>
+            <p>{k.p}</p>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- Z TERÉNU -->
   <section class="field-sec section--dark">
     <div class="container field-sec__head">
       <div><p class="eyebrow" data-reveal>Z terénu</p><h2 data-reveal style="--d:1">Elektrárny, stavby, plavební komory.</h2></div>
-      <p class="lead" data-reveal style="--d:2">Skutečné fotky z revizí. Žádná fotobanka.</p>
+      <p class="lead" data-reveal style="--d:2">Skutečné fotky z našich revizí. Žádná fotobanka.</p>
     </div>
     <div class="marquee" aria-label="Fotografie z revizí">
       <div class="marquee__track">
@@ -149,88 +109,16 @@ const pas = [...fotky, ...fotky];
     </div>
   </section>
 
-  <!-- OSVĚDČENÍ -->
   <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div><p class="eyebrow" data-reveal>Odbornost doložená papíry</p><h2 data-reveal style="--d:1">Osvědčení a oprávnění</h2></div>
-        <a href="/osvedceni" class="btn btn--ghost" data-reveal style="--d:2">Všechna osvědčení <Icon name="arrow-right" size={18} /></a>
-      </div>
-      <div class="grid grid-4">
-        {hlavniOsv.map((o, i) => (
-          <a href={`/osvedceni/${o.slug}`} class="card cert" data-reveal style={`--d:${i}`}>
-            <div class="cert__doc"><img src={o.nahled} alt={`Náhled: ${o.nazev}`} width="800" height="1145" loading="lazy" /></div>
-            <span class="tag">{o.typ} · {o.zeme}</span>
-            <h3>{o.nazev}</h3>
-            <span class="cert__more">Detail a PDF <Icon name="arrow-right" size={16} /></span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- E-LEARNING -->
-  <section class="section section--paper">
-    <div class="container">
-      <div class="elearn card card--dark" data-reveal="zoom">
-        <div class="elearn__copy">
-          <span class="tag tag--yellow"><Icon name="sparkles" size={14} /> Startujeme v lednu 2027</span>
-          <h2>Teorie online. Praxe u vás.</h2>
-          <p>Zaměstnanci projdou teorii BOZP, PO, řidičů referentů a VZV z počítače nebo z mobilu, kdy se jim to hodí. Vy máte přehled, kdo má hotovo, a záznamy v elektronické podobě.</p>
-          <div class="btns">
-            <a href="/e-learning" class="btn btn--yellow">Chci vědět o spuštění <Icon name="arrow-right" size={18} /></a>
-          </div>
-        </div>
-        <div class="elearn__mock" aria-hidden="true">
-          <div class="mock">
-            <div class="mock__bar"><span></span><span></span><span></span></div>
-            <div class="mock__body">
-              <p class="mock__title">Školení BOZP · Sklad</p>
-              <div class="mock__progress"><i style="width:72%"></i></div>
-              <ul>
-                <li class="done"><Icon name="check" size={14} /> Povinnosti zaměstnance</li>
-                <li class="done"><Icon name="check" size={14} /> Rizika pracoviště</li>
-                <li class="now"><Icon name="laptop" size={14} /> Manipulace s břemeny</li>
-                <li><Icon name="file-check" size={14} /> Závěrečný test</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PŮSOBNOST -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div><p class="eyebrow" data-reveal>Působnost</p><h2 data-reveal style="--d:1">Přijedu za vámi po celém Česku a Slovensku.</h2></div>
-        <p class="lead" data-reveal style="--d:2">Sídlo máme v Ostravě, ale pravidelně jezdíme do všech krajů. Školení i revize děláme přímo u vás.</p>
-      </div>
-      <div class="cities" data-reveal>
-        <div class="cities__col">
-          <h3><span class="flag">CZ</span> Česká republika</h3>
-          <ul>{mestaCZ.map((m) => <li>{m}</li>)}<li class="more">a další místa po domluvě</li></ul>
-        </div>
-        <div class="cities__col">
-          <h3><span class="flag">SK</span> Slovensko</h3>
-          <ul>{mestaSK.map((m) => <li>{m}</li>)}<li class="more">a další místa po domluvě</li></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section section--paper">
     <div class="container faq-wrap">
       <div>
         <p class="eyebrow" data-reveal>Časté dotazy</p>
         <h2 data-reveal style="--d:1">Na co se ptáte nejčastěji</h2>
-        <p class="lead" data-reveal style="--d:2">Nenašli jste odpověď? Zavolejte, poradím zdarma.</p>
+        <p class="lead" data-reveal style="--d:2">Nenašli jste odpověď? Zavolejte, poradíme zdarma.</p>
         <a href={firma.telefonHref} class="btn" data-reveal style="--d:3"><Icon name="phone" size={18} /> {firma.telefon}</a>
       </div>
       <div data-accordion>
-        {faq.slice(0, 5).map((f, i) => (
+        {[faq[0], faq[2], faq[1], faq[8]].map((f, i) => (
           <details class="faq-item" data-reveal style={`--d:${i}`} open={i === 0}>
             <summary>{f.q}<span class="faq-plus" aria-hidden="true"></span></summary>
             <p>{f.a}</p>
@@ -262,26 +150,6 @@ const pas = [...fotky, ...fotky];
   .hero__photo--a { inset: 0 18% 6% 0; }
   .hero__photo--b { width: 44%; aspect-ratio: 3/4; right: 0; bottom: 0; border: 6px solid var(--ink); }
   @media (max-width: 960px) { .hero__in { grid-template-columns: 1fr; } .hero__visual { justify-self: center; max-width: 340px; } }
-  @media (max-width: 520px) { .float { font-size: .8rem; padding: .7rem .8rem; } .float--1 { top: 4%; } }
-
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 1.6vw, 22px); }
-  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
-  .split__panel { display: flex; flex-direction: column; padding: clamp(26px, 3vw, 44px); }
-  .split__panel h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); margin-top: 1.4rem; }
-  .split__panel > p { color: var(--muted); max-width: 52ch; }
-  .card--dark.split__panel > p { color: var(--muted-dark); }
-  .split__top { display: flex; justify-content: space-between; align-items: center; }
-  .split__list { list-style: none; padding: 0; margin: .6rem 0 2rem; flex: 1; }
-  .split__list a { display: flex; align-items: center; gap: .8rem; padding: .85rem 0; border-bottom: 1px solid var(--line); font-weight: 600; transition: color .2s, padding .3s var(--ease); }
-  .card--dark .split__list a { border-color: var(--line-dark); }
-  .split__list a :global(svg:first-child) { color: var(--blue); flex: none; }
-  .card--dark .split__list a :global(svg:first-child) { color: var(--blue-2); }
-  .split__list :global(.arr) { margin-left: auto; opacity: 0; transform: translateX(-6px); transition: .25s var(--ease); }
-  .split__list a:hover { color: var(--blue); padding-left: 6px; }
-  .card--dark .split__list a:hover { color: var(--yellow); }
-  .split__list a:hover :global(.arr) { opacity: 1; transform: none; }
-  .split__panel .btn { align-self: flex-start; }
-
   .stats { background: linear-gradient(120deg, var(--blue) 0%, #1468bf 100%); color: #fff; }
   .stats__in { display: grid; grid-template-columns: repeat(4, 1fr); }
   .stat { padding: clamp(28px, 4vw, 52px) 1rem; text-align: center; border-left: 1px solid rgba(255,255,255,.16); }
@@ -289,10 +157,6 @@ const pas = [...fotky, ...fotky];
   .stat strong { display: block; font: 800 clamp(2.2rem, 4.4vw, 3.8rem)/1 var(--font-head); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   .stat span { display: block; margin-top: .5rem; color: rgba(255,255,255,.82); font-size: .95rem; }
   @media (max-width: 760px) { .stats__in { grid-template-columns: 1fr 1fr; } .stat:nth-child(3) { border-left: 0; } .stat:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.16); } }
-
-  .mt-1 { margin-top: 1.2rem; }
-  .muted { color: var(--muted); margin: 0; }
-
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.6vw, 22px); counter-reset: s; position: relative; }
   .steps::before { content: ''; position: absolute; top: 34px; left: 6%; right: 6%; height: 2px; background: repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 18px); }
   .step { position: relative; padding: 0 .4rem; }
@@ -300,7 +164,6 @@ const pas = [...fotky, ...fotky];
   .step:hover .step__n { background: var(--yellow); border-color: var(--yellow); color: var(--ink); transform: scale(1.08); }
   @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; row-gap: 2rem; } .steps::before { display: none; } }
   @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
-
   .field-sec { padding: clamp(44px, 5.5vw, 80px) 0; overflow: hidden; }
   .field-sec__head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 28px; }
   .field-sec h2 { margin: 0; }
@@ -312,46 +175,32 @@ const pas = [...fotky, ...fotky];
   .marquee__item { margin: 0; height: clamp(220px, 26vw, 340px); border-radius: 20px; overflow: hidden; flex: none; }
   .marquee__item img { height: 100%; width: auto; object-fit: cover; transition: transform .8s var(--ease), filter .6s; filter: saturate(.85); }
   .marquee__item:hover img { transform: scale(1.06); filter: none; }
-
-  .cert { display: flex; flex-direction: column; gap: .8rem; padding: 18px; }
-  .cert h3 { font-size: 1.05rem; margin: 0; }
-  .cert__doc { aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: var(--paper); position: relative; }
-  .cert__doc img { width: 100%; height: auto; transform: translateY(0); transition: transform 1.4s var(--ease); }
-  .cert:hover .cert__doc img { transform: translateY(-22%); }
-  .cert__more { margin-top: auto; display: inline-flex; align-items: center; gap: .35rem; font: 700 .9rem/1 var(--font-head); color: var(--blue); }
-  .cert .tag { align-self: flex-start; }
-
-  .elearn { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 4vw, 64px); align-items: center; padding: clamp(32px, 5vw, 64px); border-radius: var(--radius-lg); background: radial-gradient(600px 300px at 100% 0%, rgba(27,132,224,.35), transparent 70%), var(--ink); }
-  .elearn h2 { margin: 1.2rem 0 .5em; }
-  .elearn p { color: var(--muted-dark); max-width: 52ch; margin-bottom: 1.8rem; }
-  @media (max-width: 900px) { .elearn { grid-template-columns: 1fr; } }
-  .mock { background: #fff; color: var(--text); border-radius: 18px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); transform: perspective(1200px) rotateY(-10deg) rotateX(4deg); transition: transform .8s var(--ease); }
-  .elearn:hover .mock { transform: perspective(1200px) rotateY(-3deg) rotateX(1deg); }
-  .mock__bar { display: flex; gap: 6px; padding: 12px 14px; background: var(--paper); }
-  .mock__bar span { width: 10px; height: 10px; border-radius: 50%; background: #d4dbe5; }
-  .mock__body { padding: 22px 24px 26px; }
-  .mock__title { font: 750 1.05rem/1.2 var(--font-head); margin: 0 0 1rem; }
-  .mock__progress { height: 8px; background: var(--paper); border-radius: 99px; overflow: hidden; margin-bottom: 1.2rem; }
-  .mock__progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--blue-2)); border-radius: inherit; }
-  .mock ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; font-size: .9rem; }
-  .mock li { display: flex; gap: .6rem; align-items: center; padding: .6rem .8rem; border-radius: 10px; background: var(--paper); color: var(--muted); }
-  .mock li.done { color: var(--ok); background: #eefaf3; }
-  .mock li.now { color: var(--blue); background: var(--blue-soft); font-weight: 600; }
-
-  .cities { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(14px, 1.6vw, 22px); }
-  @media (max-width: 860px) { .cities { grid-template-columns: 1fr; } }
-  .cities__col { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 36px); }
-  .cities h3 { display: flex; align-items: center; gap: .7rem; margin-bottom: 1.2rem; }
-  .flag { font: 800 .72rem/1 var(--font-head); padding: .45em .6em; border-radius: 6px; background: var(--ink); color: #fff; letter-spacing: .08em; }
-  .cities ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .cities li { padding: .5em .95em; border-radius: 999px; background: var(--paper); font-size: .92rem; font-weight: 550; transition: background .2s, color .2s, transform .2s; }
-  .cities li:hover { background: var(--blue); color: #fff; transform: translateY(-2px); }
-  .cities li.more { background: none; color: var(--muted); font-style: italic; }
-  .cities li.more:hover { transform: none; color: var(--muted); }
-
   .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
   @media (max-width: 900px) { .faq-wrap { grid-template-columns: 1fr; } }
-  .faq-all { display: inline-flex; gap: .4rem; align-items: center; margin-top: 1.2rem; font: 700 .95rem/1 var(--font-head); color: var(--blue); }
+  .faq-all { display: inline-flex; gap: .4rem; align-items: center; margin-top: 1.2rem; font: 700 .95rem/1 var(--font-head); color: var(--blue); }  .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.8rem); max-width: 15ch; }
+  .hero__chip { position: absolute; left: -8%; bottom: 14%; display: flex; gap: .5rem; align-items: center; padding: .8rem 1rem; border-radius: 14px; background: rgba(255,255,255,.95); color: var(--ink); font: 700 .88rem/1 var(--font-head); box-shadow: 0 20px 40px -16px rgba(0,0,0,.6); animation: floaty 6s ease-in-out infinite; }
+  .hero__chip :global(svg) { color: var(--blue); }
+  @keyframes floaty { 50% { transform: translateY(-8px); } }
+  .quick { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin-top: 1.6rem; }
+  .quick__l { font-size: .85rem; color: var(--muted-dark); margin-right: .3rem; }
+  .quick a { display: inline-flex; gap: .4rem; align-items: center; padding: .5em .85em; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); font: 600 .86rem/1 var(--font-head); color: #dbe6f7; transition: background .25s, border-color .25s, color .25s, transform .25s var(--ease); }
+  .quick a :global(svg) { color: var(--blue-2); }
+  .quick a:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); transform: translateY(-2px); }
+  .quick a:hover :global(svg) { color: var(--ink); }
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 22px); }
+  @media (max-width: 1000px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .bento { grid-template-columns: 1fr; } }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.4vw, 18px); counter-reset: f; }
+  .flow__s { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px 22px 24px; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+  .flow__s:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .flow__s:not(:last-child)::after { content: ''; position: absolute; right: -14px; top: 50px; width: 18px; height: 18px; border-top: 2px solid var(--blue); border-right: 2px solid var(--blue); rotate: 45deg; opacity: .45; z-index: 1; }
+  .flow__n { position: absolute; right: 18px; top: 14px; font: 800 3.2rem/1 var(--font-head); color: var(--paper); letter-spacing: -.04em; -webkit-text-stroke: 1px var(--line); }
+  .flow__ico { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--ink); color: var(--yellow); margin-bottom: 1.2rem; transition: background .3s, color .3s, transform .4s var(--ease); }
+  .flow__s:hover .flow__ico { background: var(--yellow); color: var(--ink); transform: rotate(-6deg); }
+  .flow h3 { font-size: 1.15rem; margin-bottom: .4rem; }
+  .flow p { color: var(--muted); font-size: .93rem; margin: 0; }
+  @media (max-width: 1000px) { .flow { grid-template-columns: 1fr 1fr; } .flow__s::after { display: none; } }
+  @media (max-width: 560px) { .flow { grid-template-columns: 1fr; } }
 </style>
 <style is:global>
   .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 16px; margin-bottom: 10px; transition: box-shadow .3s, border-color .3s; }

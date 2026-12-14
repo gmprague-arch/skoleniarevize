@@ -1,9 +1,10 @@
 ---
 import Icon from './Icon.astro';
-interface Props { title: string; lead?: string; crumbs?: { href: string; label: string }[]; icon?: string; eyebrow?: string }
-const { title, lead, crumbs = [], icon, eyebrow } = Astro.props;
+interface Props { title: string; lead?: string; crumbs?: { href: string; label: string }[]; icon?: string; eyebrow?: string; foto?: string }
+const { title, lead, crumbs = [], icon, eyebrow, foto } = Astro.props;
 ---
-<section class="phero">
+<section class:list={['phero', { 'phero--foto': foto }]}>
+  {foto && <div class="phero__foto" aria-hidden="true"><img src={`/img/foto/${foto}-960.webp`} alt="" fetchpriority="high" /></div>}
   <div class="phero__grid" aria-hidden="true"></div>
   <div class="container phero__in">
     <nav class="crumbs" aria-label="Drobečková navigace" data-reveal="fade">
@@ -26,6 +27,12 @@ const { title, lead, crumbs = [], icon, eyebrow } = Astro.props;
   .phero::after { content: ''; position: absolute; width: 900px; height: 900px; right: -300px; top: -500px; background: radial-gradient(circle, rgba(27,132,224,.35), transparent 60%); pointer-events: none; }
   .phero__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(180deg, #000, transparent 90%); }
   .phero__in { position: relative; z-index: 1; }
+  .phero__foto { position: absolute; inset: 0 0 0 42%; }
+  .phero__foto img { width: 100%; height: 100%; object-fit: cover; opacity: .75; animation: pheroZoom 18s ease-out both; }
+  .phero__foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 0%, rgba(10,17,32,.75) 35%, rgba(10,17,32,.2) 100%), linear-gradient(0deg, rgba(10,17,32,.6), transparent 40%); }
+  @keyframes pheroZoom { from { transform: scale(1.12); } }
+  .phero--foto { padding-block: clamp(40px, 5vw, 84px) clamp(48px, 5.5vw, 92px); }
+  @media (max-width: 760px) { .phero__foto { inset: 0; } .phero__foto img { opacity: .35; } }
   .phero h1 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); max-width: 22ch; margin-bottom: .35em; }
   .phero .lead { color: var(--muted-dark); margin: 0; }
   .phero__row { display: flex; gap: 1.6rem; align-items: flex-start; }

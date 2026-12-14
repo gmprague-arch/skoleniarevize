@@ -17,6 +17,11 @@ for root, _, files in os.walk(dst):
         rel = '../' * depth or './'
         if f.endswith('.html'):
             s = open(fp, encoding='utf-8').read()
+            # file:// neumí externí moduly → vložit obsah skriptu přímo do stránky
+            def inl(m):
+                js = open(os.path.join(src, m.group(1).lstrip('/')), encoding='utf-8').read()
+                return '<script type="module">' + js.replace('</script', '<\\/script') + '</script>'
+            s = re.sub(r'<script type="module" src="(/_astro/[^"]+\.js)"></script>', inl, s)
             s = re.sub(r'(href|src|action)="(/[^"]*)"', lambda m: f'{m.group(1)}="{fix(m.group(2), rel)}"', s)
             s = re.sub(r'url\((/[^)]*)\)', lambda m: f'url({fix(m.group(1), rel)})', s)
             s = re.sub(r'&quot;(/(?:img|pdf)/[^&]*)&quot;', lambda m: f'&quot;{fix(m.group(1), rel)}&quot;', s)

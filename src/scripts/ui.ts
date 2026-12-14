@@ -57,13 +57,50 @@ document.querySelectorAll<HTMLDetailsElement>('details.faq-item').forEach((d) =>
   });
 });
 
-// Odkazy „Poptat školení / revizi“ na stránce, kde už formulář je: přepnout typ a sjet k němu (bez načtení stránky)
+// ===== Poptávka jako košík (localStorage) =====
+export type Polozka = { id: string; nazev: string; typ: 'revize' | 'skoleni'; jednotka: string; pocet: number };
+const KEY = 'poptavka-v1';
+export const cart = {
+  get(): Polozka[] { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } },
+  set(items: Polozka[]) { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch {} document.dispatchEvent(new CustomEvent('cart:change')); },
+  add(p: Omit<Polozka, 'pocet'>, pocet = 1) { const it = cart.get(); const f = it.find((x) => x.id === p.id); if (f) f.pocet = Math.max(1, pocet); else it.push({ ...p, pocet }); cart.set(it); },
+  qty(id: string, pocet: number, meta?: Omit<Polozka, 'pocet'>) { let it = cart.get(); const f = it.find((x) => x.id === id); if (pocet <= 0) it = it.filter((x) => x.id !== id); else if (f) f.pocet = pocet; else if (meta) it.push({ ...meta, pocet }); cart.set(it); },
+  clear() { cart.set([]); },
+};
+(window as any).srCart = cart;
+
+const poptavkaUrl = () => document.querySelector<HTMLAnchorElement>('[data-cart-link]')?.href || 'poptavka';
+const syncCart = () => {
+  const items = cart.get();
+  const n = items.length;
+  document.querySelectorAll<HTMLElement>('[data-cart-count]').forEach((el) => { el.textContent = String(n); el.hidden = n === 0; });
+  document.querySelectorAll<HTMLElement>('[data-cart-link]').forEach((el) => el.classList.toggle('has-items', n > 0));
+  document.querySelectorAll<HTMLButtonElement>('[data-add]').forEach((b) => b.classList.toggle('is-added', items.some((x) => x.id === b.dataset.add)));
+};
+document.addEventListener('cart:change', syncCart);
+addEventListener('storage', (e) => { if (e.key === KEY) syncCart(); });
+syncCart();
+
+let toastT: number | undefined;
+const toast = (txt: string) => {
+  let t = document.querySelector<HTMLElement>('.cart-toast');
+  if (!t) {
+    t = document.createElement('div'); t.className = 'cart-toast'; t.setAttribute('role', 'status');
+    t.innerHTML = '<span class="cart-toast__ico">✓</span><span class="cart-toast__txt"></span><a class="cart-toast__go"></a>';
+    document.body.appendChild(t);
+  }
+  t.querySelector('.cart-toast__txt')!.textContent = txt;
+  const go = t.querySelector<HTMLAnchorElement>('.cart-toast__go')!; go.href = poptavkaUrl(); go.textContent = `Zobrazit poptávku (${cart.get().length})`;
+  t.classList.add('is-on'); clearTimeout(toastT); toastT = window.setTimeout(() => t!.classList.remove('is-on'), 4200);
+};
+
 document.addEventListener('click', (e) => {
-  const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="poptavka"]');
-  const form = document.querySelector<HTMLElement>('[data-inquiry]');
-  if (!a || !form || !form.querySelector('[data-tab]')) return;
-  const typ = new URL(a.href, location.href).searchParams.get('typ');
+  const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-add]');
+  if (!b) return;
   e.preventDefault();
-  if (typ) form.querySelector<HTMLButtonElement>(`[data-tab="${typ}"]`)?.click();
-  form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const id = b.dataset.add!;
+  if (cart.get().some((x) => x.id === id)) { location.href = poptavkaUrl(); return; }
+  cart.add({ id, nazev: b.dataset.nazev!, typ: b.dataset.typ as Polozka['typ'], jednotka: b.dataset.jednotka || 'ks' });
+  const hb = document.querySelector('[data-cart-link]'); hb?.classList.remove('bump'); void (hb as HTMLElement)?.offsetWidth; hb?.classList.add('bump');
+  toast(`Přidáno: ${b.dataset.nazev}`);
 });

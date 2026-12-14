@@ -1,0 +1,25 @@
+---
+// Pás „S čím vám pomůže“ – osoba z týmu + výzva
+import Person from './Person.astro';
+import Icon from './Icon.astro';
+import type { Clen } from '../data/site';
+interface Props { c: Clen; title: string; text: string }
+const { c, title, text } = Astro.props;
+---
+<section class="section section--paper">
+  <div class="container help">
+    <Person c={c} compact />
+    <div class="help__txt" data-reveal style="--d:1">
+      <p class="eyebrow">Na koho se obrátit</p>
+      <h2>{title}</h2>
+      <p class="lead">{text}</p>
+      <div class="btns"><a href="/poptavka" class="btn btn--yellow">Pokračovat k poptávce <Icon name="arrow-right" size={18} /></a><a href="/nas-tym" class="btn btn--ghost">Celý tým</a></div>
+    </div>
+  </div>
+</section>
+<style>
+  .help { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .help h2 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+  .help .lead { margin-bottom: 1.4rem; }
+  @media (max-width: 860px) { .help { grid-template-columns: 1fr; } }
+</style>

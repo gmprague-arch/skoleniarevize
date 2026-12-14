@@ -1,0 +1,10 @@
+---
+// Tlačítko „Přidat do poptávky“ (košík v localStorage, logika v scripts/ui.ts)
+import Icon from './Icon.astro';
+interface Props { id: string; nazev: string; typ: 'revize' | 'skoleni'; jednotka?: string; size?: 'sm' | 'md'; light?: boolean }
+const { id, nazev, typ, jednotka = typ === 'revize' ? 'ks' : 'os.', size = 'md', light = false } = Astro.props;
+---
+<button type="button" class:list={['btn', 'add', light ? 'btn--white' : 'btn--yellow', { 'btn--sm': size === 'sm' }]} data-add={id} data-nazev={nazev} data-typ={typ} data-jednotka={jednotka}>
+  <span class="add__off"><Icon name="plus" size={18} stroke={2.4} /> Přidat do poptávky</span>
+  <span class="add__on"><Icon name="check" size={18} stroke={2.6} /> V poptávce</span>
+</button>
