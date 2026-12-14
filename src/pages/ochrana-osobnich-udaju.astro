@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { firma } from '../data/site';
+---
+<Base title="Ochrana osobních údajů" description="Jak zacházíme s osobními údaji z poptávkového formuláře.">
+  <PageHero title="Zásady ochrany osobních údajů" eyebrow="GDPR" crumbs={[{ href: '/ochrana-osobnich-udaju', label: 'Ochrana osobních údajů' }]} />
+  <section class="section">
+    <div class="container prose">
+      <h2>Kdo údaje zpracovává</h2>
+      <p>Správcem osobních údajů je {firma.nazev}, {firma.ulice}, {firma.mesto}, IČO {firma.ico}. Kontakt: <a href={`mailto:${firma.email}`}>{firma.email}</a>, {firma.telefon}.</p>
+      <h2>Jaké údaje zpracováváme</h2>
+      <p>Z poptávkového formuláře jméno, firmu, e‑mail, telefon, údaje o poptávané službě a zařízení a text zprávy. Když nám napíšete nebo zavoláte, zpracováváme údaje, které nám sami sdělíte.</p>
+      <h2>Proč a na jakém základě</h2>
+      <p>Údaje používáme k vyřízení poptávky, přípravě nabídky a domluvě školení nebo revize. Právním základem je jednání o smlouvě na vaši žádost podle čl. 6 odst. 1 písm. b) GDPR. Pokud zaškrtnete hlídání termínů, použijeme kontakt i k připomenutí blížící se lhůty; tento souhlas můžete kdykoli odvolat.</p>
+      <p>Po uzavření spolupráce zpracováváme údaje také kvůli plnění smlouvy a zákonných povinností, například vedení účetnictví a dokumentace ke školením a revizím.</p>
+      <h2>Jak dlouho údaje uchováváme</h2>
+      <p>Údaje z poptávky, ze které spolupráce nevznikne, nejdéle jeden rok od posledního kontaktu. Při spolupráci po dobu jejího trvání a potom po dobu, kterou vyžadují právní předpisy.</p>
+      <h2>Komu údaje předáváme</h2>
+      <p>Údaje neprodáváme. Pracovat s nimi mohou jen poskytovatelé technických služeb nezbytných pro provoz webu a e‑mailu (hosting Cloudflare, poskytovatel e‑mailové schránky).</p>
+      <h2>Cookies a měření návštěvnosti</h2>
+      <p>Web neukládá do vašeho zařízení žádné cookies pro reklamu ani sledování. Návštěvnost měříme nástrojem Cloudflare Web Analytics, který cookies nepoužívá a neumožňuje vás identifikovat.</p>
+      <h2>Vaše práva</h2>
+      <p>Máte právo na přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování, přenositelnost a právo vznést námitku. Stačí napsat na <a href={`mailto:${firma.email}`}>{firma.email}</a>. Stížnost můžete podat u Úřadu pro ochranu osobních údajů (<a href="https://uoou.gov.cz" target="_blank" rel="noopener">uoou.gov.cz</a>).</p>
+      <p class="small">Tyto zásady platí od 1. 1. 2027.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .prose { max-width: 760px; }
+  .prose h2 { font-size: 1.35rem; margin-top: 2.2rem; }
+  .prose p { color: #3a4558; }
+  .prose a { color: var(--blue); text-decoration: underline; }
+  .small { font-size: .88rem; color: var(--muted); margin-top: 2rem; }
+</style>

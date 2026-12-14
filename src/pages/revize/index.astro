@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Icon from '../../components/Icon.astro';
+import { revize } from '../../data/site';
+const typy = ['Pojízdné pracovní plošiny', 'Nakládací jeřáby', 'Kladkostroje', 'Zdvihací stoly', 'Nakládací a sklopné rampy', 'Automobilové zvedáky', 'Manipulátory', 'Stavební výtahy', 'Regálové zakladače', 'Elektrická zařízení', 'Hromosvody'];
+---
+<Base title="Revize technických zařízení" description="Revize, revizní zkoušky a inspekce zdvihacích zařízení, pracovních plošin, stavebních výtahů, regálových zakladačů a elektro po celé ČR a SR.">
+  <PageHero title="Revize, po kterých technika jede dál" eyebrow="Revize" lead="Revize, revizní zkoušky a inspekce zdvihacích a elektrických zařízení v Česku i na Slovensku. Protokol vytisknu na místě, stroj může hned pracovat." crumbs={[{ href: '/revize', label: 'Revize' }]}>
+    <div class="btns hero-btns" data-reveal style="--d:3"><a href="/poptavka?typ=revize" class="btn btn--yellow">Objednat revizi <Icon name="arrow-right" size={18} /></a></div>
+  </PageHero>
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        {revize.map((r, i) => <ServiceCard href={`/revize/${r.slug}`} ikona={r.ikona} nazev={r.nazev} text={r.kratce} d={i % 2} />)}
+      </div>
+    </div>
+  </section>
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow" data-reveal>Co revidujeme</p><h2 data-reveal style="--d:1">Od kladkostroje po stavební výtah</h2></div><p class="lead" data-reveal style="--d:2">Nevidíte své zařízení? Napište, rozsah revize upřesním podle typu a dokumentace.</p></div>
+      <ul class="typy" data-reveal>{typy.map((t) => <li><Icon name="check" size={16} />{t}</li>)}</ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .typy { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .typy li { display: inline-flex; gap: .5rem; align-items: center; padding: .7em 1.1em; border-radius: 999px; border: 1px solid var(--line-dark); background: rgba(255,255,255,.03); font-weight: 600; transition: background .25s, border-color .25s; }
+  .typy li:hover { background: rgba(58,162,255,.12); border-color: var(--blue-2); }
+  .typy li :global(svg) { color: var(--yellow); }
+</style>

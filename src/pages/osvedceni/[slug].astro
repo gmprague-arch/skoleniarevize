@@ -1,0 +1,163 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { osvedceni } from '../../data/site';
+export function getStaticPaths() { return osvedceni.map((o) => ({ params: { slug: o.slug }, props: { o } })); }
+const { o } = Astro.props;
+const idx = osvedceni.findIndex((x) => x.slug === o.slug);
+const prev = osvedceni[(idx - 1 + osvedceni.length) % osvedceni.length];
+const next = osvedceni[(idx + 1) % osvedceni.length];
+const zeme = o.zeme === 'CZ' ? 'Česká republika' : o.zeme === 'SK' ? 'Slovenská republika' : 'Celá Evropská unie';
+const tiles = [
+  { i: 'shield-check', k: 'Platnost', v: o.stav === 'trvale' ? 'Bez omezení' : o.platnost },
+  { i: 'building-2', k: 'Vydal', v: o.vydal },
+  { i: 'calendar-check', k: 'Vydáno', v: o.vydano },
+  { i: 'map-pin', k: 'Platí pro', v: zeme },
+];
+const rows = [
+  { k: 'Druh dokladu', v: o.typ },
+  { k: 'Evidenční číslo', v: o.cislo },
+  { k: 'Právní základ', v: o.predpis },
+  { k: 'Počet stran', v: String(o.stranky.length) },
+];
+---
+<Base title={o.nazev} description={`${o.typ}: ${o.nazev}. ${o.coZnamena}`}>
+  <PageHero title={o.nazev} eyebrow={o.typ} lead={o.coZnamena} icon="badge-check" crumbs={[{ href: '/osvedceni', label: 'Osvědčení' }, { href: `/osvedceni/${o.slug}`, label: o.nazev }]}>
+    <div class="btns hero-btns" data-reveal style="--d:3">
+      <button type="button" class="btn btn--yellow" data-open="0"><Icon name="zoom-in" size={18} /> Zobrazit dokument</button>
+      <a href={o.pdf} class="btn btn--ghost" download><Icon name="download" size={18} /> Stáhnout PDF</a>
+    </div>
+  </PageHero>
+
+  <section class="tiles-sec">
+    <div class="container tiles">
+      {tiles.map((t, i) => <div class="tile" data-reveal style={`--d:${i}`}><Icon name={t.i} size={20} /><small>{t.k}</small><strong>{t.v}</strong></div>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cd">
+      <div class="cd__viewer" data-reveal="zoom">
+        <button class="cd__page" type="button" data-open="0" aria-label="Zobrazit dokument ve velkém">
+          <img src={o.stranky[0]} alt={`${o.nazev}, strana 1`} width="800" height="1145" />
+          <span class="cd__zoom"><Icon name="zoom-in" size={18} /> Klikněte pro velký náhled</span>
+        </button>
+        {o.stranky.length > 1 && (
+          <div class="cd__thumbs">
+            {o.stranky.map((s, i) => <button type="button" class="cd__thumb" data-open={i} aria-label={`Strana ${i + 1}`}><img src={s} alt="" width="800" height="1145" loading="lazy" /><span>{i === 0 ? 'Osvědčení' : `Příloha ${i}`}</span></button>)}
+          </div>
+        )}
+      </div>
+      <div class="cd__info">
+        <div class="cd__block" data-reveal>
+          <h2>Rozsah oprávnění</h2>
+          <ul class="list-check">{o.rozsah.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="cd__block" data-reveal>
+          <h2>Údaje z dokladu</h2>
+          <dl class="cd__table">{rows.map((r) => <div><dt>{r.k}</dt><dd>{r.v}</dd></div>)}</dl>
+        </div>
+        <div class="cd__block cd__why" data-reveal>
+          <Icon name="badge-check" size={24} />
+          <div><h3>Co to znamená pro vás</h3><p>{o.coZnamena}</p></div>
+        </div>
+        <div class="cd__dlbox" data-reveal>
+          <div><strong>Originál dokumentu</strong><small>PDF · {o.stranky.length} {o.stranky.length === 1 ? 'strana' : 'strany'}</small></div>
+          <a href={o.pdf} class="btn btn--yellow" download><Icon name="download" size={18} /> Stáhnout PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="section section--paper cd-nav" aria-label="Další osvědčení">
+    <div class="container cd-nav__in">
+      <a href={`/osvedceni/${prev.slug}`} class="card"><small>← Předchozí</small><strong>{prev.nazev}</strong></a>
+      <a href="/osvedceni" class="btn btn--ghost">Všechna osvědčení</a>
+      <a href={`/osvedceni/${next.slug}`} class="card right"><small>Další →</small><strong>{next.nazev}</strong></a>
+    </div>
+  </nav>
+
+  <dialog class="lightbox" data-lightbox data-pages={JSON.stringify(o.stranky)}>
+    <div class="lightbox__bar">
+      <span data-counter>1 / {o.stranky.length}</span>
+      <div class="lightbox__actions">
+        <a href={o.pdf} download class="lb-btn" aria-label="Stáhnout PDF"><Icon name="download" size={20} /></a>
+        <button type="button" class="lb-btn" data-close aria-label="Zavřít"><Icon name="x" size={22} /></button>
+      </div>
+    </div>
+    <div class="lightbox__stage">
+      {o.stranky.length > 1 && <button type="button" class="lb-nav prev" data-step="-1" aria-label="Předchozí strana"><Icon name="arrow-right" size={22} /></button>}
+      <img data-img src={o.stranky[0]} alt={`Dokument: ${o.nazev}`} width="800" height="1145" />
+      {o.stranky.length > 1 && <button type="button" class="lb-nav next" data-step="1" aria-label="Další strana"><Icon name="arrow-right" size={22} /></button>}
+    </div>
+  </dialog>
+</Base>
+<script>
+  const d = document.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+  const pages: string[] = JSON.parse(d.dataset.pages!);
+  const img = d.querySelector<HTMLImageElement>('[data-img]')!;
+  const counter = d.querySelector('[data-counter]')!;
+  let cur = 0;
+  const go = (i: number) => { cur = (i + pages.length) % pages.length; img.src = pages[cur]; counter.textContent = `${cur + 1} / ${pages.length}`; };
+  document.querySelectorAll<HTMLElement>('[data-open]').forEach((b) => b.addEventListener('click', () => { go(Number(b.dataset.open)); d.showModal(); }));
+  d.querySelectorAll<HTMLElement>('[data-step]').forEach((b) => b.addEventListener('click', () => go(cur + Number(b.dataset.step))));
+  d.addEventListener('click', (e) => { const t = e.target as Element; if (t === d || t.classList.contains('lightbox__stage') || t.closest('[data-close]')) d.close(); });
+  d.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+</script>
+<style>
+  .tiles-sec { background: var(--ink); padding-bottom: 28px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 860px) { .tiles { grid-template-columns: 1fr 1fr; } }
+  .tile { display: grid; gap: .2rem; padding: 16px 18px; border-radius: 16px; background: var(--ink-2); border: 1px solid var(--line-dark); color: #fff; }
+  .tile :global(svg) { color: var(--yellow); margin-bottom: .3rem; }
+  .tile small { color: var(--muted-dark); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+  .tile strong { font: 700 .98rem/1.35 var(--font-head); }
+  .cd { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); align-items: start; }
+  @media (min-width: 1800px) { .cd { grid-template-columns: 500px 1fr; } }
+  @media (max-width: 900px) { .cd { grid-template-columns: 1fr; } .cd__viewer { max-width: 460px; margin: 0 auto; } }
+  .cd__viewer { position: sticky; top: 124px; }
+  .cd__page { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; cursor: zoom-in; position: relative; box-shadow: var(--shadow-lg); transition: transform .4s var(--ease); }
+  .cd__page:hover { transform: translateY(-4px); }
+  .cd__zoom { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; display: inline-flex; gap: .4rem; align-items: center; padding: .55em 1em; border-radius: 999px; background: rgba(10,17,32,.82); color: #fff; font: 600 .85rem/1 var(--font-head); white-space: nowrap; }
+  .cd__thumbs { display: flex; gap: 10px; margin-top: 12px; }
+  .cd__thumb { width: 96px; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; cursor: pointer; transition: border-color .2s, transform .2s; }
+  .cd__thumb:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .cd__thumb img { aspect-ratio: 3/4; object-fit: cover; object-position: top; }
+  .cd__thumb span { display: block; font-size: .72rem; padding: .3rem; color: var(--muted); }
+  .cd__block { margin-bottom: clamp(22px, 2.6vw, 34px); }
+  .cd__block h2 { font-size: clamp(1.25rem, 1.9vw, 1.55rem); margin-bottom: .8rem; }
+  .cd__table { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .cd__table div { display: grid; grid-template-columns: 170px 1fr; gap: 1rem; padding: .8rem 1.1rem; border-top: 1px solid var(--line); }
+  .cd__table div:first-child { border-top: 0; }
+  .cd__table div:nth-child(odd) { background: var(--paper); }
+  .cd__table dt { color: var(--muted); font-size: .9rem; }
+  .cd__table dd { margin: 0; font-weight: 600; }
+  @media (max-width: 560px) { .cd__table div { grid-template-columns: 1fr; gap: .2rem; } }
+  .cd__why { display: flex; gap: 1rem; padding: 1.2rem 1.3rem; border-radius: 16px; background: var(--blue-soft); color: #0d3e6e; }
+  .cd__why :global(svg) { flex: none; color: var(--blue); }
+  .cd__why h3 { font-size: 1.05rem; margin-bottom: .3rem; color: var(--ink); }
+  .cd__why p { margin: 0; }
+  .cd__dlbox { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1.1rem 1.3rem; border-radius: 16px; background: var(--ink); color: #fff; }
+  .cd__dlbox strong { display: block; font-family: var(--font-head); }
+  .cd__dlbox small { color: var(--muted-dark); }
+  .cd-nav { padding-block: 28px; }
+  .cd-nav__in { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; }
+  .cd-nav .card small { display: block; color: var(--muted); font-size: .8rem; margin-bottom: .2rem; }
+  .cd-nav .card strong { font-family: var(--font-head); }
+  .cd-nav .right { text-align: right; }
+  @media (max-width: 760px) { .cd-nav__in { grid-template-columns: 1fr; } .cd-nav .right { text-align: left; } .cd-nav .btn { justify-self: center; } }
+  .lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(6,11,22,.94); color: #fff; }
+  .lightbox[open] { display: flex; flex-direction: column; }
+  .lightbox::backdrop { background: rgba(6,11,22,.6); }
+  .lightbox__bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; font: 600 .95rem/1 var(--font-head); }
+  .lightbox__actions { display: flex; gap: 8px; }
+  .lb-btn { width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; transition: background .2s; }
+  .lb-btn:hover { background: var(--yellow); color: var(--ink); }
+  .lightbox__stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 16px 20px; overflow: auto; }
+  .lightbox__stage img { max-height: 100%; width: auto; max-width: min(100%, 900px); border-radius: 6px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.8); }
+  .lb-nav { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; display: grid; place-items: center; transition: background .2s; }
+  .lb-nav:hover { background: var(--yellow); color: var(--ink); }
+  .lb-nav.prev :global(svg) { rotate: 180deg; }
+  @media (max-width: 640px) { .lb-nav { position: absolute; bottom: 24px; } .lb-nav.prev { left: 24px; } .lb-nav.next { right: 24px; } }
+</style>

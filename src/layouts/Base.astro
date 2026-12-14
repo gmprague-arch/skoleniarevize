@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+interface Props { title: string; description?: string; dark?: boolean }
+const { title, description = 'Revize zdvihacích a elektrických zařízení, pracovních plošin a stavebních výtahů. Školení VZV, plošin, práce ve výškách, BOZP a PO po celé ČR a SR.', dark = true } = Astro.props;
+const fullTitle = title === 'home' ? 'Školení a revize | REVIZE KUBÍČEK s.r.o.' : `${title} | REVIZE KUBÍČEK`;
+---
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0a1120" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:locale" content="cs_CZ" />
+  <slot name="head" />
+</head>
+<body class:list={[{ 'page-dark-top': dark }]}>
+  <a class="skip" href="#obsah">Přejít k obsahu</a>
+  <Header dark={dark} />
+  <main id="obsah"><slot /></main>
+  <Footer />
+  <script>
+    import '../scripts/ui.ts';
+  </script>
+  <!-- Cloudflare Web Analytics (bez cookies): po nasazení vložte token z dashboardu Cloudflare -->
+  <!-- <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "VAS_TOKEN"}'></script> -->
+</body>
+</html>
+<style is:global>
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 200; background: var(--yellow); color: var(--ink); padding: .6em 1em; border-radius: 10px; font-weight: 700; }
+  .skip:focus { top: 12px; }
+</style>

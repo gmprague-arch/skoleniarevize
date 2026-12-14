@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { osvedceni, firma } from '../../data/site';
+---
+<Base title="Osvědčení a oprávnění" description="Osvědčení TIČR pro revize zdvihacích a elektrických zařízení, slovenské osvědčení revizního technika a další doklady odborné způsobilosti.">
+  <PageHero title="Osvědčení a oprávnění" eyebrow="Odbornost" lead="Každé osvědčení najdete přepsané do přehledné podoby: co to je, kdo ho vydal, v jakém rozsahu a do kdy platí. Originál si pak můžete stáhnout v PDF." crumbs={[{ href: '/osvedceni', label: 'Osvědčení' }]} />
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        {osvedceni.map((o, i) => (
+          <a href={`/osvedceni/${o.slug}`} class="card oc" data-reveal style={`--d:${i % 3}`}>
+            <div class="oc__doc"><img src={o.nahled} alt={`Náhled: ${o.nazev}`} width="800" height="1145" loading="lazy" /><span class="oc__zoom"><Icon name="zoom-in" size={18} /></span></div>
+            <div class="oc__meta"><span class="tag">{o.typ}</span><span class="tag tag--dark-ink">{o.zeme}</span></div>
+            <h3>{o.nazev}</h3>
+            <p class="oc__line"><Icon name="building-2" size={15} />{o.vydal}</p>
+            <p class="oc__line"><Icon name="calendar-check" size={15} />Platnost: {o.platnost}</p>
+            <span class="oc__more">Přehled a PDF <Icon name="arrow-right" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section section--paper">
+    <div class="container reg" data-reveal>
+      <div><h2>Údaje o firmě</h2><p class="lead">{firma.nazev}, IČO {firma.ico}. {firma.rejstrik}.</p></div>
+      <div class="btns">
+        <a href={firma.justice} class="btn" target="_blank" rel="noopener">Výpis z obchodního rejstříku <Icon name="arrow-up-right" size={18} /></a>
+        <a href={firma.ares} class="btn btn--ghost" target="_blank" rel="noopener">Záznam v ARES <Icon name="arrow-up-right" size={18} /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .oc { display: flex; flex-direction: column; gap: .55rem; padding: 18px 18px 24px; }
+  .oc__doc { position: relative; aspect-ratio: 16/11; border-radius: 12px; overflow: hidden; background: var(--paper); margin-bottom: .6rem; }
+  .oc__doc img { width: 100%; transition: transform 1.6s var(--ease); }
+  .oc:hover .oc__doc img { transform: translateY(-25%); }
+  .oc__zoom { position: absolute; right: 10px; top: 10px; width: 36px; height: 36px; border-radius: 10px; background: rgba(10,17,32,.75); color: #fff; display: grid; place-items: center; opacity: 0; transition: opacity .3s; }
+  .oc:hover .oc__zoom { opacity: 1; }
+  .oc__meta { display: flex; gap: .4rem; }
+  .tag--dark-ink { background: var(--ink); color: #fff; }
+  .oc h3 { margin: .3rem 0 .2rem; }
+  .oc__line { display: flex; gap: .45rem; align-items: flex-start; margin: 0; color: var(--muted); font-size: .9rem; }
+  .oc__line :global(svg) { flex: none; margin-top: .25em; color: var(--blue); }
+  .oc__more { margin-top: auto; padding-top: .8rem; display: inline-flex; gap: .35rem; align-items: center; font: 700 .92rem/1 var(--font-head); color: var(--blue); }
+  .reg { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .reg h2 { margin-bottom: .3em; }
+  .reg .lead { margin: 0; }
+</style>

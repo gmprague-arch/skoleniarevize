@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { skoleni } from '../data/site';
+const online = skoleni.filter((s) => s.online);
+const vyhody = [
+  { i: 'clock', t: 'Kdykoli a odkudkoli', p: 'Z počítače, tabletu i mobilu. Bez odstávky provozu.' },
+  { i: 'file-check', t: 'Elektronické záznamy', p: 'Výsledky testů a záznamy o školení na jednom místě. Novela vyhlášky o požární prevenci od 2026 umožňuje vést záznamy elektronicky.' },
+  { i: 'bell-ring', t: 'Automatické připomínky', p: 'Systém sám upozorní, komu končí platnost školení.' },
+  { i: 'users', t: 'Přehled pro vedoucí', p: 'Hned vidíte, kdo má hotovo a kdo ještě ne.' },
+];
+---
+<Base title="E‑learning – online školení od ledna 2027" description="Online školení BOZP, PO, řidičů referentů a teorie VZV. Spouštíme v lednu 2027.">
+  <PageHero title="Online školení startuje v lednu 2027" eyebrow="E‑learning" lead="Teoretickou část školení zvládnou vaši zaměstnanci online. Praktickou část obsluhy techniky dál dělám přímo u vás v provozu." crumbs={[{ href: '/e-learning', label: 'E‑learning' }]} icon="laptop" />
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-4">{vyhody.map((v, i) => <div class="card" data-reveal style={`--d:${i}`}><span class="icon-badge"><Icon name={v.i} size={24} /></span><h3 style="margin-top:1.2rem">{v.t}</h3><p style="color:var(--muted);margin:0">{v.p}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="section section--paper">
+    <div class="container el">
+      <div data-reveal>
+        <p class="eyebrow">První kurzy</p>
+        <h2>Co bude online jako první</h2>
+        <ul class="el__list">{online.map((s) => <li><span class="icon-badge"><Icon name={s.ikona} size={22} /></span><span><strong>{s.nazev}</strong><small>{s.ikona === 'vzv' ? 'Teoretická část, praxe u vás' : 'Celé školení včetně testu'}</small></span></li>)}</ul>
+      </div>
+      <div class="form-card" data-reveal style="--d:1">
+        <span class="tag tag--yellow"><Icon name="sparkles" size={14} /> Předregistrace</span>
+        <h3 class="el__h">Dám vám vědět, až spustíme</h3>
+        <p class="el__p">Nechte kontakt a jako první dostanete přístup a zaváděcí nabídku.</p>
+        <form class="el__form" data-elearn>
+          <div class="field"><label for="el-f">Firma</label><input class="input" id="el-f" name="firma" autocomplete="organization" /></div>
+          <div class="field"><label for="el-e">E‑mail <span class="req">*</span></label><input class="input" id="el-e" name="email" type="email" required autocomplete="email" /></div>
+          <div class="field"><label for="el-p">Přibližný počet zaměstnanců</label><input class="input" id="el-p" name="pocet" type="number" min="1" /></div>
+          <button class="btn btn--yellow" type="submit">Chci vědět o spuštění <Icon name="arrow-right" size={18} /></button>
+          <p class="el__ok" hidden role="status"><Icon name="check" size={18} /> Díky! Registrace se spustí s platformou v lednu 2027. Zatím nám prosím napište na info@skoleniarevize.cz.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  // Maketa: registrace zatím nikam neodesílá (platforma se spouští 2027).
+  document.querySelector<HTMLFormElement>('[data-elearn]')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    (e.currentTarget as HTMLFormElement).querySelector<HTMLElement>('.el__ok')!.hidden = false;
+  });
+</script>
+<style>
+  .el { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+  @media (max-width: 900px) { .el { grid-template-columns: 1fr; } }
+  .el__list { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: 12px; }
+  .el__list li { display: flex; gap: 1rem; align-items: center; padding: 1rem; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+  .el__list strong { display: block; font-family: var(--font-head); }
+  .el__list small { color: var(--muted); }
+  .el__h { margin: 1rem 0 .3rem; font-size: 1.5rem; }
+  .el__p { color: var(--muted); }
+  .el__form { display: grid; gap: 14px; }
+  .el__form .btn { justify-self: start; }
+  .el__ok { display: flex; gap: .5rem; align-items: center; margin: 0; padding: .9rem 1rem; border-radius: 12px; background: #e3f6ec; color: #0f7a45; font-size: .93rem; }
+</style>

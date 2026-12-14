@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { firma } from '../data/site';
+---
+<Base title="Kontakt" description="REVIZE KUBÍČEK s.r.o., Pátova 1504/8, Ostrava-Radvanice. Tel. +420 602 713 877, info@skoleniarevize.cz.">
+  <PageHero title="Kontakt" eyebrow="Ozvěte se" lead="Jednáte vždy přímo s Robertem Kubíčkem. Nejrychleji po telefonu, poptávku můžete poslat i formulářem." crumbs={[{ href: '/kontakt', label: 'Kontakt' }]} />
+  <section class="section">
+    <div class="container kt">
+      <a href={firma.telefonHref} class="card kt__c" data-reveal><span class="icon-badge"><Icon name="phone" size={24} /></span><small>Telefon</small><strong>{firma.telefon}</strong></a>
+      <a href={`mailto:${firma.email}`} class="card kt__c" data-reveal style="--d:1"><span class="icon-badge"><Icon name="mail" size={24} /></span><small>E‑mail</small><strong>{firma.email}</strong></a>
+      <a href={firma.mapa} target="_blank" rel="noopener" class="card kt__c" data-reveal style="--d:2"><span class="icon-badge"><Icon name="map-pin" size={24} /></span><small>Sídlo</small><strong>{firma.ulice}, {firma.mesto}</strong></a>
+      <div class="card kt__c" data-reveal style="--d:3"><span class="icon-badge"><Icon name="building-2" size={24} /></span><small>Fakturační údaje</small><strong>{firma.nazev}</strong><span class="kt__s">IČO {firma.ico} · DIČ {firma.dic}<br />Jednatel: {firma.jednatel}</span></div>
+    </div>
+  </section>
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">Poptávka</p><h2>Napište, co potřebujete</h2></div></div>
+      <div class="form-card"><InquiryForm tabs /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .kt { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; }
+  .kt__c { display: flex; flex-direction: column; gap: .3rem; }
+  .kt__c .icon-badge { margin-bottom: 1rem; }
+  .kt__c small { color: var(--muted); font-size: .85rem; }
+  .kt__c strong { font: 750 1.12rem/1.35 var(--font-head); word-break: break-word; }
+  .kt__s { color: var(--muted); font-size: .9rem; margin-top: .3rem; }
+</style>

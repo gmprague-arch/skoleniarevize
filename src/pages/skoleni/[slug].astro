@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import DetailLayout from '../../components/DetailLayout.astro';
+import InquiryForm from '../../components/InquiryForm.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Icon from '../../components/Icon.astro';
+import { skoleni } from '../../data/site';
+export function getStaticPaths() { return skoleni.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props;
+const dalsi = skoleni.filter((x) => x.slug !== s.slug).slice(0, 3);
+---
+<Base title={s.nazev} description={s.perex}>
+  <PageHero title={s.nazev} lead={s.perex} icon={s.ikona} eyebrow="Školení" crumbs={[{ href: '/skoleni', label: 'Školení' }, { href: `/skoleni/${s.slug}`, label: s.nazev }]}>
+    <div class="btns hero-btns" data-reveal style="--d:3">
+      <a href="#poptavka" class="btn btn--yellow">Poptat toto školení <Icon name="arrow-right" size={18} /></a>
+      {s.online && <span class="tag tag--dark"><Icon name="laptop" size={14} /> Teorie i online od ledna 2027</span>}
+    </div>
+  </PageHero>
+  <DetailLayout ctaHref="#poptavka" ctaLabel="Poptat školení" facts={[
+    { ikona: 'map-pin', label: 'Forma', value: s.forma },
+    { ikona: 'file-check', label: 'Výstupní doklad', value: s.doklad },
+    { ikona: 'calendar-check', label: 'Jak často', value: s.periodicita },
+  ]}>
+    <div class="block" data-reveal>
+      <h2>Pro koho je školení</h2>
+      <ul class="list-check">{s.proKoho.map((x) => <li>{x}</li>)}</ul>
+    </div>
+    <div class="block" data-reveal>
+      <h2>Co se vaši lidé naučí</h2>
+      <ul class="list-check">{s.obsah.map((x) => <li>{x}</li>)}</ul>
+    </div>
+    <div class="block" data-reveal>
+      <h2>Jak školení probíhá</h2>
+      <ol class="numlist">{s.prubeh.map((x) => <li>{x}</li>)}</ol>
+    </div>
+    <div class="block" data-reveal>
+      <h2>Podle jakých předpisů</h2>
+      <ul class="chips">{s.predpisy.map((x) => <li><Icon name="shield-check" size={16} />{x}</li>)}</ul>
+    </div>
+    <div class="note" data-reveal><Icon name="badge-check" size={22} /><p>Rozsah školení, způsob ověření znalostí a druh dokladu vám potvrdím předem. U zakázek na Slovensku ověřím požadavky podle konkrétní činnosti.</p></div>
+  </DetailLayout>
+  <section class="section section--paper form-sec" id="poptavka">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">Nezávazná poptávka</p><h2>Poptat: {s.nazev}</h2></div><p class="lead">Ozvu se s nabídkou a termínem do druhého pracovního dne.</p></div>
+      <div class="form-card"><InquiryForm typ="skoleni" preselect={s.slug} /></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">Další školení</p><h2>Mohlo by se hodit</h2></div><a class="btn btn--ghost" href="/skoleni">Všechna školení <Icon name="arrow-right" size={18} /></a></div>
+      <div class="grid grid-3">{dalsi.map((x, i) => <ServiceCard href={`/skoleni/${x.slug}`} ikona={x.ikona} nazev={x.nazev} text={x.kratce} d={i} />)}</div>
+    </div>
+  </section>
+</Base>
