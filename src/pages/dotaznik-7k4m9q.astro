@@ -1,323 +1,290 @@
 ---
-// Neveřejný dotazník pro Roberta Kubíčka. Stránka není v menu ani v odkazech, má noindex.
+// Neveřejný dotazník pro Roberta Kubíčka. Jedna otázka po druhé, vždy jde odpovědět „Nevím“ nebo přeskočit.
+// Stránka není v menu ani v odkazech, má noindex. Odpovědi chodí přes Web3Forms.
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { sluzby, stavText, priority } from '../data/dotaznik';
+import { firma } from '../data/site';
 
-// Web3Forms: veřejný přístupový klíč (získá se zdarma na web3forms.com zadáním e‑mailu příjemce).
-// Dokud je prázdný, odpovědi se odešlou e‑mailem z poštovního programu nebo se zkopírují.
 const WEB3FORMS_KEY = 'a6655ebc-4e0a-4e82-a96c-0a6bb2c7967d';
 const MAIL_TO = 'gmprague@gmail.com';
 
-type Q = { id: string; t: string; typ: 'text' | 'area' | 'radio' | 'check'; moznosti?: string[]; ph?: string; help?: string };
-const sekce: { id: string; nazev: string; ikona: string; uvod?: string; otazky: Q[] }[] = [
-  { id: 'firma', nazev: 'Firma a právní údaje', ikona: 'building-2', uvod: 'Údaje v rejstřících jsme ověřili: REVIZE KUBÍČEK s.r.o., IČO 08044520, DIČ CZ08044520, sídlo Pátova 1504/8, Ostrava‑Radvanice, OR C 78148 u KS Ostrava. Živnostenský rejstřík nevede žádnou provozovnu.', otazky: [
-    { id: 'kdo-fakturuje', t: 'Kdo bude služby z webu poskytovat a fakturovat?', typ: 'radio', moznosti: ['Jen REVIZE KUBÍČEK s.r.o.', 'Jen Robert Kubíček (OSVČ, IČO 64592693)', 'Obojí, podle druhu služby'], help: 'Vaše živnosti jako OSVČ jsou v rejstříku pořád aktivní. Web by měl jasně říkat, s kým zákazník uzavírá smlouvu.' },
-    { id: 'adresa-web', t: 'Jakou adresu uvádět na webu?', typ: 'radio', moznosti: ['Sídlo firmy Pátova 1504/8, Ostrava', 'Jinou kontaktní adresu (napíšu níže)', 'Jen sídlo ve fakturačních údajích, jinak bez adresy'] },
-    { id: 'provozovna', t: 'Máte kancelář, sklad nebo školicí místnost, kterou chcete uvést?', typ: 'text', ph: 'Adresa nebo „ne“' },
-    { id: 'kontakty', t: 'Telefon a e‑mail pro web (pokud jiné než +420 602 713 877 a info@skoleniarevize.cz)', typ: 'text', ph: 'Telefon, e‑mail' },
-    { id: 'zakaznici', t: 'Pro koho pracujete?', typ: 'radio', moznosti: ['Jen pro firmy', 'Pro firmy i občany (např. revize elektro v domě)'], help: 'Pokud i pro občany, musí web obsahovat informace pro spotřebitele (mimosoudní řešení sporů přes ČOI).' },
-    { id: 'zaplatce-dph', t: 'Uvádět ceny bez DPH, nebo nic (vše na dotaz)?', typ: 'radio', moznosti: ['Ceny nezveřejňovat, vše na dotaz', 'Orientační ceník bez DPH', 'Ceník „od“ u hlavních služeb'] },
-  ]},
-  { id: 'doklady', nazev: 'Osvědčení a doklady', ikona: 'badge-check', uvod: 'Osvědčení TIČR na zdvihací zařízení i na elektro vyprší 18. a 19. 1. 2027. Bez nových nesmí web od té doby revize nabízet.', otazky: [
-    { id: 'tic-obnova', t: 'Jak jste s obnovou osvědčení TIČR (zdvihací zařízení a elektro)?', typ: 'radio', moznosti: ['Už mám nová', 'Mám podanou žádost / termín zkoušky', 'Zatím neřeším'] },
-    { id: 'sk-aktualizace', t: 'Slovenské osvedčenie: aktualizační příprava (nejpozději 02/2027)', typ: 'radio', moznosti: ['Hotovo', 'Mám termín', 'Zatím neřeším', 'Slovensko nechci nabízet'] },
-    { id: 'dalsi-osvedceni', t: 'Které další doklady máte (i nové, které na webu nejsou)?', typ: 'check', moznosti: ['Odborně způsobilá osoba v prevenci rizik (BOZP)', 'Odborně způsobilá osoba / technik požární ochrany', 'Inspektor regálů (ČSN EN 15635)', 'Školitel / zkušební komisař VZV (aktuální)', 'Osvědčení na další skupiny jeřábů', 'Osvědčení na regálové zakladače v ČR', 'Aktuální kalibrační listy přístrojů'] },
-    { id: 'dalsi-osvedceni-jine', t: 'Jiné doklady, které chcete ukázat', typ: 'text', ph: 'Název, kdo vydal, platnost' },
-    { id: 'pdf-zverejneni', t: 'Jak zveřejnit PDF osvědčení?', typ: 'radio', moznosti: ['Celá PDF ke stažení, jak jsou', 'PDF se zakrytým datem narození a adresou (doporučujeme)', 'Jen přehled na webu, PDF na vyžádání'], help: 'V PDF je datum narození, dřívější adresa a podpisy. Jde o osobní údaje, proto doporučujeme je zakrýt.' },
-  ]},
-  { id: 'cisla', nazev: 'Čísla a fakta na webu', ikona: 'chart-column', uvod: 'Na webu jsou zatím orientační čísla. Údaje v reklamě musí být pravdivé, jinak hrozí klamavá reklama.', otazky: [
-    { id: 'pocet-revizi', t: 'Kolik revizí jste zhruba udělal celkem?', typ: 'text', ph: 'např. 25 000' },
-    { id: 'pocet-proskolenych', t: 'Kolik lidí jste zhruba proškolil?', typ: 'text', ph: 'např. 1 500' },
-    { id: 'roky-praxe', t: 'Od kterého roku děláte revize?', typ: 'text', ph: 'např. 2003' },
-    { id: 'tym', t: 'Pracujete sám, nebo máte kolegy či subdodavatele?', typ: 'text', ph: 'např. sám, občas kolega elektrikář' },
-  ]},
-  { id: 'uzemi', nazev: 'Kde a jak pracujete', ikona: 'map-pin', otazky: [
-    { id: 'kraje', t: 'Kde chcete zakázky nejvíc?', typ: 'check', moznosti: ['Moravskoslezský kraj', 'Olomoucký a Zlínský kraj', 'Jihomoravský kraj', 'Praha a Střední Čechy', 'Celá ČR', 'Slovensko'] },
-    { id: 'doprava', t: 'Účtujete dopravu? Je nějaká minimální zakázka?', typ: 'text', ph: 'např. doprava nad 50 km, min. 1 revize' },
-    { id: 'rychlost', t: 'Jak rychle zvládnete termín?', typ: 'radio', moznosti: ['Do týdne', 'Do 14 dnů', 'Podle dohody'] },
-    { id: 'expres', t: 'Nabízet expresní termín (např. plošina hned do práce)?', typ: 'radio', moznosti: ['Ano, za příplatek', 'Ano, bez příplatku', 'Ne'] },
-  ]},
-  { id: 'web', nazev: 'Web, e‑learning a klientská zóna', ikona: 'laptop', otazky: [
-    { id: 'elearning-kurzy', t: 'Která online školení spustit v lednu 2027 jako první?', typ: 'check', moznosti: ['BOZP', 'Požární ochrana', 'Řidiči referenti', 'Teorie VZV', 'Práce ve výškách (teorie)', 'Vazači (teorie)'] },
-    { id: 'klientska-zona', t: 'Chcete klientskou zónu (zákazník vidí svá školení, doklady a termíny revizí)?', typ: 'radio', moznosti: ['Ano, hned se spuštěním', 'Ano, později', 'Ne'] },
-    { id: 'pripominky', t: 'Automatické připomínky termínů zákazníkům e‑mailem?', typ: 'radio', moznosti: ['Ano', 'Ne', 'Promyslím'] },
-    { id: 'reference', t: 'Reference na webu?', typ: 'radio', moznosti: ['Nechci žádné', 'Jen obecně (typy klientů, bez jmen)', 'Se jmény firem, které souhlasí'] },
-    { id: 'fotky', t: 'Máte novější fotky z akcí (plošiny, jeřáby, školení)?', typ: 'radio', moznosti: ['Ano, pošlu', 'Nemám, nafotím', 'Stačí současné'] },
-  ]},
-  { id: 'vlastni', nazev: 'Vaše slova', ikona: 'message-square-text', otazky: [
-    { id: 'odlisnost', t: 'Čím se lišíte od konkurence? Proč vás zákazníci volají znovu?', typ: 'area', ph: 'Klidně v bodech' },
-    { id: 'dotazy', t: 'Na co se zákazníci nejčastěji ptají?', typ: 'area', ph: 'Otázky pro sekci Časté dotazy' },
-    { id: 'nechci', t: 'Co na webu určitě nechcete?', typ: 'area' },
-    { id: 'poznamka', t: 'Cokoli dalšího', typ: 'area' },
-  ]},
+type Q = { id: string; sekce: string; t: string; proc: string; typ: 'one' | 'many' | 'text' | 'fields'; moznosti?: string[]; pole?: string[]; ph?: string; jine?: boolean };
+const otazky: Q[] = [
+  // O firmě
+  { id: 'fakturace', sekce: 'O firmě', t: 'Kdo bude zakázky z webu fakturovat?', proc: 'Aby byla na webu uvedená správná firma.', typ: 'one', moznosti: ['Firma REVIZE KUBÍČEK s.r.o.', 'Já osobně jako živnostník', 'Podle druhu zakázky obojí'] },
+  { id: 'adresa', sekce: 'O firmě', t: 'Jakou adresu máme na webu ukázat?', proc: 'Zákazníci rádi vidí, odkud firma je.', typ: 'one', moznosti: ['Sídlo Pátova 1504/8, Ostrava', 'Jinou adresu', 'Raději žádnou, jen v patičce'], jine: true },
+  { id: 'kontakty', sekce: 'O firmě', t: `Nechat na webu telefon ${firma.telefon} a e‑mail ${firma.email}?`, proc: 'Aby vám zákazníci volali na správné číslo.', typ: 'one', moznosti: ['Ano, nechat', 'Chci jiné'], jine: true },
+  { id: 'obcane', sekce: 'O firmě', t: 'Pracujete jen pro firmy, nebo i pro domácnosti?', proc: 'Když jen pro firmy, stačí na webu méně povinných textů.', typ: 'one', moznosti: ['Jen pro firmy', 'I pro domácnosti'] },
+  // Služby
+  { id: 'revize', sekce: 'Co nabízíte', t: 'Které revize chcete na webu nabízet?', proc: 'Na web dáme jen to, co opravdu chcete dělat. Klikněte na všechny, které platí.', typ: 'many', moznosti: ['Pracovní plošiny', 'Nakládací jeřáby (hydraulické ruky)', 'Stavební výtahy', 'Regálové zakladače', 'Kladkostroje a zvedáky do 1 000 kg', 'Jiné jeřáby (mostové, věžové)', 'Elektrické instalace', 'Hromosvody', 'Spotřebiče a nářadí', 'Elektro strojů'], jine: true },
+  { id: 'skoleni', sekce: 'Co nabízíte', t: 'Která školení chcete na webu nabízet?', proc: 'Stejně jako u revizí, jen to, co chcete. Klikněte na všechna, která platí.', typ: 'many', moznosti: ['Obsluha plošin', 'Obsluha VZV', 'Jeřábníci a vazači', 'Hydraulické ruky', 'Stavební výtahy', 'Regálové zakladače', 'Práce ve výškách', 'BOZP', 'Požární ochrana', 'Řidiči referenti', 'První pomoc', 'Motorové pily'], jine: true },
+  { id: 'dalsi', sekce: 'Co nabízíte', t: 'Děláte ještě něco dalšího, co by se hodilo na web?', proc: 'Tohle často nabízí konkurence. Nemusíte nic, jen pokud to děláte nebo chcete dělat.', typ: 'many', moznosti: ['Kontroly vysokozdvižných vozíků', 'Kontroly skladových regálů', 'Kontroly řetězů, lan a popruhů', 'Provozní dokumentace ke strojům', 'Hlídání termínů pro zákazníky', 'Pomoc před kontrolou z inspekce'], jine: true },
+  { id: 'hlavni', sekce: 'Co nabízíte', t: 'Čím se živíte nejvíc?', proc: 'To dáme na webu nejvíc dopředu.', typ: 'one', moznosti: ['Revize plošin a jeřábů', 'Revize elektro', 'Školení', 'Všechno zhruba stejně'] },
+  // Doklady
+  { id: 'obnova', sekce: 'Doklady', t: 'Osvědčení na revize platí do ledna 2027. Jak to vypadá s novými?', proc: 'Jen abychom na webu měli správné datum. Nic se neděje, když to ještě běží.', typ: 'one', moznosti: ['Už mám nová', 'Řeším to, mám termín', 'Zatím jsem to neřešil'] },
+  { id: 'po', sekce: 'Doklady', t: 'Školení požární ochrany vedete vy, nebo kolega?', proc: 'Podle toho napíšeme na web, kdo školení vede.', typ: 'one', moznosti: ['Vedu ho já', 'Vede ho kolega nebo partner', 'Školení PO zatím nechci nabízet'] },
+  { id: 'zakladace', sekce: 'Doklady', t: 'Revize regálových zakladačů v Česku: chcete je nabízet hned, nebo později?', proc: 'Teď je na webu u zakladačů „Připravujeme“. Stačí říct, jestli to tak nechat.', typ: 'one', moznosti: ['Hned, mám vše potřebné', 'Později, nechat „Připravujeme“', 'Vůbec je nenabízet'] },
+  { id: 'pdf', sekce: 'Doklady', t: 'Jak ukázat osvědčení na webu?', proc: 'V osvědčeních je vaše datum narození a adresa. Chceme vás chránit.', typ: 'one', moznosti: ['Zakrýt datum narození a adresu (doporučujeme)', 'Ukázat celé, jak jsou', 'Jen přehled, PDF na vyžádání'] },
+  // Čísla
+  { id: 'cisla', sekce: 'Čísla na webu', t: 'Pár čísel na úvodní stránku. Stačí odhad.', proc: 'Na webu teď svítí 25 000 revizí, 1 500 proškolených a 20 let praxe. Chceme, aby to sedělo.', typ: 'fields', pole: ['Kolik revizí zhruba celkem', 'Kolik lidí zhruba proškoleno', 'Od kterého roku děláte revize'] },
+  // Tým
+  { id: 'tym', sekce: 'Tým', t: 'Co mají na starost Martin, Kuba a Lenka?', proc: 'Ukážeme je na stránce Náš tým. Stačí pár slov.', typ: 'fields', pole: ['Martin', 'Kuba', 'Lenka'] },
+  { id: 'fotky-tym', sekce: 'Tým', t: 'Můžeme dát na web fotky týmu?', proc: 'Fotky lidí budí důvěru. Ale siluety jsou taky v pořádku.', typ: 'one', moznosti: ['Ano, nafotíme se', 'Zatím nechat siluety', 'Fotky lidí nechci'] },
+  { id: 'fotky-akce', sekce: 'Tým', t: 'Máte novější fotky z práce (plošiny, jeřáby, školení)?', proc: 'Čím víc vlastních fotek, tím lepší web.', typ: 'one', moznosti: ['Ano, pošlu je', 'Nemám, ale nafotím', 'Stačí ty, co jsou'] },
+  // Jak pracujete
+  { id: 'kraje', sekce: 'Jak pracujete', t: 'Kde chcete zakázky nejvíc?', proc: 'Podle toho nastavíme texty a vyhledávání.', typ: 'many', moznosti: ['Moravskoslezský kraj', 'Olomoucký a Zlínský kraj', 'Jihomoravský kraj', 'Praha a Střední Čechy', 'Celá Česká republika', 'Slovensko'] },
+  { id: 'termin', sekce: 'Jak pracujete', t: 'Jak rychle obvykle zvládnete termín?', proc: 'Zákazníci se na to ptají nejčastěji.', typ: 'one', moznosti: ['Do týdne', 'Do 14 dnů', 'Podle domluvy'] },
+  { id: 'elearning', sekce: 'Jak pracujete', t: 'Která online školení spustit v lednu jako první?', proc: 'Začneme tím, co zákazníci chtějí nejvíc.', typ: 'many', moznosti: ['BOZP', 'Požární ochrana', 'Řidiči referenti', 'Teorie VZV', 'Práce ve výškách', 'Zatím žádné'] },
+  { id: 'zona', sekce: 'Jak pracujete', t: 'Chcete klientskou zónu, kde zákazník uvidí své doklady a termíny?', proc: 'Na webu je zatím jen ukázka. Nemusí být hned.', typ: 'one', moznosti: ['Ano, co nejdřív', 'Ano, ale později', 'Nechci'] },
+  // Vaše slova
+  { id: 'proc-vy', sekce: 'Vaše slova', t: 'Proč vás zákazníci volají znovu?', proc: 'Vaše vlastní slova napíšou na webu nejlepší text. Klidně jednou větou.', typ: 'text', ph: 'Např. přijedu rychle, poradím, nic nezdržuji…' },
+  { id: 'nechci', sekce: 'Vaše slova', t: 'Je něco, co na webu určitě nechcete?', proc: 'Ať nás nic nepřekvapí.', typ: 'text', ph: 'Klidně cokoli' },
+  { id: 'jine', sekce: 'Vaše slova', t: 'Chcete nám ještě něco říct?', proc: 'Cokoli, co vás napadne. Nebo nic, to je taky v pořádku.', typ: 'text', ph: '' },
 ];
-const kroky = [{ id: 'uvod', nazev: 'Úvod' }, ...sluzby.map((s) => ({ id: s.id, nazev: s.nazev })), ...sekce.map((s) => ({ id: s.id, nazev: s.nazev }))];
+const N = otazky.length;
 ---
-<Base title="Dotazník k novému webu" description="Neveřejný dotazník k novému webu.">
-  <section class="dq-hero">
-    <div class="container dq-hero__in">
-      <span class="dq-badge"><Icon name="lock" size={14} /> Neveřejný odkaz</span>
-      <h1>Dotazník k novému webu</h1>
-      <p>Roberte, díky, že si na to uděláte čas. U každé služby stačí kliknout, jestli ji chcete nabízet a jak je pro vás důležitá. Zabere to asi 15 minut. Odpovědi se průběžně ukládají v tomto prohlížeči, takže se k dotazníku můžete vrátit.</p>
-      <div class="dq-legend">
-        <span class="st st--ok"><Icon name="check" size={13} stroke={3} /> {stavText.ok}</span>
-        <span class="st st--warn"><Icon name="triangle-alert" size={13} /> {stavText.warn}</span>
-        <span class="st st--new"><Icon name="sparkles" size={13} /> {stavText.new}</span>
-      </div>
-    </div>
-  </section>
-
+<Base title="Pár otázek k novému webu" description="Neveřejný dotazník k novému webu.">
   <section class="section section--paper dq-sec">
-    <div class="container dq">
-      <aside class="dq-nav" aria-label="Části dotazníku">
-        <div class="dq-progress"><span data-progress-bar></span></div>
-        <p class="dq-progress__t"><strong data-progress-num>0</strong> % vyplněno</p>
-        <ol>{kroky.map((k) => <li><a href={`#${k.id}`} data-navlink={k.id}>{k.nazev}</a></li>)}</ol>
-      </aside>
+    <div class="container dq" data-dq data-key={WEB3FORMS_KEY} data-mail={MAIL_TO}>
+      <div class="dq-top" data-top hidden>
+        <div class="dq-bar"><span data-bar></span></div>
+        <p class="dq-count"><span data-sekce></span><span>Otázka <b data-num>1</b> z {N}</span></p>
+      </div>
 
-      <form class="dq-form" data-dotaznik data-key={WEB3FORMS_KEY} data-mail={MAIL_TO} novalidate>
-        <div class="dq-card" id="uvod">
-          <h2><Icon name="user-round" size={22} /> Kdo vyplňuje</h2>
-          <div class="form-grid">
-            <div class="field"><label for="dq-jmeno">Jméno</label><input class="input" id="dq-jmeno" name="jmeno" value="Robert Kubíček" /></div>
-            <div class="field"><label for="dq-tel">Telefon pro případné doplnění</label><input class="input" id="dq-tel" name="telefon" placeholder="+420 …" /></div>
-          </div>
+      <!-- Úvod -->
+      <div class="dq-card dq-intro" data-screen="intro">
+        <span class="dq-hi" aria-hidden="true">👋</span>
+        <h1>Dobrý den, Roberte</h1>
+        <p class="dq-lead">Máme pro vás pár jednoduchých otázek k novému webu. Pomůžou nám, aby na webu bylo všechno přesně podle vás.</p>
+        <ul class="dq-points">
+          <li><Icon name="message-circle" size={20} /> Vždy jen jedna otázka a pár možností.</li>
+          <li><Icon name="circle-help" size={20} /> Když nevíte, klikněte na „Nevím, doplním později“. To je úplně v pořádku.</li>
+          <li><Icon name="skip-forward" size={20} /> Každou otázku můžete přeskočit.</li>
+          <li><Icon name="save" size={20} /> Vše se samo ukládá. Můžete přestat a vrátit se později.</li>
+        </ul>
+        <p class="dq-time"><Icon name="clock" size={16} /> Zabere to asi 10 minut.</p>
+        <div class="dq-actions">
+          <button type="button" class="btn btn--yellow" data-start>Začít <Icon name="arrow-right" size={18} /></button>
+          <button type="button" class="btn btn--ghost" data-continue hidden>Pokračovat, kde jsem skončil <Icon name="arrow-right" size={18} /></button>
         </div>
+      </div>
 
-        {sluzby.map((g) => (
-          <div class="dq-card" id={g.id}>
-            <h2>{g.nazev}</h2>
-            <p class="dq-uvod">{g.uvod}</p>
-            <div class="svc-list">
-              {g.polozky.map((p) => (
-                <div class="svc" data-svc={p.id}>
-                  <div class="svc__head">
-                    <div class="svc__txt">
-                      <strong>{p.nazev}</strong>
-                      <small>{p.popis}</small>
-                      <span class={`st st--${p.stav}`}>{p.stav === 'ok' ? <Icon name="check" size={13} stroke={3} /> : p.stav === 'warn' ? <Icon name="triangle-alert" size={13} /> : <Icon name="sparkles" size={13} />} {stavText[p.stav]}</span>
-                      {p.pozn && <em class="svc__pozn">{p.pozn}</em>}
-                    </div>
-                    <div class="seg" role="radiogroup" aria-label={`Nabízet: ${p.nazev}`}>
-                      {['Ano', 'Možná', 'Ne'].map((v) => <label><input type="radio" name={`nabizet__${p.id}`} value={v} /><span>{v}</span></label>)}
-                    </div>
-                  </div>
-                  <div class="svc__more">
-                    <div class="seg seg--pri" role="radiogroup" aria-label="Priorita">
-                      <span class="seg__lbl">Priorita:</span>
-                      {priority.map((r) => <label title={r.h}><input type="radio" name={`priorita__${p.id}`} value={r.t} /><span>{r.t}</span></label>)}
-                    </div>
-                    <input class="input input--sm" name={`pozn__${p.id}`} placeholder="Poznámka (nepovinné)" />
-                  </div>
-                </div>
-              ))}
+      <!-- Otázky -->
+      {otazky.map((q, i) => (
+        <div class="dq-card dq-q" data-screen={String(i)} data-q={q.id} data-typ={q.typ} hidden>
+          <p class="dq-sekce">{q.sekce}</p>
+          <h2>{q.t}</h2>
+          <p class="dq-proc"><Icon name="info" size={16} /> {q.proc}</p>
+          {(q.typ === 'one' || q.typ === 'many') && (
+            <div class:list={['dq-opts', { 'dq-opts--many': q.typ === 'many' }]}>
+              {q.moznosti!.map((m) => <button type="button" class="dq-opt" data-opt={m} aria-pressed="false"><span class="dq-opt__box"><Icon name="check" size={14} stroke={3} /></span>{m}</button>)}
             </div>
-            <div class="field dq-jine"><label for={`jine-${g.id}`}>Něco v této části chybí?</label><input class="input" id={`jine-${g.id}`} name={`jine__${g.id}`} placeholder="Další služba, kterou chcete nabízet" /></div>
-          </div>
-        ))}
-
-        {sekce.map((s) => (
-          <div class="dq-card" id={s.id}>
-            <h2><Icon name={s.ikona} size={22} /> {s.nazev}</h2>
-            {s.uvod && <p class="dq-uvod">{s.uvod}</p>}
-            <div class="q-list">
-              {s.otazky.map((q) => (
-                <fieldset class="q">
-                  <legend>{q.t}</legend>
-                  {q.help && <p class="q__help">{q.help}</p>}
-                  {q.typ === 'text' && <input class="input" name={q.id} placeholder={q.ph} />}
-                  {q.typ === 'area' && <textarea class="input" name={q.id} rows="3" placeholder={q.ph}></textarea>}
-                  {(q.typ === 'radio' || q.typ === 'check') && (
-                    <div class="opts">{q.moznosti!.map((m) => <label class="opt"><input type={q.typ === 'radio' ? 'radio' : 'checkbox'} name={q.id} value={m} /><span>{m}</span></label>)}</div>
-                  )}
-                </fieldset>
-              ))}
+          )}
+          {q.typ === 'many' && <p class="dq-hint">Můžete vybrat víc možností.</p>}
+          {q.typ === 'text' && <textarea class="input dq-text" rows="4" placeholder={q.ph} data-text></textarea>}
+          {q.typ === 'fields' && (
+            <div class="dq-fields">{q.pole!.map((p) => <label class="field"><span>{p}</span><input class="input" data-field={p} placeholder="Stačí odhad nebo pár slov" /></label>)}</div>
+          )}
+          {q.jine && <label class="field dq-jine"><span>Jinak, napíšu sám</span><input class="input" data-jine placeholder="Nepovinné" /></label>}
+          <button type="button" class="dq-nevim" data-nevim aria-pressed="false"><Icon name="circle-help" size={18} /> Nevím, doplním později</button>
+          <div class="dq-nav">
+            <button type="button" class="dq-back" data-back><Icon name="arrow-left" size={18} /> Zpět</button>
+            <div class="dq-nav__r">
+              <button type="button" class="dq-skip" data-skip>Přeskočit</button>
+              <button type="button" class="btn" data-next>{i === N - 1 ? 'Hotovo' : 'Další'} <Icon name="arrow-right" size={18} /></button>
             </div>
           </div>
-        ))}
-
-        <input class="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <div class="dq-card dq-send">
-          <div>
-            <h2>Hotovo?</h2>
-            <p>Odpovědi odešlu Mirkovi. Podle nich web upravíme a pošleme vám ho ke kontrole.</p>
-          </div>
-          <button class="btn btn--yellow" type="submit">Odeslat odpovědi <Icon name="send" size={18} /></button>
         </div>
-        <div class="dq-result" data-result hidden role="status"></div>
-      </form>
+      ))}
+
+      <!-- Shrnutí -->
+      <div class="dq-card" data-screen="end" hidden>
+        <span class="dq-hi" aria-hidden="true">🙌</span>
+        <h2>Děkujeme, to je všechno</h2>
+        <p class="dq-lead">Tady je přehled vašich odpovědí. Kliknutím na otázku ji můžete změnit. Pak stačí odeslat.</p>
+        <ol class="dq-sum" data-sum></ol>
+        <label class="field"><span>Telefon, kdybychom se chtěli na něco doptat (nepovinné)</span><input class="input" data-tel placeholder="+420 …" /></label>
+        <p class="dq-err" data-err hidden></p>
+        <div class="dq-actions">
+          <button type="button" class="btn btn--yellow" data-send>Odeslat odpovědi <Icon name="send" size={18} /></button>
+          <button type="button" class="dq-back" data-back><Icon name="arrow-left" size={18} /> Zpět</button>
+        </div>
+      </div>
+
+      <div class="dq-card dq-done" data-screen="done" hidden>
+        <span class="dq-done__ico"><Icon name="check" size={40} stroke={2.6} /></span>
+        <h2>Odesláno. Moc děkujeme!</h2>
+        <p class="dq-lead">Odpovědi máme. Co jste nevěděl nebo přeskočil, doladíme spolu v klidu po telefonu.</p>
+      </div>
     </div>
   </section>
 </Base>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('[data-dotaznik]')!;
-  const KEY = form.dataset.key || '';
-  const MAIL = form.dataset.mail || '';
-  const STORE = 'dotaznik-rk-v1';
+  const root = document.querySelector<HTMLElement>('[data-dq]')!;
+  const STORE = 'dotaznik-rk-v2';
+  const screens = [...root.querySelectorAll<HTMLElement>('[data-screen]')];
+  const qs = screens.filter((s) => s.dataset.q);
+  const N = qs.length;
+  type A = { vyber?: string[]; text?: string; pole?: Record<string, string>; jine?: string; nevim?: boolean };
+  let ans: Record<string, A> = {};
+  let pos: string = 'intro';
+  try { const s = JSON.parse(localStorage.getItem(STORE) || '{}'); ans = s.ans || {}; pos = s.pos || 'intro'; } catch {}
+  const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ ans, pos })); } catch {} };
 
-  // Obnova a průběžné ukládání odpovědí v prohlížeči
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORE) || '{}') as Record<string, string[]>;
-    for (const [name, vals] of Object.entries(saved)) {
-      form.querySelectorAll<HTMLInputElement>(`[name="${CSS.escape(name)}"]`).forEach((el) => {
-        if (el.type === 'radio' || el.type === 'checkbox') el.checked = vals.includes(el.value);
-        else el.value = vals[0] ?? el.value;
-      });
+  const show = (id: string) => {
+    pos = id; save();
+    screens.forEach((s) => (s.hidden = s.dataset.screen !== id));
+    const i = Number(id);
+    const top = root.querySelector<HTMLElement>('[data-top]')!;
+    top.hidden = isNaN(i);
+    if (!isNaN(i)) {
+      (root.querySelector('[data-num]') as HTMLElement).textContent = String(i + 1);
+      (root.querySelector('[data-bar]') as HTMLElement).style.width = `${((i + 1) / N) * 100}%`;
+      (root.querySelector('[data-sekce]') as HTMLElement).textContent = qs[i].querySelector('.dq-sekce')!.textContent!;
     }
-  } catch {}
-  const collect = () => {
-    const o: Record<string, string[]> = {};
-    new FormData(form).forEach((v, k) => { if (k !== 'botcheck' && String(v).trim()) (o[k] ||= []).push(String(v)); });
-    return o;
+    if (id === 'end') renderSum();
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const svcs = [...form.querySelectorAll<HTMLElement>('[data-svc]')];
-  const bar = document.querySelector<HTMLElement>('[data-progress-bar]')!;
-  const num = document.querySelector<HTMLElement>('[data-progress-num]')!;
-  const groups = [...new Set([...form.querySelectorAll<HTMLInputElement>('input[type=radio], input[type=checkbox]')].filter((i) => !i.name.startsWith('priorita__')).map((i) => i.name))];
-  const update = () => {
-    svcs.forEach((s) => {
-      const v = (s.querySelector('input[name^="nabizet__"]:checked') as HTMLInputElement | null)?.value;
-      s.dataset.state = v === 'Ano' ? 'yes' : v === 'Možná' ? 'maybe' : v === 'Ne' ? 'no' : '';
-    });
-    const done = groups.filter((n) => form.querySelector(`[name="${CSS.escape(n)}"]:checked`)).length;
-    const pct = Math.round((done / groups.length) * 100);
-    bar.style.width = pct + '%'; num.textContent = String(pct);
-    try { localStorage.setItem(STORE, JSON.stringify(collect())); } catch {}
-  };
-  form.addEventListener('input', update); form.addEventListener('change', update); update();
-
-  // Zvýraznění aktuální části v navigaci
-  const links = document.querySelectorAll<HTMLAnchorElement>('[data-navlink]');
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((l) => l.classList.toggle('is-on', l.dataset.navlink === e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
-  form.querySelectorAll('.dq-card[id]').forEach((c) => io.observe(c));
-
-  // Čitelný text odpovědí
-  const toText = () => {
-    const lines: string[] = [`DOTAZNÍK K NOVÉMU WEBU – ${new Date().toLocaleString('cs-CZ')}`, ''];
-    const d = collect();
-    const val = (n: string) => (d[n] || []).join(', ');
-    lines.push(`Vyplnil: ${val('jmeno')}  Tel.: ${val('telefon')}`, '');
-    form.querySelectorAll<HTMLElement>('.dq-card[id]').forEach((card) => {
-      if (card.id === 'uvod') return;
-      lines.push('=== ' + card.querySelector('h2')!.textContent!.trim().toUpperCase() + ' ===');
-      card.querySelectorAll<HTMLElement>('[data-svc]').forEach((s) => {
-        const id = s.dataset.svc!;
-        const n = s.querySelector('strong')!.textContent;
-        const a = val('nabizet__' + id) || '—';
-        const p = val('priorita__' + id); const po = val('pozn__' + id);
-        lines.push(`- ${n}: ${a}${p ? ' | priorita ' + p : ''}${po ? ' | ' + po : ''}`);
-      });
-      const jine = card.querySelector<HTMLInputElement>('[name^="jine__"]');
-      if (jine?.value.trim()) lines.push(`- Další: ${jine.value.trim()}`);
-      card.querySelectorAll<HTMLElement>('fieldset.q').forEach((q) => {
-        const name = (q.querySelector('[name]') as HTMLInputElement).name;
-        lines.push(`- ${q.querySelector('legend')!.textContent}: ${val(name) || '—'}`);
-      });
-      lines.push('');
-    });
-    return lines.join('\n');
-  };
-
-  const result = form.querySelector<HTMLElement>('[data-result]')!;
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if ((form.querySelector('[name=botcheck]') as HTMLInputElement).value) return;
-    const text = toText();
-    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
-    btn.disabled = true; btn.classList.add('is-loading');
-    let sent = false;
-    if (KEY) {
-      try {
-        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: KEY, subject: 'Dotazník k webu – odpovědi Roberta Kubíčka', from_name: 'Dotazník skoleniarevize', odpovedi: text, ...Object.fromEntries(Object.entries(collect()).map(([k, v]) => [k, v.join(', ')])) }) });
-        sent = (await r.json()).success === true;
-      } catch {}
-    }
-    btn.disabled = false; btn.classList.remove('is-loading');
-    result.hidden = false;
-    if (sent) {
-      result.innerHTML = '<div class="dq-ok"><strong>Děkujeme, odpovědi jsou odeslané.</strong><p>Mirek se vám ozve, až bude web upravený.</p></div>';
-    } else {
-      const mail = `mailto:${MAIL}?subject=${encodeURIComponent('Dotazník k webu – odpovědi')}&body=${encodeURIComponent(text.slice(0, 1800) + (text.length > 1800 ? '\n\n(Celé odpovědi vložte ze schránky – tlačítko Zkopírovat.)' : ''))}`;
-      result.innerHTML = `<div class="dq-fb"><strong>Poslední krok: odešlete odpovědi e‑mailem</strong><p>Klikněte na „Zkopírovat odpovědi“, potom „Otevřít e‑mail“ a odpovědi vložte do zprávy (Ctrl+V).</p><div class="btns"><button type="button" class="btn btn--yellow" data-copy>Zkopírovat odpovědi</button><a class="btn btn--ghost" href="${mail}">Otevřít e‑mail</a><button type="button" class="btn btn--ghost" data-dl>Stáhnout jako soubor</button></div><p class="dq-fb__s" data-copied hidden>Zkopírováno.</p></div>`;
-      result.querySelector('[data-copy]')!.addEventListener('click', async () => { try { await navigator.clipboard.writeText(text); (result.querySelector('[data-copied]') as HTMLElement).hidden = false; } catch {} });
-      result.querySelector('[data-dl]')!.addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' })); a.download = 'dotaznik-odpovedi.txt'; a.click(); });
-    }
-    result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  // Načíst uložené odpovědi do formuláře
+  qs.forEach((s) => {
+    const a = ans[s.dataset.q!]; if (!a) return;
+    s.querySelectorAll<HTMLElement>('[data-opt]').forEach((b) => b.setAttribute('aria-pressed', String(!!a.vyber?.includes(b.dataset.opt!))));
+    const t = s.querySelector<HTMLTextAreaElement>('[data-text]'); if (t && a.text) t.value = a.text;
+    s.querySelectorAll<HTMLInputElement>('[data-field]').forEach((f) => (f.value = a.pole?.[f.dataset.field!] || ''));
+    const j = s.querySelector<HTMLInputElement>('[data-jine]'); if (j && a.jine) j.value = a.jine;
+    s.querySelector('[data-nevim]')!.setAttribute('aria-pressed', String(!!a.nevim));
   });
+
+  const read = (s: HTMLElement): A => {
+    const a: A = {};
+    const v = [...s.querySelectorAll<HTMLElement>('[data-opt][aria-pressed="true"]')].map((b) => b.dataset.opt!); if (v.length) a.vyber = v;
+    const t = s.querySelector<HTMLTextAreaElement>('[data-text]')?.value.trim(); if (t) a.text = t;
+    const f: Record<string, string> = {}; s.querySelectorAll<HTMLInputElement>('[data-field]').forEach((x) => { if (x.value.trim()) f[x.dataset.field!] = x.value.trim(); }); if (Object.keys(f).length) a.pole = f;
+    const j = s.querySelector<HTMLInputElement>('[data-jine]')?.value.trim(); if (j) a.jine = j;
+    if (s.querySelector('[data-nevim]')!.getAttribute('aria-pressed') === 'true') a.nevim = true;
+    return a;
+  };
+  const store = (s: HTMLElement) => { const a = read(s); if (Object.keys(a).length) ans[s.dataset.q!] = a; else delete ans[s.dataset.q!]; save(); };
+  const idx = (s: HTMLElement) => qs.indexOf(s);
+  const next = (s: HTMLElement) => show(idx(s) + 1 < N ? String(idx(s) + 1) : 'end');
+
+  qs.forEach((s) => {
+    const one = s.dataset.typ === 'one';
+    s.querySelectorAll<HTMLElement>('[data-opt]').forEach((b) => b.addEventListener('click', () => {
+      if (one) s.querySelectorAll('[data-opt]').forEach((x) => x !== b && x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      s.querySelector('[data-nevim]')!.setAttribute('aria-pressed', 'false');
+      store(s);
+      if (one && b.getAttribute('aria-pressed') === 'true' && !s.querySelector('[data-jine]')) setTimeout(() => next(s), 350);
+    }));
+    s.querySelector('[data-nevim]')!.addEventListener('click', (e) => {
+      const b = e.currentTarget as HTMLElement; const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      if (on) s.querySelectorAll('[data-opt]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      store(s); if (on) setTimeout(() => next(s), 350);
+    });
+    s.querySelectorAll('input, textarea').forEach((el) => el.addEventListener('input', () => store(s)));
+    s.querySelector('[data-next]')!.addEventListener('click', () => { store(s); next(s); });
+    s.querySelector('[data-skip]')!.addEventListener('click', () => next(s));
+    s.querySelector('[data-back]')!.addEventListener('click', () => show(idx(s) > 0 ? String(idx(s) - 1) : 'intro'));
+  });
+  root.querySelector('[data-start]')!.addEventListener('click', () => show('0'));
+  const cont = root.querySelector<HTMLElement>('[data-continue]')!;
+  if (pos !== 'intro' && pos !== 'done') { cont.hidden = false; cont.addEventListener('click', () => show(pos)); (root.querySelector('[data-start]') as HTMLElement).innerHTML = 'Začít znovu od první otázky'; }
+  root.querySelector('[data-screen="end"] [data-back]')!.addEventListener('click', () => show(String(N - 1)));
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const fmt = (a?: A) => {
+    if (!a) return '';
+    const p: string[] = [];
+    if (a.vyber) p.push(a.vyber.join(', '));
+    if (a.pole) p.push(Object.entries(a.pole).map(([k, v]) => `${k}: ${v}`).join('; '));
+    if (a.text) p.push(a.text);
+    if (a.jine) p.push(`Jinak: ${a.jine}`);
+    if (a.nevim) p.push('Nevím, doplním později');
+    return p.join(' · ');
+  };
+  const renderSum = () => {
+    root.querySelector('[data-sum]')!.innerHTML = qs.map((s, i) => {
+      const v = fmt(ans[s.dataset.q!]);
+      return `<li><button type="button" data-goto="${i}"><span class="dq-sum__q">${esc(s.querySelector('h2')!.textContent!)}</span><span class="dq-sum__a${v ? '' : ' is-empty'}">${v ? esc(v) : 'Přeskočeno'}</span></button></li>`;
+    }).join('');
+  };
+  root.querySelector('[data-sum]')!.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-goto]'); if (b) show(b.dataset.goto!); });
+
+  root.querySelector('[data-send]')!.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement; btn.disabled = true; btn.classList.add('is-loading');
+    const tel = (root.querySelector('[data-tel]') as HTMLInputElement).value.trim();
+    const body: Record<string, string> = { access_key: root.dataset.key!, subject: 'Dotazník k webu – odpovědi od Roberta', from_name: 'Dotazník Školení a revize' };
+    if (tel) body['Telefon'] = tel;
+    qs.forEach((s, i) => { body[`${String(i + 1).padStart(2, '0')}. ${s.querySelector('h2')!.textContent}`] = fmt(ans[s.dataset.q!]) || 'Přeskočeno'; });
+    let ok = false;
+    try { const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }); ok = r.ok && (await r.json()).success; } catch {}
+    btn.disabled = false; btn.classList.remove('is-loading');
+    if (ok) { show('done'); return; }
+    const txt = Object.entries(body).filter(([k]) => !['access_key', 'subject', 'from_name'].includes(k)).map(([k, v]) => `${k}\n${v}\n`).join('\n');
+    const err = root.querySelector<HTMLElement>('[data-err]')!;
+    err.innerHTML = `Odeslání se tentokrát nepovedlo, odpovědi jsou ale uložené. Zkuste to prosím za chvíli znovu, nebo je <a href="mailto:${root.dataset.mail}?subject=${encodeURIComponent('Dotazník k webu')}&body=${encodeURIComponent(txt)}">pošlete e‑mailem</a>.`;
+    err.hidden = false;
+  });
+
+  // Úvodní obrazovka (bez přepsání uložené pozice)
+  screens.forEach((s) => (s.hidden = s.dataset.screen !== 'intro'));
 </script>
 
 <style>
-  .dq-hero { background: radial-gradient(900px 400px at 90% -20%, rgba(27,132,224,.35), transparent 60%), var(--ink); color: #fff; padding: clamp(30px, 4vw, 56px) 0 clamp(34px, 4vw, 60px); }
-  .dq-hero__in { max-width: 860px; }
-  .dq-hero h1 { color: #fff; margin: .7rem 0 .6rem; }
-  .dq-hero p { color: #b9c6da; font-size: 1.05rem; margin: 0 0 1.2rem; }
-  .dq-badge { display: inline-flex; gap: .4rem; align-items: center; padding: .4rem .8rem; border-radius: 999px; background: rgba(255,198,26,.12); border: 1px solid rgba(255,198,26,.35); color: var(--yellow); font: 700 .78rem/1 var(--font-head); }
-  .dq-legend { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .st { display: inline-flex; align-items: center; gap: .3rem; width: fit-content; padding: .28rem .6rem; border-radius: 999px; font: 700 .74rem/1 var(--font-head); }
-  .st--ok { background: #e3f6ec; color: #1d7a48; }
-  .st--warn { background: #fff3d6; color: #8a5a00; }
-  .st--new { background: #e8f1fd; color: #1b65b3; }
-  .dq-sec { padding-top: clamp(24px, 3vw, 40px); }
-  .dq { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
-  @media (max-width: 960px) { .dq { grid-template-columns: 1fr; } .dq-nav { position: static !important; } .dq-nav ol { display: none; } }
-  .dq-nav { position: sticky; top: 120px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
-  .dq-progress { height: 8px; border-radius: 8px; background: var(--paper); overflow: hidden; }
-  .dq-progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--blue), var(--blue-2)); transition: width .5s var(--ease); }
-  .dq-progress__t { margin: .6rem 0 .9rem; font-size: .88rem; color: var(--muted); }
-  .dq-nav ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; counter-reset: k; }
-  .dq-nav a { display: flex; gap: .6rem; padding: .5rem .6rem; border-radius: 10px; font: 600 .88rem/1.3 var(--font-head); color: var(--muted); transition: background .2s, color .2s; }
-  .dq-nav a::before { counter-increment: k; content: counter(k); width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--paper); font-size: .72rem; }
-  .dq-nav a:hover, .dq-nav a.is-on { background: var(--blue-soft); color: var(--blue); }
-  .dq-nav a.is-on::before { background: var(--blue); color: #fff; }
-  .dq-form { display: grid; gap: 18px; }
-  .dq-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: clamp(20px, 3vw, 32px); scroll-margin-top: 120px; }
-  .dq-card h2 { display: flex; gap: .6rem; align-items: center; font-size: clamp(1.25rem, 2vw, 1.55rem); margin: 0 0 .5rem; }
-  .dq-card h2 :global(svg) { color: var(--blue); }
-  .dq-uvod { color: var(--muted); margin: 0 0 1.1rem; font-size: .95rem; }
-  .svc-list { display: grid; gap: 10px; }
-  .svc { border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; transition: border-color .3s, background .3s; }
-  .svc[data-state="yes"] { border-color: rgba(27,132,224,.55); background: #f6faff; }
-  .svc[data-state="maybe"] { border-color: rgba(255,198,26,.7); background: #fffcf2; }
-  .svc[data-state="no"] { opacity: .6; }
-  .svc__head { display: flex; gap: 1rem; justify-content: space-between; align-items: flex-start; }
-  @media (max-width: 640px) { .svc__head { flex-direction: column; } }
-  .svc__txt { display: grid; gap: .35rem; }
-  .svc__txt strong { font: 700 1rem/1.3 var(--font-head); color: var(--ink); }
-  .svc__txt small { color: var(--muted); font-size: .88rem; line-height: 1.4; }
-  .svc__pozn { font-style: normal; font-size: .82rem; color: #6a5a2a; background: #fffaeb; border-left: 3px solid var(--yellow); padding: .35rem .6rem; border-radius: 4px; }
-  .seg { display: inline-flex; flex: none; padding: 4px; border-radius: 12px; background: var(--paper); gap: 2px; align-items: center; }
-  .seg label { position: relative; cursor: pointer; }
-  .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .seg label span { display: block; padding: .5rem .85rem; border-radius: 9px; font: 700 .85rem/1 var(--font-head); color: var(--muted); transition: background .25s, color .25s, box-shadow .25s; }
-  .seg input:checked + span { background: #fff; color: var(--ink); box-shadow: var(--shadow); }
-  .seg input:focus-visible + span { outline: 2px solid var(--blue); }
-  .seg input[value="Ano"]:checked + span { background: var(--blue); color: #fff; }
-  .seg input[value="Možná"]:checked + span { background: var(--yellow); color: var(--ink); }
-  .seg__lbl { font: 600 .8rem/1 var(--font-head); color: var(--muted); padding: 0 .4rem 0 .5rem; }
-  .svc__more { display: none; gap: .7rem; align-items: center; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
-  .svc[data-state="yes"] .svc__more, .svc[data-state="maybe"] .svc__more { display: flex; }
-  .input--sm { flex: 1; min-width: 200px; padding: .6em .9em; font-size: .92rem; }
+  .dq-sec { min-height: 70vh; scroll-margin-top: 100px; }
+  .dq { max-width: 760px; scroll-margin-top: 110px; }
+  .dq-top { margin-bottom: 16px; }
+  .dq-bar { height: 8px; border-radius: 99px; background: #dde5ef; overflow: hidden; }
+  .dq-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--blue), var(--blue-2)); border-radius: inherit; transition: width .5s var(--ease); }
+  .dq-count { display: flex; justify-content: space-between; margin: .6rem 0 0; font: 600 .9rem/1.2 var(--font-head); color: var(--muted); }
+  .dq-card { background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: clamp(24px, 4vw, 48px); box-shadow: var(--shadow); animation: faqIn .45s var(--ease); }
+  .dq-card[hidden] { display: none; }
+  .dq-hi { font-size: 2.6rem; display: block; margin-bottom: .6rem; }
+  .dq-intro h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .dq-lead { font-size: 1.15rem; color: var(--muted); }
+  .dq-points { list-style: none; padding: 0; margin: 1.6rem 0; display: grid; gap: .9rem; }
+  .dq-points li { display: flex; gap: .8rem; align-items: flex-start; font-size: 1.05rem; }
+  .dq-points :global(svg) { color: var(--blue); flex: none; margin-top: .15rem; }
+  .dq-time { display: flex; gap: .45rem; align-items: center; color: var(--muted); }
+  .dq-actions { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin-top: 1.4rem; }
+  .dq-actions [hidden] { display: none; }
+  .dq-sekce { font: 700 .78rem/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: .8rem; }
+  .dq-q h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin-bottom: .5rem; }
+  .dq-proc { display: flex; gap: .5rem; align-items: flex-start; color: var(--muted); font-size: 1rem; margin-bottom: 1.6rem; }
+  .dq-proc :global(svg) { color: var(--blue); flex: none; margin-top: .25rem; }
+  .dq-opts { display: grid; gap: 10px; }
+  .dq-opts--many { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 600px) { .dq-opts--many { grid-template-columns: 1fr; } }
+  .dq-opt { display: flex; align-items: center; gap: .9rem; text-align: left; padding: 16px 18px; border-radius: 16px; border: 2px solid var(--line); background: #fff; font: 650 1.05rem/1.3 var(--font-head); color: var(--ink); cursor: pointer; transition: border-color .2s, background .2s, transform .2s var(--ease); }
+  .dq-opt:hover { border-color: rgba(27,132,224,.5); transform: translateY(-1px); }
+  .dq-opt__box { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 2px solid #c5d0de; display: grid; place-items: center; color: transparent; transition: all .2s; }
+  .dq-opts--many .dq-opt__box { border-radius: 8px; }
+  .dq-opt[aria-pressed="true"] { border-color: var(--blue); background: #f0f7ff; }
+  .dq-opt[aria-pressed="true"] .dq-opt__box { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .dq-hint { margin: .7rem 0 0; color: var(--muted); font-size: .9rem; }
+  .dq-text { font-size: 1.05rem; }
+  .dq-fields { display: grid; gap: 14px; }
+  .dq-fields .field span, .dq-jine span, .dq-card > .field span { font: 650 .95rem/1.2 var(--font-head); }
   .dq-jine { margin-top: 14px; }
-  .q-list { display: grid; gap: 18px; }
-  .q { border: 0; margin: 0; padding: 0; display: grid; gap: .55rem; }
-  .q legend { font: 700 1rem/1.35 var(--font-head); color: var(--ink); margin-bottom: .5rem; padding: 0; }
-  .q__help { margin: -.3rem 0 .2rem; font-size: .86rem; color: var(--muted); }
-  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
-  .opt { position: relative; cursor: pointer; }
-  .opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .opt span { display: block; padding: .65rem 1rem; border-radius: 12px; border: 1.5px solid var(--line); font-size: .92rem; line-height: 1.3; transition: border-color .25s, background .25s, color .25s; }
-  .opt:hover span { border-color: rgba(27,132,224,.45); }
-  .opt input:checked + span { border-color: var(--blue); background: var(--blue-soft); color: var(--ink); font-weight: 600; }
-  .opt input:focus-visible + span { outline: 2px solid var(--blue); }
-  .dq-send { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; background: var(--ink); color: #fff; border: 0; }
-  .dq-send h2 { color: #fff; } .dq-send p { margin: 0; color: #b9c6da; }
-  .dq-ok, .dq-fb { padding: 22px 24px; border-radius: 18px; }
-  .dq-ok { background: #e3f6ec; color: #1d5a38; }
-  .dq-fb { background: #fff; border: 2px solid var(--yellow); }
-  .dq-fb p { color: var(--muted); }
-  .dq-fb .btn--ghost { color: var(--ink); }
-  .dq-fb__s { color: #1d7a48 !important; font-weight: 700; margin: .6rem 0 0; }
+  .dq-nevim { display: inline-flex; gap: .5rem; align-items: center; margin-top: 18px; padding: .8em 1.1em; border-radius: 999px; border: 1.5px dashed #b9c6d6; background: none; color: var(--muted); font: 650 .98rem/1 var(--font-head); cursor: pointer; transition: all .2s; }
+  .dq-nevim:hover { border-color: var(--blue); color: var(--blue); }
+  .dq-nevim[aria-pressed="true"] { border-style: solid; border-color: #e0a400; background: #fff6da; color: #7a5600; }
+  .dq-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .dq-nav__r { display: flex; gap: .8rem; align-items: center; }
+  .dq-back, .dq-skip { display: inline-flex; gap: .4rem; align-items: center; border: 0; background: none; color: var(--muted); font: 650 .98rem/1 var(--font-head); cursor: pointer; padding: .6em .2em; }
+  .dq-back:hover, .dq-skip:hover { color: var(--ink); }
+  .dq-sum { list-style: none; padding: 0; margin: 1.4rem 0; display: grid; gap: 8px; }
+  .dq-sum :global(button) { width: 100%; text-align: left; display: grid; gap: .25rem; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: #fff; cursor: pointer; font: inherit; color: inherit; }
+  .dq-sum :global(button:hover) { border-color: var(--blue); }
+  .dq-sum :global(.dq-sum__q) { font: 700 .92rem/1.3 var(--font-head); }
+  .dq-sum :global(.dq-sum__a) { color: var(--blue); font-size: .92rem; }
+  .dq-sum :global(.dq-sum__a.is-empty) { color: var(--muted); font-style: italic; }
+  .dq-err { margin: 1rem 0 0; padding: .9rem 1.1rem; border-radius: 12px; background: #fff3e0; color: #8a4b00; }
+  .dq-err :global(a) { text-decoration: underline; font-weight: 700; }
+  .dq-done { text-align: center; }
+  .dq-done__ico { width: 88px; height: 88px; margin: 0 auto 1.2rem; border-radius: 50%; display: grid; place-items: center; background: #e3f6ec; color: var(--ok); animation: pop .6s var(--ease); }
 </style>
