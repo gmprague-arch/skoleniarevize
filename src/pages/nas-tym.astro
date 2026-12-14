@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Person from '../components/Person.astro';
+import Icon from '../components/Icon.astro';
+import { tym, firma } from '../data/site';
+const oblasti = [
+  { ikona: 'plosina', t: 'Revize', p: 'Plošiny, jeřáby, stavební výtahy, kladkostroje a elektro.', kdo: 'Martin a Kuba', h: '/revize' },
+  { ikona: 'graduation-cap', t: 'Školení', p: 'Obsluha techniky, práce ve výškách, BOZP a řidiči.', kdo: 'Robert Kubíček', h: '/skoleni' },
+  { ikona: 'headset', t: 'Podpora a faktury', p: 'Nabídky, termíny, faktury a hlídání lhůt.', kdo: 'Lenka', h: '/poptavka' },
+];
+---
+<Base title="Náš tým" description="Lidé za REVIZE KUBÍČEK s.r.o.: revizní technici, školitel a podpora. Jednáte přímo s námi.">
+  <PageHero title="Lidé, kteří k vám přijedou" eyebrow="Náš tým" foto="img_2337" lead="Malý tým, žádné call centrum. Revizi i školení s vámi domluví člověk, který ho pak sám udělá." crumbs={[{ href: '/nas-tym', label: 'Náš tým' }]} />
+  <section class="section">
+    <div class="container">
+      <div class="team">{tym.map((c, i) => <Person c={c} d={i} />)}</div>
+      <p class="tym-pozn" data-reveal><Icon name="info" size={16} /> Fotky a přesné role doplníme. Zatím ukazujeme siluety.</p>
+    </div>
+  </section>
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow" data-reveal>Kdo vám s čím pomůže</p><h2 data-reveal style="--d:1">Každá oblast má svého člověka</h2></div></div>
+      <div class="obl">
+        {oblasti.map((o, i) => (
+          <a href={o.h} class="card obl__c" data-reveal style={`--d:${i}`}>
+            <span class="icon-badge"><Icon name={o.ikona} size={24} /></span>
+            <h3>{o.t}</h3><p>{o.p}</p>
+            <span class="obl__kdo"><Icon name="user-round" size={16} /> {o.kdo}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container cta-row" data-reveal>
+      <div><h2>Chcete s námi mluvit?</h2><p class="lead">Zavolejte nebo pošlete poptávku. Ozveme se do druhého pracovního dne.</p></div>
+      <div class="btns"><a href="/poptavka" class="btn btn--yellow">Poskládat poptávku <Icon name="arrow-right" size={18} /></a><a href={firma.telefonHref} class="btn btn--ghost"><Icon name="phone" size={18} /> {firma.telefon}</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .tym-pozn { display: flex; gap: .5rem; align-items: center; margin: 1.4rem 0 0; color: var(--muted); font-size: .9rem; }
+  .obl { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 22px); }
+  @media (max-width: 900px) { .obl { grid-template-columns: 1fr; } }
+  .obl__c { display: flex; flex-direction: column; }
+  .obl__c h3 { margin: 1.2rem 0 .4rem; }
+  .obl__c p { color: var(--muted); }
+  .obl__kdo { margin-top: auto; display: inline-flex; gap: .4rem; align-items: center; font: 700 .92rem/1 var(--font-head); color: var(--blue); }
+  .cta-row { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; padding: clamp(28px, 4vw, 52px); border-radius: 28px; background: var(--paper); }
+  .cta-row h2 { margin-bottom: .3em; }
+  .cta-row .lead { margin: 0; }
+</style>

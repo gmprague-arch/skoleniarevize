@@ -1,8 +1,9 @@
 ---
 import Icon from './Icon.astro';
+import AddToCart from './AddToCart.astro';
 import { firma } from '../data/site';
-interface Props { facts: { ikona: string; label: string; value: string }[]; ctaHref: string; ctaLabel: string }
-const { facts, ctaHref, ctaLabel } = Astro.props;
+interface Props { facts: { ikona: string; label: string; value: string }[]; addId: string; addNazev: string; addTyp: 'revize' | 'skoleni' }
+const { facts, addId, addNazev, addTyp } = Astro.props;
 ---
 <section class="section detail">
   <div class="container detail__in">
@@ -15,7 +16,8 @@ const { facts, ctaHref, ctaLabel } = Astro.props;
             <div class="fact"><dt><Icon name={f.ikona} size={18} />{f.label}</dt><dd>{f.value}</dd></div>
           ))}
         </dl>
-        <a href={ctaHref} class="btn btn--yellow side__btn">{ctaLabel} <Icon name="arrow-right" size={18} /></a>
+        <div class="side__btn"><AddToCart id={addId} nazev={addNazev} typ={addTyp} /></div>
+        <a href="/poptavka" class="side__go">Zobrazit poptávku <Icon name="arrow-right" size={16} /></a>
         <a href={firma.telefonHref} class="side__phone"><Icon name="phone" size={18} /><span><small>Raději zavoláte?</small>{firma.telefon}</span></a>
       </div>
     </aside>
@@ -31,7 +33,8 @@ const { facts, ctaHref, ctaLabel } = Astro.props;
   .fact dt { display: flex; gap: .5rem; align-items: center; font: 700 .78rem/1 var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; }
   .fact dt svg { color: var(--blue); }
   .fact dd { margin: 0; font-weight: 550; font-size: .96rem; }
-  .side__btn { width: 100%; justify-content: center; }
+  .side__btn .btn { width: 100%; justify-content: center; }
+  .side__go { display: flex; justify-content: center; gap: .35rem; align-items: center; margin: .8rem 0 0; font: 700 .9rem/1 var(--font-head); color: var(--blue); }
   .side__phone { display: flex; gap: .8rem; align-items: center; margin-top: 1rem; padding: .9rem 1rem; border-radius: 14px; background: var(--paper); font: 750 1.05rem/1.2 var(--font-head); transition: background .2s; }
   .side__phone:hover { background: var(--blue-soft); }
   .side__phone svg { color: var(--blue); }

@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { firma, skoleni, revize } from '../data/site';
+import { firma, revizeKategorie, skoleniKategorie } from '../data/site';
 const rok = new Date().getFullYear();
 ---
 <footer class="footer">
@@ -11,8 +11,8 @@ const rok = new Date().getFullYear();
         <p>Napište, co potřebujete. Do druhého pracovního dne dostanete nabídku a termín.</p>
       </div>
       <div class="btns">
-        <a href="/poptavka?typ=skoleni" class="btn btn--yellow">Poptat školení <Icon name="arrow-right" size={18} /></a>
-        <a href="/poptavka?typ=revize" class="btn btn--white">Poptat revizi <Icon name="arrow-right" size={18} /></a>
+        <a href="/poptavka?typ=revize" class="btn btn--yellow">Poptat revizi <Icon name="arrow-right" size={18} /></a>
+        <a href="/poptavka?typ=skoleni" class="btn btn--white">Poptat školení <Icon name="arrow-right" size={18} /></a>
       </div>
     </div>
     <div class="footer__grid">
@@ -23,14 +23,18 @@ const rok = new Date().getFullYear();
         <a href={`mailto:${firma.email}`} class="footer__mail"><Icon name="mail" size={18} /> {firma.email}</a>
       </div>
       <div>
-        <h3>Školení</h3>
-        <ul>{skoleni.map((s) => <li><a href={`/skoleni/${s.slug}`}>{s.nazev}</a></li>)}</ul>
+        <h3>Revize</h3>
+        <ul>{revizeKategorie.map((k) => <li><a href={`/revize/${k.slug}`}>{k.nazev}</a></li>)}</ul>
+        <h3 class="mt">Školení</h3>
+        <ul>{skoleniKategorie.map((k) => <li><a href={`/skoleni/${k.slug}`}>{k.nazev}</a></li>)}<li><a href="/e-learning">E‑learning</a></li></ul>
       </div>
       <div>
-        <h3>Revize</h3>
-        <ul>{revize.map((r) => <li><a href={`/revize/${r.slug}`}>{r.nazev}</a></li>)}</ul>
-        <h3 class="mt">Firma</h3>
+        <h3>Firma</h3>
         <ul>
+          <li><a href="/nas-tym">Náš tým</a></li>
+          <li><a href="/kontakt">Kontakt</a></li>
+          <li><a href="/poptavka">Poptávka</a></li>
+          <li><a href="/klientska-zona">Klientská zóna</a></li>
           <li><a href="/osvedceni">Osvědčení</a></li>
           <li><a href="/legislativa">Legislativa</a></li>
           <li><a href="/caste-dotazy">Časté dotazy</a></li>

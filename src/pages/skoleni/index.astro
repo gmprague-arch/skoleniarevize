@@ -1,27 +1,32 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
+import Tile from '../../components/Tile.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import HelpBand from '../../components/HelpBand.astro';
 import Icon from '../../components/Icon.astro';
-import { skoleni } from '../../data/site';
+import { skoleni, skoleniKategorie, clenPro } from '../../data/site';
 ---
-<Base title="Školení obsluhy a zaměstnanců" description="Školení obsluhy VZV, pracovních plošin, práce ve výškách, jeřábníků a vazačů, BOZP, PO a řidičů referentů přímo u vás. ČR i SR.">
-  <PageHero title="Školení, které vaši lidé opravdu využijí" eyebrow="Školení" lead="Vstupní i opakovací školení přímo ve vašem provozu, na technice, se kterou vaši lidé pracují. Rozsah, termín a doklady domluvíme předem." crumbs={[{ href: '/skoleni', label: 'Školení' }]}>
-    <div class="btns hero-btns" data-reveal style="--d:3"><a href="/poptavka?typ=skoleni" class="btn btn--yellow">Poptat školení <Icon name="arrow-right" size={18} /></a></div>
+<Base title="Školení obsluhy a zaměstnanců" description="Školení obsluhy plošin, VZV, jeřábů a vazačů, hydraulických rukou, práce ve výškách, BOZP, PO a řidičů referentů přímo u vás. ČR i SR.">
+  <PageHero title="Školení obsluhy techniky a bezpečnosti práce" eyebrow="Školení" foto="img_2302" lead="Vyberte školení, přidejte je do poptávky a napište, kolik lidí potřebujete proškolit. Školíme přímo u vás, na vaší technice." crumbs={[{ href: '/skoleni', label: 'Školení' }]}>
+    <div class="btns hero-btns" data-reveal style="--d:3"><a href="/poptavka?typ=skoleni" class="btn btn--yellow">Poskládat poptávku <Icon name="arrow-right" size={18} /></a></div>
   </PageHero>
   <section class="section">
     <div class="container">
-      <div class="grid grid-3">
-        {skoleni.map((s, i) => <ServiceCard href={`/skoleni/${s.slug}`} ikona={s.ikona} nazev={s.nazev} text={s.kratce} tag={s.online ? 'i online 2027' : undefined} d={i % 3} />)}
+      <div class="tiles tiles--2">
+        {skoleniKategorie.map((k, i) => <Tile href={`/skoleni/${k.slug}`} nazev={k.nazev} text={k.kratce} foto={k.foto} ikona={k.ikona} meta={`${skoleni.filter((s) => s.kat === k.slug).length} školení`} size="lg" d={i} />)}
       </div>
     </div>
   </section>
-  <section class="section section--paper">
-    <div class="container grid grid-3">
-      <div class="card" data-reveal><span class="icon-badge"><Icon name="building-2" size={24} /></span><h3 style="margin-top:1.2rem">U vás ve firmě</h3><p style="color:var(--muted);margin:0">Všichni najednou, nebo po skupinách podle směn. Zaměstnanci nikam necestují.</p></div>
-      <div class="card" data-reveal style="--d:1"><span class="icon-badge"><Icon name="file-check" size={24} /></span><h3 style="margin-top:1.2rem">Doklady pro kontrolu</h3><p style="color:var(--muted);margin:0">Záznamy o školení, osnovy a testy připravené pro inspekci práce i pojišťovnu.</p></div>
-      <div class="card" data-reveal style="--d:2"><span class="icon-badge"><Icon name="bell-ring" size={24} /></span><h3 style="margin-top:1.2rem">Hlídání lhůt</h3><p style="color:var(--muted);margin:0">Ozvu se, když se blíží termín opakovacího školení.</p></div>
-    </div>
-  </section>
+  {skoleniKategorie.map((k, ki) => (
+    <section class:list={['section', { 'section--paper': ki % 2 === 0 }]} id={k.slug}>
+      <div class="container">
+        <div class="section-head"><div><p class="eyebrow" data-reveal>Školení</p><h2 data-reveal style="--d:1">{k.nazev}</h2></div><a href={`/skoleni/${k.slug}`} class="btn btn--ghost" data-reveal>Více o kategorii <Icon name="arrow-right" size={18} /></a></div>
+        <div class="items">
+          {skoleni.filter((s) => s.kat === k.slug).map((s, i) => <ItemCard href={`/skoleni/${s.slug}`} id={`skoleni:${s.slug}`} typ="skoleni" nazev={s.nazev} text={s.kratce} ikona={s.ikona} foto={s.foto} tag={s.online ? 'i online 2027' : undefined} d={i % 3} />)}
+        </div>
+      </div>
+    </section>
+  ))}
+  <HelpBand c={clenPro('skoleni')} title="Školení vede Robert Kubíček" text="Revizní technik a školitel s praxí přes 20 let. Ví, kde obsluha chybuje, protože techniku sám reviduje." />
 </Base>
-

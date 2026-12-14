@@ -1,32 +1,32 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
+import Tile from '../../components/Tile.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import HelpBand from '../../components/HelpBand.astro';
 import Icon from '../../components/Icon.astro';
-import { revize } from '../../data/site';
-const typy = ['Pojízdné pracovní plošiny', 'Nakládací jeřáby', 'Kladkostroje', 'Zdvihací stoly', 'Nakládací a sklopné rampy', 'Automobilové zvedáky', 'Manipulátory', 'Stavební výtahy', 'Regálové zakladače', 'Elektrická zařízení', 'Hromosvody'];
+import { revize, revizeKategorie, clenPro } from '../../data/site';
 ---
-<Base title="Revize technických zařízení" description="Revize a zkoušky zdvihacích zařízení, pracovních plošin, stavebních výtahů, regálových zakladačů a elektro po celé ČR a SR.">
-  <PageHero title="Revize, po kterých technika jede dál" eyebrow="Revize" lead="Revize a zkoušky zdvihacích a elektrických zařízení v Česku i na Slovensku. Protokol vytisknu na místě, stroj může hned pracovat." crumbs={[{ href: '/revize', label: 'Revize' }]}>
-    <div class="btns hero-btns" data-reveal style="--d:3"><a href="/poptavka?typ=revize" class="btn btn--yellow">Objednat revizi <Icon name="arrow-right" size={18} /></a></div>
+<Base title="Revize technických zařízení" description="Revize a zkoušky zdvihacích zařízení, pracovních plošin, stavebních výtahů a elektrických zařízení po celé ČR a SR.">
+  <PageHero title="Revize zdvihacích a elektrických zařízení" eyebrow="Revize" foto="img_2338" lead="Vyberte kategorii, přidejte zařízení do poptávky a pošlete ji jedním klikem. Cenu a termín dostanete do druhého pracovního dne." crumbs={[{ href: '/revize', label: 'Revize' }]}>
+    <div class="btns hero-btns" data-reveal style="--d:3"><a href="/poptavka?typ=revize" class="btn btn--yellow">Poskládat poptávku <Icon name="arrow-right" size={18} /></a></div>
   </PageHero>
   <section class="section">
     <div class="container">
-      <div class="grid grid-2">
-        {revize.map((r, i) => <ServiceCard href={`/revize/${r.slug}`} ikona={r.ikona} nazev={r.nazev} text={r.kratce} d={i % 2} />)}
+      <div class="tiles tiles--2">
+        {revizeKategorie.map((k, i) => <Tile href={`/revize/${k.slug}`} nazev={k.nazev} text={k.kratce} foto={k.foto} ikona={k.ikona} meta={`${revize.filter((r) => r.kat === k.slug).length} druhy zařízení`} size="lg" d={i} />)}
       </div>
     </div>
   </section>
-  <section class="section section--dark">
-    <div class="container">
-      <div class="section-head"><div><p class="eyebrow" data-reveal>Co revidujeme</p><h2 data-reveal style="--d:1">Od kladkostroje po stavební výtah</h2></div><p class="lead" data-reveal style="--d:2">Nevidíte své zařízení? Napište, rozsah revize upřesním podle typu a dokumentace.</p></div>
-      <ul class="typy" data-reveal>{typy.map((t) => <li><Icon name="check" size={16} />{t}</li>)}</ul>
-    </div>
-  </section>
+  {revizeKategorie.map((k, ki) => (
+    <section class:list={['section', { 'section--paper': ki % 2 === 0 }]} id={k.slug}>
+      <div class="container">
+        <div class="section-head"><div><p class="eyebrow" data-reveal>Revize</p><h2 data-reveal style="--d:1">{k.nazev}</h2></div><a href={`/revize/${k.slug}`} class="btn btn--ghost" data-reveal>Více o kategorii <Icon name="arrow-right" size={18} /></a></div>
+        <div class="items">
+          {revize.filter((r) => r.kat === k.slug).map((r, i) => <ItemCard href={`/revize/${r.slug}`} id={`revize:${r.slug}`} typ="revize" nazev={r.nazev} text={r.kratce} ikona={r.ikona} foto={r.foto} tag={r.stav ? 'Připravujeme' : undefined} d={i % 3} />)}
+        </div>
+      </div>
+    </section>
+  ))}
+  <HelpBand c={clenPro('revize')} title="Nevíte, co přesně potřebujete?" text="Pošlete foto štítku nebo poslední revizní zprávu. Řekneme vám, jaký úkon a v jaké lhůtě stroj potřebuje." />
 </Base>
-<style>
-  .typy { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
-  .typy li { display: inline-flex; gap: .5rem; align-items: center; padding: .7em 1.1em; border-radius: 999px; border: 1px solid var(--line-dark); background: rgba(255,255,255,.03); font-weight: 600; transition: background .25s, border-color .25s; }
-  .typy li:hover { background: rgba(58,162,255,.12); border-color: var(--blue-2); }
-  .typy li :global(svg) { color: var(--yellow); }
-</style>

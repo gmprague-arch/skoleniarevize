@@ -1,0 +1,42 @@
+---
+// Položka katalogu (zařízení / školení) s tlačítkem do poptávky
+import Icon from './Icon.astro';
+import AddToCart from './AddToCart.astro';
+interface Props { href: string; id: string; typ: 'revize' | 'skoleni'; nazev: string; text: string; ikona: string; foto?: string; tag?: string; jednotka?: string; d?: number }
+const { href, id, typ, nazev, text, ikona, foto, tag, jednotka, d = 0 } = Astro.props;
+---
+<article class="item" data-reveal style={`--d:${d}`} data-shine>
+  <a href={href} class="item__media" tabindex="-1" aria-hidden="true">
+    {foto ? <img src={`/img/foto/${foto}-480.webp`} alt="" loading="lazy" decoding="async" /> : <span class="item__ill"><Icon name={ikona} size={64} stroke={1.2} /></span>}
+    {tag && <span class="item__tag">{tag}</span>}
+  </a>
+  <div class="item__body">
+    <h3><a href={href}>{nazev}</a></h3>
+    <p>{text}</p>
+    <div class="item__acts">
+      <AddToCart id={id} nazev={nazev} typ={typ} jednotka={jednotka} size="sm" />
+      <a href={href} class="item__more">Detail <Icon name="arrow-right" size={15} /></a>
+    </div>
+  </div>
+</article>
+<style is:global>
+  .item { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .3s; }
+  .item:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: transparent; }
+  .item__media { position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; background: var(--ink); }
+  .item__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .item:hover .item__media img { transform: scale(1.07); }
+  .item__ill { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,.9); background: radial-gradient(110% 90% at 85% 0%, #2a8ff0, #145fb4 45%, #0c2850); }
+  .item__ill::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 26px 26px; mask-image: radial-gradient(ellipse at 70% 30%, #000, transparent 75%); }
+  .item__ill svg { position: relative; transition: transform .8s var(--ease); }
+  .item:hover .item__ill svg { transform: scale(1.1) rotate(-4deg); }
+  .item__tag { position: absolute; left: 12px; top: 12px; padding: .45em .7em; border-radius: 999px; background: var(--yellow); color: var(--ink); font: 800 .7rem/1 var(--font-head); text-transform: uppercase; letter-spacing: .04em; }
+  .item__body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .item h3 { font-size: 1.15rem; margin: 0 0 .4rem; }
+  .item h3 a:hover { color: var(--blue); }
+  .item p { color: var(--muted); font-size: .92rem; margin: 0 0 1.1rem; }
+  .item__acts { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+  .item__more { display: inline-flex; gap: .3rem; align-items: center; font: 700 .9rem/1 var(--font-head); color: var(--blue); }
+  .items { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 22px); }
+  @media (max-width: 1100px) { .items { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .items { grid-template-columns: 1fr; } }
+</style>
