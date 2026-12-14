@@ -24,7 +24,7 @@ const dalsi = revize.filter((x) => x.slug !== r.slug);
       <ul class="list-check">{r.zarizeni.map((x) => <li>{x}</li>)}</ul>
     </div>
     <div class="block" data-reveal>
-      <h2>Co je revize, zkouška a inspekce</h2>
+      <h2>Co je revize, zkouška a kontrola</h2>
       <div class="ukony">{r.ukony.map((u, i) => <div class="card" data-reveal style={`--d:${i}`}><span class="tag">{String(i + 1).padStart(2, '0')}</span><h3>{u.nazev}</h3><p>{u.popis}</p></div>)}</div>
     </div>
     <div class="block" data-reveal>

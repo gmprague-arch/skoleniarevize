@@ -44,7 +44,7 @@ export const skoleni: Skoleni[] = [
     obsah: ['Konstrukce a stabilita vozíku, diagram nosnosti', 'Kontrola vozíku před směnou a postup při závadě', 'Bezpečná manipulace s břemenem, jízda ve skladu a mezi lidmi', 'Doplňování paliva a nabíjení trakčních baterií', 'Povinnosti a odpovědnost obsluhy'],
     prubeh: ['Teorie v učebně nebo v zasedačce u vás', 'Praktický zácvik na vašich vozících', 'Test a praktická zkouška jízdy', 'Zápis a doklad o školení pro každého účastníka'],
     forma: 'Prezenčně u vás, teorie od 2027 i online', doklad: 'Záznam o školení a ověření znalostí, průkaz obsluhy',
-    periodicita: 'Periodicitu určuje zaměstnavatel; ČSN 26 8805 počítá s pravidelným ověřováním znalostí obsluhy, v praxi obvykle 1× za 1–2 roky.',
+    periodicita: 'Periodicitu určuje zaměstnavatel; v praxi se postupuje podle zásad ČSN 26 8805, obvykle 1× za 1–2 roky.',
     predpisy: ['Zákoník práce č. 262/2006 Sb., § 103', 'NV č. 378/2001 Sb.', 'ČSN 26 8805'], online: true,
   },
   {
@@ -56,7 +56,7 @@ export const skoleni: Skoleni[] = [
     prubeh: ['Krátká teorie a ukázka na konkrétním stroji', 'Praktická obsluha pod dohledem', 'Ověření znalostí a dovedností', 'Doklad o zaškolení pro daný typ plošiny'],
     forma: 'Prezenčně na vašem stroji', doklad: 'Záznam o zaškolení obsluhy pro konkrétní typ plošiny',
     periodicita: 'Opakovací školení stanoví zaměstnavatel podle návodu výrobce a rizik práce, obvykle 1× za 1–2 roky.',
-    predpisy: ['NV č. 378/2001 Sb.', 'NV č. 193/2022 Sb. (plošiny nad 3 m)', 'Návod výrobce plošiny'], online: false,
+    predpisy: ['NV č. 378/2001 Sb.', 'NV č. 193/2022 Sb. (pracovní plošiny s výškou zdvihu nad 1,5 m)', 'Návod výrobce plošiny'], online: false,
   },
   {
     slug: 'prace-ve-vyskach', ikona: 'vysky', nazev: 'Práce ve výškách',
@@ -124,29 +124,29 @@ export interface Revize {
 export const revize: Revize[] = [
   {
     slug: 'zdvihaci-zarizeni-a-plosiny', ikona: 'plosina', nazev: 'Zdvihací zařízení a pracovní plošiny',
-    kratce: 'Revize, revizní zkoušky a inspekce plošin, jeřábů, kladkostrojů a zvedáků.',
+    kratce: 'Revize a zkoušky pracovních plošin, nakládacích jeřábů, kladkostrojů a zvedáků.',
     perex: 'Zreviduji zdvihací i elektrickou část stroje při jedné návštěvě. Protokol dostanete hned na místě, stroj může pokračovat v práci.',
-    zarizeni: ['Pojízdné pracovní plošiny (nůžkové, kloubové, teleskopické, na podvozku auta)', 'Nakládací jeřáby (hydraulické ruky)', 'Kladkostroje ruční a elektrické', 'Zdvihací stoly, nakládací a sklopné rampy', 'Dílenské automobilové zvedáky', 'Technologické manipulátory'],
+    zarizeni: ['Pracovní plošiny s výškou zdvihu nad 1,5 m (nůžkové, kloubové, teleskopické, na podvozku auta)', 'Nakládací jeřáby (hydraulické ruky)', 'Kladkostroje a zdvihadla do 1 000 kg', 'Zdvihací stoly, nakládací a sklopné rampy', 'Dílenské automobilové zvedáky', 'Technologické manipulátory'],
     ukony: [
-      { nazev: 'Revize', popis: 'Ověření technického stavu a bezpečnosti zařízení včetně dokumentace.' },
-      { nazev: 'Revizní zkouška', popis: 'Revize doplněná o funkční a zatěžovací zkoušky.' },
-      { nazev: 'Inspekce', popis: 'Podrobná kontrola po dlouhém provozu, opravě nebo havárii.' },
+      { nazev: 'Revize', popis: 'Ověření technického stavu a bezpečnosti zařízení včetně dokumentace, pravidelně i po opravě nebo přemístění.' },
+      { nazev: 'Zkouška', popis: 'Funkční a zatěžovací zkoušky podle NV č. 193/2022 Sb. a návodu výrobce.' },
+      { nazev: 'Kontrola', popis: 'Průběžná kontrola mezi revizemi, nejpozději po 3 měsících.' },
     ],
-    lhuty: 'Revize se obvykle provádí 1× ročně, revizní zkouška a inspekce podle třídy zařízení a provozu. Přesný termín další revize uvedu v protokolu.',
-    predpisy: ['Zákon č. 250/2021 Sb.', 'NV č. 193/2022 Sb. (vyhrazená zdvihací zařízení)', 'NV č. 378/2001 Sb. (ostatní zdvihací zařízení)', 'ČSN ISO 9927‑1, ČSN ISO 12480‑1, ČSN ISO 4309'],
+    lhuty: 'Pracovní plošiny: kontrola nejpozději po 3 měsících, zkouška 1× ročně. Nakládací jeřáby: revize 1× ročně, zkouška 1× za 2 roky (u jeřábů starších 14 let zkouška každý rok). Kratší lhůty může stanovit výrobce. Termín dalšího úkonu uvedu v protokolu.',
+    predpisy: ['Zákon č. 250/2021 Sb.', 'NV č. 193/2022 Sb. (vyhrazená zdvihací zařízení)', 'NV č. 378/2001 Sb. (nevyhrazená zdvihací zařízení)', 'ČSN ISO 9927‑1, ČSN ISO 12480‑1, ČSN ISO 4309'],
     pripravit: ['Typ a výrobní číslo stroje (foto štítku)', 'Poslední revizní zprávu a deník zdvihacího zařízení', 'Přístup ke stroji a obsluhu na místě'],
   },
   {
     slug: 'stavebni-vytahy', ikona: 'vytah', nazev: 'Stavební výtahy',
-    kratce: 'Revize stavebních výtahů pro dopravu osob i materiálu na stavbách.',
+    kratce: 'Revize a zkoušky stavebních výtahů pro přepravu osob a nákladu.',
     perex: 'Stavební výtah musí mít platnou revizi dřív, než na něj nastoupí první člověk. Přijedu na stavbu a domluvíme se podle postupu výstavby.',
-    zarizeni: ['Stavební výtahy s dopravou osob a výškou zdvihu nad 3 m', 'Nákladní stavební výtahy', 'Výtahy po montáži, přestavbě nebo prodloužení dráhy'],
+    zarizeni: ['Stavební výtahy pro přepravu osob a nákladu', 'Výtahy po montáži, přestavbě nebo prodloužení dráhy'],
     ukony: [
       { nazev: 'Revize po montáži', popis: 'Před uvedením do provozu na nové stavbě.' },
       { nazev: 'Pravidelná revize', popis: 'V průběhu provozu podle předpisů a dokumentace výrobce.' },
-      { nazev: 'Revizní zkouška', popis: 'Funkční a zatěžovací zkoušky včetně zachycovačů.' },
+      { nazev: 'Zkouška', popis: 'Funkční a zatěžovací zkoušky včetně zachycovačů, nejméně 1× ročně.' },
     ],
-    lhuty: 'Revize po každé montáži a dále pravidelně podle NV č. 193/2022 Sb. a návodu výrobce. Lhůty vám pohlídám.',
+    lhuty: 'Revize po každé montáži. Kontrola nejpozději po 3 měsících a zkouška nejméně 1× ročně (NV č. 193/2022 Sb.), případně častěji podle výrobce. Lhůty vám pohlídám.',
     predpisy: ['Zákon č. 250/2021 Sb.', 'NV č. 193/2022 Sb.', 'Dokumentace výrobce'],
     pripravit: ['Typ výtahu a foto výrobního štítku', 'Místo stavby a výšku zdvihu', 'Poslední revizní zprávu, pokud existuje'],
   },
@@ -157,10 +157,10 @@ export const revize: Revize[] = [
     zarizeni: ['Ručně ovládané regálové zakladače', 'Automatické zakladače ve výškových skladech', 'Zakladače s kabinou pro obsluhu'],
     ukony: [
       { nazev: 'Kontrola a revize', popis: 'Mechanická i elektrická část, pojezdy, zdvih, bezpečnostní prvky.' },
-      { nazev: 'Funkční zkoušky', popis: 'Koncové vypínače, brzdy, nouzové zastavení.' },
+      { nazev: 'Zkouška', popis: 'Koncové vypínače, brzdy, nouzové zastavení, nejméně 1× za 2 roky.' },
     ],
-    lhuty: 'Podle návodu výrobce a vyhodnocení rizik provozovatele, obvykle 1× ročně.',
-    predpisy: ['NV č. 378/2001 Sb.', 'ČSN EN 528', 'Dokumentace výrobce'],
+    lhuty: 'Zakladače se svisle pohyblivým stanovištěm obsluhy jsou vyhrazená zařízení I. třídy: kontrola nejpozději po 3 měsících, revize 1× ročně, zkouška 1× za 2 roky (NV č. 193/2022 Sb.).',
+    predpisy: ['Zákon č. 250/2021 Sb.', 'NV č. 193/2022 Sb.', 'ČSN EN 528', 'Dokumentace výrobce'],
     pripravit: ['Typ a počet zakladačů', 'Provozní dokumentaci a poslední protokol', 'Okno, kdy může zakladač stát'],
   },
   {
@@ -180,7 +180,7 @@ export const revize: Revize[] = [
 
 export interface Osvedceni {
   slug: string; nazev: string; typ: string; cislo: string; vydal: string; vydano: string;
-  platnost: string; stav: 'platne' | 'obnova' | 'trvale'; stranky: string[];
+  platnost: string; stav: 'platne' | 'obnova' | 'trvale'; stranky: string[]; rozsahPozn?: string;
   rozsah: string[]; coZnamena: string; predpis: string; pdf: string; nahled: string; zeme: 'CZ' | 'SK' | 'EU';
 }
 
@@ -188,8 +188,9 @@ export const osvedceni: Osvedceni[] = [
   {
     slug: 'revize-zdvihacich-zarizeni', nazev: 'Revize vyhrazených zdvihacích zařízení', typ: 'Osvědčení TIČR',
     cislo: '3820/7/22/R,Z-ZZ-b,c,d', vydal: 'Technická inspekce České republiky', vydano: '19. 1. 2022', platnost: '19. 1. 2027', stav: 'obnova',
+    rozsahPozn: 'Rozsah je přepsaný přesně z osvědčení. Podle platného NV č. 193/2022 Sb. jsou vyhrazené pracovní plošiny s motorickým pohonem a výškou zdvihu nad 1,5 m a stavební výtahy pro přepravu osob a nákladu.',
     rozsah: ['Jeřáby nad 5 000 kg – nakládací jeřáby (b5)', 'Pohyblivé pracovní plošiny s výškou zdvihu nad 3 m na pohyblivém podvozku (c1)', 'Stavební výtahy s výškou zdvihu nad 3 m s dopravou osob (d)'],
-    coZnamena: 'Státem ověřená odborná způsobilost k provádění revizí a revizních zkoušek vyhrazených zdvihacích zařízení. Bez tohoto osvědčení nesmí revizi plošiny nad 3 m, nakládacího jeřábu ani stavebního výtahu nikdo podepsat.',
+    coZnamena: 'Státem ověřená odborná způsobilost k provádění revizí a revizních zkoušek vyhrazených zdvihacích zařízení. Bez tohoto osvědčení nesmí revizi pracovní plošiny, nakládacího jeřábu ani stavebního výtahu nikdo podepsat.',
     predpis: 'Zákon č. 250/2021 Sb., NV č. 193/2022 Sb.', pdf: '/pdf/osvedceni-zz.pdf', nahled: '/img/osvedceni/osvedceni-zz.webp', stranky: ['/img/osvedceni/osvedceni-zz-s1.webp', '/img/osvedceni/osvedceni-zz-s2.webp'], zeme: 'CZ',
   },
   {
@@ -230,7 +231,7 @@ export const osvedceni: Osvedceni[] = [
 ];
 
 export const faq = [
-  { q: 'Jak často se musí revidovat pracovní plošina nebo jeřáb?', a: 'U většiny zdvihacích zařízení se revize dělá jednou ročně. Revizní zkoušky a inspekce mají delší lhůty podle třídy zařízení a provozu. Přesný termín další revize vždy najdete v protokolu, a pokud chcete, pohlídám ho za vás.' },
+  { q: 'Jak často se musí revidovat pracovní plošina nebo jeřáb?', a: 'Podle nařízení vlády č. 193/2022 Sb. se pracovní plošina kontroluje nejpozději po 3 měsících a zkouší jednou ročně. Nakládací jeřáb má revizi jednou ročně a zkoušku jednou za 2 roky. Výrobce může stanovit lhůty kratší. Přesný termín další revize vždy najdete v protokolu, a pokud chcete, pohlídám ho za vás.' },
   { q: 'Přijedete k nám?', a: 'Ano. Revize i školení dělám přímo u vás: ve skladu, ve výrobě nebo na stavbě. Jezdím po celé České republice a po Slovensku.' },
   { q: 'Kolik to stojí?', a: 'Cena záleží na počtu strojů nebo účastníků, místě a rozsahu. Pošlete poptávku a do druhého pracovního dne dostanete konkrétní nabídku. Fakturuji vždy po provedení práce.' },
   { q: 'Jaký doklad po školení dostaneme?', a: 'Každý účastník dostane záznam o školení s ověřením znalostí, u obsluhy techniky podle typu školení i průkaz. Rozsah a druh dokladu vám potvrdím předem.' },

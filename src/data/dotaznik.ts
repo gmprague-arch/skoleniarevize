@@ -14,12 +14,12 @@ export const sluzby: Skupina[] = [
   {
     id: 'revize-zz', nazev: 'Revize zdvihacích zařízení', uvod: 'Vyhrazená zdvihací zařízení smí revidovat jen revizní technik s osvědčením TIČR na danou skupinu (zákon 250/2021 Sb., NV 193/2022 Sb.).',
     polozky: [
-      { id: 'rev-plosiny', nazev: 'Pohyblivé pracovní plošiny (kloubové, nůžkové, teleskopické)', popis: 'Revize a revizní zkoušky plošin na pohyblivém podvozku nad 3 m.', stav: 'ok', pozn: 'Osvědčení TIČR 3820/7/22, skupina c1, platí do 19. 1. 2027.' },
+      { id: 'rev-plosiny', nazev: 'Pohyblivé pracovní plošiny (kloubové, nůžkové, teleskopické)', popis: 'Revize a zkoušky pracovních plošin s motorickým pohonem a výškou zdvihu nad 1,5 m (NV 193/2022).', stav: 'ok', pozn: 'Osvědčení TIČR 3820/7/22, skupina c1, platí do 19. 1. 2027. V textu osvědčení je ještě „nad 3 m“ podle starého třídění.' },
       { id: 'rev-nakladaci-jeraby', nazev: 'Nakládací jeřáby (hydraulické ruky) nad 5 t', popis: 'Revize a zkoušky nakládacích jeřábů na nákladních autech.', stav: 'ok', pozn: 'Osvědčení TIČR, skupina b5. Jiné jeřáby (mostové, věžové, autojeřáby) osvědčení nepokrývá.' },
-      { id: 'rev-stavebni-vytahy', nazev: 'Stavební výtahy s dopravou osob', popis: 'Revize a zkoušky stavebních výtahů nad 3 m.', stav: 'ok', pozn: 'Osvědčení TIČR, skupina d.' },
+      { id: 'rev-stavebni-vytahy', nazev: 'Stavební výtahy s dopravou osob', popis: 'Revize a zkoušky stavebních výtahů pro přepravu osob a nákladu.', stav: 'ok', pozn: 'Osvědčení TIČR, skupina d.' },
       { id: 'rev-jeraby-ostatni', nazev: 'Ostatní jeřáby (mostové, sloupové, autojeřáby, věžové)', popis: 'Revize jeřábů nad 1 t, které osvědčení nyní nepokrývá.', stav: 'warn', pozn: 'Vyžaduje rozšíření osvědčení TIČR.' },
       { id: 'rev-zakladace', nazev: 'Regálové zakladače (ČR)', popis: 'Revize zakladačů se stanovištěm obsluhy.', stav: 'warn', pozn: 'Zakladače jsou VTZ I. třídy (NV 193/2022). V osvědčení TIČR je nevidím. Na Slovensku máte skupinu Bd2/E4. Ověřit, než to bude na webu.' },
-      { id: 'rev-nevyhrazena', nazev: 'Nevyhrazená zdvihací zařízení', popis: 'Kladkostroje, zvedáky, jeřáby do 1 t, zvedací čela, manipulační plošiny podle návodu výrobce.', stav: 'new' },
+      { id: 'rev-nevyhrazena', nazev: 'Nevyhrazená zdvihací zařízení', popis: 'Kladkostroje, zvedáky a jeřáby do 1 000 kg, zvedací čela, manipulační plošiny podle návodu výrobce.', stav: 'new' },
       { id: 'rev-vazaci', nazev: 'Kontroly vázacích prostředků', popis: 'Řetězy, lana, popruhy, třmeny, háky, evidence a vyřazování.', stav: 'new' },
       { id: 'rev-zkouska-bremenem', nazev: 'Zkoušky břemenem a statické zkoušky', popis: 'Včetně zapůjčení zkušebních závaží.', stav: 'new' },
       { id: 'rev-sk', nazev: 'Revize na Slovensku', popis: 'Pohyblivé pracovní plošiny (Ab), zdvíhacie plošiny (Bd2), elektrické časti ZZ (E4).', stav: 'warn', pozn: 'Osvedčenie TI SR platí, aktualizační příprava nejpozději 02/2027. Ověřit, zda firma potřebuje na SK další oprávnění.' },

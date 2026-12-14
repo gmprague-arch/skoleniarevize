@@ -53,6 +53,7 @@ const rows = [
         <div class="cd__block" data-reveal>
           <h2>Rozsah oprávnění</h2>
           <ul class="list-check">{o.rozsah.map((x) => <li>{x}</li>)}</ul>
+          {o.rozsahPozn && <p class="cd__pozn">{o.rozsahPozn}</p>}
         </div>
         <div class="cd__block" data-reveal>
           <h2>Údaje z dokladu</h2>
@@ -160,4 +161,5 @@ const rows = [
   .lb-nav:hover { background: var(--yellow); color: var(--ink); }
   .lb-nav.prev :global(svg) { rotate: 180deg; }
   @media (max-width: 640px) { .lb-nav { position: absolute; bottom: 24px; } .lb-nav.prev { left: 24px; } .lb-nav.next { right: 24px; } }
+  .cd__pozn { margin: .9rem 0 0; font-size: .88rem; color: var(--muted); }
 </style>
