@@ -59,7 +59,7 @@ const rok = new Date().getFullYear();
   .footer .container { position: relative; }
   .footer__cta { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; padding: clamp(36px, 5vw, 60px); margin-bottom: clamp(32px, 4vw, 52px); border-radius: var(--radius-lg); background: linear-gradient(120deg, var(--blue) 0%, #135fb0 100%); color: #fff; transform: translateY(0); position: relative; overflow: hidden; top: 0; margin-top: 0; }
   .footer { padding-top: clamp(36px, 4vw, 60px); }
-  .footer__cta::after { content: ''; position: absolute; right: -60px; bottom: -80px; width: 320px; height: 320px; border-radius: 50%; border: 40px solid rgba(255,255,255,.07); }
+  .footer__cta::after { content: ''; position: absolute; right: -60px; bottom: -80px; width: 320px; height: 320px; border-radius: 50%; border: 40px solid rgba(255,255,255,.07); pointer-events: none; }
   .footer__cta h2 { margin: 0 0 .3em; font-size: clamp(1.6rem, 3vw, 2.4rem); }
   .footer__cta p { margin: 0; color: rgba(255,255,255,.85); }
   .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line-dark); }

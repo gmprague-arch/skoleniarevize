@@ -56,3 +56,14 @@ document.querySelectorAll<HTMLDetailsElement>('details.faq-item').forEach((d) =>
     if (d.open) document.querySelectorAll<HTMLDetailsElement>('details.faq-item[open]').forEach((o) => { if (o !== d && o.closest('[data-accordion]') === d.closest('[data-accordion]')) o.open = false; });
   });
 });
+
+// Odkazy „Poptat školení / revizi“ na stránce, kde už formulář je: přepnout typ a sjet k němu (bez načtení stránky)
+document.addEventListener('click', (e) => {
+  const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="poptavka"]');
+  const form = document.querySelector<HTMLElement>('[data-inquiry]');
+  if (!a || !form || !form.querySelector('[data-tab]')) return;
+  const typ = new URL(a.href, location.href).searchParams.get('typ');
+  e.preventDefault();
+  if (typ) form.querySelector<HTMLButtonElement>(`[data-tab="${typ}"]`)?.click();
+  form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
