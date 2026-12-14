@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Icon from '../../components/Icon.astro';
+import { skoleni } from '../../data/site';
+---
+<Base title="Školení obsluhy a zaměstnanců" description="Školení obsluhy VZV, pracovních plošin, práce ve výškách, jeřábníků a vazačů, BOZP, PO a řidičů referentů přímo u vás. ČR i SR.">
+  <PageHero title="Školení, které vaši lidé opravdu využijí" eyebrow="Školení" lead="Vstupní i opakovací školení přímo ve vašem provozu, na technice, se kterou vaši lidé pracují. Rozsah, termín a doklady domluvíme předem." crumbs={[{ href: '/skoleni', label: 'Školení' }]}>
+    <div class="btns hero-btns" data-reveal style="--d:3"><a href="/poptavka?typ=skoleni" class="btn btn--yellow">Poptat školení <Icon name="arrow-right" size={18} /></a></div>
+  </PageHero>
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        {skoleni.map((s, i) => <ServiceCard href={`/skoleni/${s.slug}`} ikona={s.ikona} nazev={s.nazev} text={s.kratce} tag={s.online ? 'i online 2027' : undefined} d={i % 3} />)}
+      </div>
+    </div>
+  </section>
+  <section class="section section--paper">
+    <div class="container grid grid-3">
+      <div class="card" data-reveal><span class="icon-badge"><Icon name="building-2" size={24} /></span><h3 style="margin-top:1.2rem">U vás ve firmě</h3><p style="color:var(--muted);margin:0">Všichni najednou, nebo po skupinách podle směn. Zaměstnanci nikam necestují.</p></div>
+      <div class="card" data-reveal style="--d:1"><span class="icon-badge"><Icon name="file-check" size={24} /></span><h3 style="margin-top:1.2rem">Doklady pro kontrolu</h3><p style="color:var(--muted);margin:0">Záznamy o školení, osnovy a testy připravené pro inspekci práce i pojišťovnu.</p></div>
+      <div class="card" data-reveal style="--d:2"><span class="icon-badge"><Icon name="bell-ring" size={24} /></span><h3 style="margin-top:1.2rem">Hlídání lhůt</h3><p style="color:var(--muted);margin:0">Ozvu se, když se blíží termín opakovacího školení.</p></div>
+    </div>
+  </section>
+</Base>
+

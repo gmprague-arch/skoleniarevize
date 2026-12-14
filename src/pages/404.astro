@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Stránka nenalezena">
+  <PageHero title="Tahle stránka tu není" eyebrow="Chyba 404" lead="Možná se změnila adresa po přechodu na nový web. Zkuste úvod nebo nám rovnou napište.">
+    <div class="btns hero-btns"><a href="/" class="btn btn--yellow">Na úvod <Icon name="arrow-right" size={18} /></a><a href="/poptavka" class="btn btn--ghost">Poptávka</a></div>
+  </PageHero>
+</Base>

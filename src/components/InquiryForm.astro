@@ -1,0 +1,169 @@
+---
+import Icon from './Icon.astro';
+import { skoleni, revize, firma } from '../data/site';
+interface Props { typ?: 'skoleni' | 'revize'; preselect?: string; compact?: boolean; tabs?: boolean }
+const { typ = 'skoleni', preselect = '', tabs = false } = Astro.props;
+const id = Math.random().toString(36).slice(2, 7);
+---
+<div class="inq" data-inquiry data-default={typ}>
+  {tabs && (
+    <div class="inq__tabs">
+      <p class="inq__step"><span class="inq__num">1</span> Co poptáváte? <small>Zvolte jednu možnost</small></p>
+      <div class="inq__opts" role="radiogroup" aria-label="Co poptáváte">
+        <button type="button" role="radio" data-tab="skoleni" aria-checked={typ === 'skoleni' ? 'true' : 'false'} aria-selected={typ === 'skoleni'}>
+          <span class="inq__opt-ico"><Icon name="graduation-cap" size={26} /></span>
+          <span class="inq__opt-txt"><strong>Poptávka školení</strong><small>VZV, plošiny, výšky, jeřáby, BOZP, PO, řidiči</small></span>
+          <span class="inq__radio" aria-hidden="true"><Icon name="check" size={14} stroke={3} /></span>
+        </button>
+        <button type="button" role="radio" data-tab="revize" aria-checked={typ === 'revize' ? 'true' : 'false'} aria-selected={typ === 'revize'}>
+          <span class="inq__opt-ico"><Icon name="plosina" size={26} /></span>
+          <span class="inq__opt-txt"><strong>Poptávka revize</strong><small>Plošiny, jeřáby, stavební výtahy, zakladače, elektro</small></span>
+          <span class="inq__radio" aria-hidden="true"><Icon name="check" size={14} stroke={3} /></span>
+        </button>
+      </div>
+      <p class="inq__step inq__step--2"><span class="inq__num">2</span> <span data-step-label>{typ === 'revize' ? 'Údaje k poptávce revize' : 'Údaje k poptávce školení'}</span></p>
+    </div>
+  )}
+  <form class="inq__form" data-form="skoleni" hidden={typ !== 'skoleni'} method="post" action="/api/poptavka" novalidate>
+    <input type="hidden" name="typ" value="skoleni" />
+    <div class="form-grid">
+      <div class="field"><label for={`kos-${id}`}>Kontaktní osoba <span class="req">*</span></label><input class="input" id={`kos-${id}`} name="jmeno" required autocomplete="name" placeholder="Jan Novák" /></div>
+      <div class="field"><label for={`kf-${id}`}>Firma <span class="req">*</span></label><input class="input" id={`kf-${id}`} name="firma" required autocomplete="organization" placeholder="Název firmy" /></div>
+      <div class="field"><label for={`ke-${id}`}>E‑mail <span class="req">*</span></label><input class="input" id={`ke-${id}`} name="email" type="email" required autocomplete="email" placeholder="vas@email.cz" /></div>
+      <div class="field"><label for={`kt-${id}`}>Telefon <span class="req">*</span></label><input class="input" id={`kt-${id}`} name="telefon" type="tel" required autocomplete="tel" placeholder="+420 …" /></div>
+      <div class="field"><label for={`ks-${id}`}>Typ školení <span class="req">*</span></label>
+        <select class="input" id={`ks-${id}`} name="sluzba" required>
+          <option value="">Vyberte školení</option>
+          {skoleni.map((s) => <option value={s.nazev} selected={preselect === s.slug}>{s.nazev}</option>)}
+          <option value="Jiné / kombinace">Jiné nebo kombinace více školení</option>
+        </select></div>
+      <div class="field"><label for={`kp-${id}`}>Počet účastníků <span class="req">*</span></label><input class="input" id={`kp-${id}`} name="pocet" type="number" min="1" required placeholder="např. 8" /></div>
+      <div class="field"><label for={`km-${id}`}>Místo školení</label><input class="input" id={`km-${id}`} name="misto" placeholder="Adresa provozu" /></div>
+      <div class="field"><label for={`kd-${id}`}>Preferovaný termín</label><input class="input" id={`kd-${id}`} name="termin" type="date" /></div>
+      <div class="field full"><label for={`kk-${id}`}>Kam poslat doklady</label><input class="input" id={`kk-${id}`} name="doklady" placeholder="Jméno a e‑mail nebo adresa" /></div>
+      <div class="field full"><label for={`kfa-${id}`}>Fakturační údaje</label><textarea class="input" id={`kfa-${id}`} name="fakturace" rows="2" placeholder="Firma, IČO a adresa, pokud se liší od kontaktních údajů"></textarea></div>
+      <div class="field full"><label for={`kr-${id}`}>Rozsah a další požadavky</label><textarea class="input" id={`kr-${id}`} name="zprava" placeholder="Např. vstupní nebo opakovací školení, typ techniky, poznámky"></textarea></div>
+      <label class="checkbox full"><input type="checkbox" name="hlidat" value="ano" /> Chci, abyste mi pohlídali termín dalšího školení</label>
+    </div>
+    <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <div class="inq__foot">
+      <p class="inq__gdpr">Údaje použiji jen k vyřízení poptávky. Více v <a href="/ochrana-osobnich-udaju">zásadách ochrany osobních údajů</a>.</p>
+      <button class="btn btn--yellow" type="submit">Odeslat poptávku <Icon name="arrow-right" size={18} /></button>
+    </div>
+  </form>
+
+  <form class="inq__form" data-form="revize" hidden={typ !== 'revize'} method="post" action="/api/poptavka" novalidate>
+    <input type="hidden" name="typ" value="revize" />
+    <div class="form-grid">
+      <div class="field"><label for={`ros-${id}`}>Kontaktní osoba <span class="req">*</span></label><input class="input" id={`ros-${id}`} name="jmeno" required autocomplete="name" placeholder="Jan Novák" /></div>
+      <div class="field"><label for={`rf-${id}`}>Firma <span class="req">*</span></label><input class="input" id={`rf-${id}`} name="firma" required autocomplete="organization" placeholder="Název firmy" /></div>
+      <div class="field"><label for={`re-${id}`}>E‑mail <span class="req">*</span></label><input class="input" id={`re-${id}`} name="email" type="email" required autocomplete="email" placeholder="vas@email.cz" /></div>
+      <div class="field"><label for={`rt-${id}`}>Telefon <span class="req">*</span></label><input class="input" id={`rt-${id}`} name="telefon" type="tel" required autocomplete="tel" placeholder="+420 …" /></div>
+      <div class="field"><label for={`rs-${id}`}>Typ revize <span class="req">*</span></label>
+        <select class="input" id={`rs-${id}`} name="sluzba" required>
+          <option value="">Vyberte revizi</option>
+          {revize.map((r) => <option value={r.nazev} selected={preselect === r.slug}>{r.nazev}</option>)}
+        </select></div>
+      <div class="field"><label for={`rz-${id}`}>Typ a počet zařízení <span class="req">*</span></label><input class="input" id={`rz-${id}`} name="zarizeni" required placeholder="např. 2× nůžková plošina" /></div>
+      <div class="field"><label for={`rm-${id}`}>Místo zařízení <span class="req">*</span></label><input class="input" id={`rm-${id}`} name="misto" required placeholder="Adresa nebo místo stavby" /></div>
+      <div class="field"><label for={`rd-${id}`}>Preferovaný termín</label><input class="input" id={`rd-${id}`} name="termin" type="date" /></div>
+      <div class="field"><label for={`rv-${id}`}>Majitel nebo provozovatel</label><input class="input" id={`rv-${id}`} name="provozovatel" placeholder="Název firmy" /></div>
+      <div class="field"><label for={`rn-${id}`}>Nájemce zařízení</label><input class="input" id={`rn-${id}`} name="najemce" placeholder="Kdo si zařízení pronajímá" /></div>
+      <div class="field"><label for={`rvc-${id}`}>Výrobní číslo</label><input class="input" id={`rvc-${id}`} name="vyrobni" placeholder="Z výrobního štítku" /></div>
+      <div class="field"><label for={`rec-${id}`}>Evidenční číslo</label><input class="input" id={`rec-${id}`} name="evidencni" placeholder="Pokud ho zařízení má" /></div>
+      <div class="field"><label for={`rr-${id}`}>Rok výroby</label><input class="input" id={`rr-${id}`} name="rok" type="number" min="1950" max="2030" placeholder="např. 2018" /></div>
+      <div class="field full"><label for={`rfa-${id}`}>Fakturační údaje</label><textarea class="input" id={`rfa-${id}`} name="fakturace" rows="2" placeholder="Firma, IČO a adresa, pokud se liší od kontaktních údajů"></textarea></div>
+      <div class="field full"><label for={`rp-${id}`}>Poznámka</label><textarea class="input" id={`rp-${id}`} name="zprava" placeholder="Např. kdy byla poslední revize, co je potřeba připravit"></textarea></div>
+      <label class="checkbox full"><input type="checkbox" name="hlidat" value="ano" /> Chci, abyste mi pohlídali termín další revize</label>
+    </div>
+    <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <div class="inq__foot">
+      <p class="inq__gdpr">Údaje použiji jen k vyřízení poptávky. Více v <a href="/ochrana-osobnich-udaju">zásadách ochrany osobních údajů</a>.</p>
+      <button class="btn btn--yellow" type="submit">Odeslat poptávku <Icon name="arrow-right" size={18} /></button>
+    </div>
+  </form>
+
+  <div class="inq__done" hidden role="status">
+    <span class="inq__done-ico"><Icon name="check" size={34} stroke={2.5} /></span>
+    <h3>Děkuji, poptávka je odeslaná.</h3>
+    <p>Ozvu se vám nejpozději do druhého pracovního dne. Pokud spěcháte, volejte <a href={firma.telefonHref}>{firma.telefon}</a>.</p>
+  </div>
+  <p class="inq__err" hidden role="alert"></p>
+</div>
+
+<script>
+  const EMAIL = 'info@skoleniarevize.cz';
+  document.querySelectorAll<HTMLElement>('[data-inquiry]').forEach((root) => {
+    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-tab]');
+    const show = (t: string) => {
+      root.querySelectorAll<HTMLFormElement>('[data-form]').forEach((f) => (f.hidden = f.dataset.form !== t));
+      tabs.forEach((b) => { b.setAttribute('aria-selected', String(b.dataset.tab === t)); b.setAttribute('aria-checked', String(b.dataset.tab === t)); });
+      const lbl = root.querySelector<HTMLElement>('[data-step-label]');
+      if (lbl) lbl.textContent = t === 'revize' ? 'Údaje k poptávce revize' : 'Údaje k poptávce školení';
+      root.dataset.active = t;
+    };
+    const q = new URLSearchParams(location.search).get('typ');
+    if (tabs.length) show(q === 'revize' || q === 'skoleni' ? q : root.dataset.default || 'skoleni');
+    tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab!)));
+
+    root.querySelectorAll<HTMLFormElement>('form').forEach((form) => {
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const err = root.querySelector<HTMLElement>('.inq__err')!;
+        err.hidden = true;
+        let ok = true;
+        form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => {
+          const bad = !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));
+          el.classList.toggle('is-bad', bad); if (bad && ok) { el.focus(); ok = false; }
+        });
+        if (!ok) { err.textContent = 'Vyplňte prosím povinná pole označená hvězdičkou.'; err.hidden = false; return; }
+        const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+        btn.disabled = true; btn.classList.add('is-loading');
+        const data = Object.fromEntries(new FormData(form) as any);
+        try {
+          const res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+          if (!res.ok) throw new Error(String(res.status));
+          form.hidden = true; root.querySelector('.inq__tabs')?.setAttribute('hidden', '');
+          (root.querySelector('.inq__done') as HTMLElement).hidden = false;
+        } catch {
+          // Záloha, když backend ještě neběží: předvyplněný e‑mail
+          const body = Object.entries(data).filter(([k, v]) => k !== 'web' && v).map(([k, v]) => `${k}: ${v}`).join('\n');
+          const subj = `Poptávka ${data.typ === 'revize' ? 'revize' : 'školení'}: ${data.sluzba || ''}`;
+          err.innerHTML = `Odeslání se nepodařilo. <a href="mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">Odeslat poptávku e‑mailem</a> nebo volejte +420 602 713 877.`;
+          err.hidden = false;
+        } finally { btn.disabled = false; btn.classList.remove('is-loading'); }
+      });
+    });
+  });
+</script>
+
+<style is:global>
+  .inq { position: relative; }
+  .inq__tabs { margin-bottom: 22px; }
+  .inq__step { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .7rem; margin: 0 0 14px; font: 800 1.12rem/1.2 var(--font-head); color: var(--ink); }
+  .inq__step small { font: 500 .88rem/1 var(--font-body); color: var(--muted); }
+  .inq__step--2 { margin: 26px 0 0; padding-top: 22px; border-top: 1px solid var(--line); }
+  .inq__num { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--yellow); font-size: .9rem; }
+  .inq__opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .inq__opts { grid-template-columns: 1fr; } }
+  .inq__opts button { position: relative; display: flex; align-items: center; gap: 1rem; text-align: left; padding: 18px 52px 18px 18px; border-radius: 18px; border: 2px solid var(--line); background: #fff; cursor: pointer; font: inherit; color: var(--text); transition: border-color .25s, background .25s, box-shadow .25s, transform .25s var(--ease); }
+  .inq__opts button:hover { border-color: rgba(27,132,224,.45); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .inq__opts button[aria-checked="true"] { border-color: var(--blue); background: linear-gradient(180deg, #f3f9ff, #e8f3ff); box-shadow: 0 0 0 4px rgba(27,132,224,.12), var(--shadow); }
+  .inq__opt-ico { width: 52px; height: 52px; flex: none; border-radius: 14px; display: grid; place-items: center; background: var(--paper); color: var(--blue); transition: background .25s, color .25s; }
+  .inq__opts button[aria-checked="true"] .inq__opt-ico { background: var(--blue); color: #fff; }
+  .inq__opt-txt strong { display: block; font: 800 1.08rem/1.2 var(--font-head); color: var(--ink); margin-bottom: .3rem; }
+  .inq__opt-txt small { display: block; font-size: .86rem; line-height: 1.4; color: var(--muted); }
+  .inq__radio { position: absolute; top: 50%; right: 18px; translate: 0 -50%; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #c5d0de; display: grid; place-items: center; color: transparent; transition: all .25s; }
+  .inq__opts button[aria-checked="true"] .inq__radio { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .inq__foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; margin-top: 24px; }
+  .inq__gdpr { font-size: .84rem; color: var(--muted); margin: 0; max-width: 46ch; }
+  .inq__gdpr a { color: var(--blue); text-decoration: underline; }
+  .inq__err { margin: 16px 0 0; padding: .9rem 1.1rem; border-radius: 12px; background: #fff3e0; color: #8a4b00; font-size: .93rem; }
+  .inq__err a { text-decoration: underline; font-weight: 700; }
+  .input.is-bad { border-color: #e2563b; box-shadow: 0 0 0 4px rgba(226,86,59,.12); }
+  .btn.is-loading { opacity: .7; pointer-events: none; }
+  .inq__done { text-align: center; padding: 40px 10px; animation: faqIn .6s var(--ease); }
+  .inq__done-ico { width: 84px; height: 84px; margin: 0 auto 1.2rem; border-radius: 50%; display: grid; place-items: center; background: #e3f6ec; color: var(--ok); animation: pop .6s var(--ease); }
+  @keyframes pop { from { transform: scale(.4); opacity: 0; } }
+  .inq__done a { color: var(--blue); font-weight: 700; }
+</style>

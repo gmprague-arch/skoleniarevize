@@ -1,0 +1,136 @@
+---
+import Icon from './Icon.astro';
+import { firma, skoleni, revize } from '../data/site';
+interface Props { dark?: boolean }
+const { dark = true } = Astro.props;
+const path = Astro.url.pathname;
+const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-active' : '');
+---
+<div class="topbar">
+  <div class="container topbar__in">
+    <a href="/e-learning" class="topbar__news"><span class="pulse"></span><strong>Novinka:</strong> online školení startuje v lednu 2027 <Icon name="arrow-right" size={15} /></a>
+  </div>
+</div>
+<header class:list={['site-header', { 'on-dark': dark }]}>
+  <div class="container site-header__in">
+    <a href="/" class="logo" aria-label="REVIZE KUBÍČEK – úvod">
+      <img src="/img/brand/logo-white.webp" alt="REVIZE KUBÍČEK s.r.o." width="900" height="202" class="logo--white" />
+      <img src="/img/brand/logo.webp" alt="" width="900" height="202" class="logo--dark" aria-hidden="true" />
+    </a>
+    <nav class="nav" aria-label="Hlavní navigace">
+      <div class="nav__item has-menu">
+        <a href="/skoleni" class={active('/skoleni')}>Školení <Icon name="chevron-down" size={14} /></a>
+        <div class="mega">
+          {skoleni.map((s) => (
+            <a href={`/skoleni/${s.slug}`} class="mega__link"><span class="mega__ico"><Icon name={s.ikona} size={20} /></span><span><strong>{s.nazev}</strong><small>{s.kratce}</small></span></a>
+          ))}
+        </div>
+      </div>
+      <div class="nav__item has-menu">
+        <a href="/revize" class={active('/revize')}>Revize <Icon name="chevron-down" size={14} /></a>
+        <div class="mega mega--sm">
+          {revize.map((r) => (
+            <a href={`/revize/${r.slug}`} class="mega__link"><span class="mega__ico"><Icon name={r.ikona} size={20} /></span><span><strong>{r.nazev}</strong><small>{r.kratce}</small></span></a>
+          ))}
+        </div>
+      </div>
+      <a href="/osvedceni" class={active('/osvedceni')}>Osvědčení</a>
+      <a href="/e-learning" class={active('/e-learning')}>E‑learning</a>
+      <a href="/caste-dotazy" class={active('/caste-dotazy')}>Časté dotazy</a>
+      <a href="/kontakt" class={active('/kontakt')}>Kontakt</a>
+    </nav>
+    <div class="site-header__cta">
+      <a href="/klientska-zona" class={`btn-portal ${active('/klientska-zona')}`} title="Klientská zóna"><span class="btn-portal__ico"><Icon name="user-round" size={17} /></span><span class="btn-portal__txt">Klientská zóna</span></a>
+      <a href="/poptavka" class="btn btn--yellow btn--sm">Nezávazná poptávka <Icon name="arrow-right" size={16} /></a>
+      <button class="burger" data-menu-toggle aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav" aria-label="Mobilní navigace">
+  <div class="mobile-nav__in">
+    <p class="mobile-nav__label">Školení</p>
+    {skoleni.map((s) => <a href={`/skoleni/${s.slug}`}><Icon name={s.ikona} size={18} />{s.nazev}</a>)}
+    <p class="mobile-nav__label">Revize</p>
+    {revize.map((r) => <a href={`/revize/${r.slug}`}><Icon name={r.ikona} size={18} />{r.nazev}</a>)}
+    <p class="mobile-nav__label">Další</p>
+    <a href="/osvedceni"><Icon name="badge-check" size={18} />Osvědčení</a>
+    <a href="/e-learning"><Icon name="laptop" size={18} />E‑learning</a>
+    <a href="/caste-dotazy"><Icon name="file-text" size={18} />Časté dotazy</a>
+    <a href="/kontakt"><Icon name="map-pin" size={18} />Kontakt</a>
+    <a href="/klientska-zona"><Icon name="user-round" size={18} />Klientská zóna</a>
+    <div class="mobile-nav__cta">
+      <a href="/poptavka" class="btn btn--yellow">Nezávazná poptávka <Icon name="arrow-right" size={16} /></a>
+      <a href={firma.telefonHref} class="btn btn--ghost"><Icon name="phone" size={16} /> {firma.telefon}</a>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .topbar { background: #060b16; color: #c4cfdf; font-size: .82rem; position: relative; z-index: 60; }
+  .topbar__in { display: flex; justify-content: center; align-items: center; gap: 1rem; min-height: 40px; text-align: center; }
+  .topbar__news { display: inline-flex; align-items: center; gap: .5em; color: #fff; }
+  .topbar__news strong { color: var(--yellow); font-weight: 700; }
+  .topbar__news:hover svg { transform: translateX(3px); }
+  .topbar__news svg { transition: transform .25s; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 0 rgba(255,198,26,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(255,198,26,0); } 100% { box-shadow: 0 0 0 0 rgba(255,198,26,0); } }
+  .topbar__contacts { display: flex; gap: 1.4rem; align-items: center; }
+  .topbar__contacts a { display: inline-flex; gap: .4em; align-items: center; transition: color .2s; }
+  .topbar__contacts a:hover { color: #fff; }
+  .lang { opacity: .7; letter-spacing: .05em; }
+  .lang span { opacity: .55; }
+  @media (max-width: 860px) { .topbar__contacts { display: none; } .topbar__in { justify-content: center; } }
+
+  .site-header { position: sticky; top: 0; z-index: 50; transition: background .35s, box-shadow .35s, backdrop-filter .35s; background: rgba(255,255,255,.86); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); box-shadow: 0 1px 0 var(--line); }
+  .site-header.on-dark:not(.is-scrolled) { background: var(--ink); box-shadow: 0 1px 0 var(--line-dark); color: #fff; }
+  .site-header.on-dark.is-scrolled { background: rgba(10,17,32,.82); color: #fff; box-shadow: 0 10px 30px -12px rgba(0,0,0,.5); }
+  .site-header__in { display: flex; align-items: center; gap: 1.2rem; min-height: 100px; }
+  .logo { flex: none; }
+  .logo img { height: 68px; width: auto; }
+  .logo--white { display: none; }
+  .on-dark .logo--white { display: block; } .on-dark .logo--dark { display: none; }
+  .nav { display: flex; gap: .2rem; margin-left: auto; font: 600 .95rem/1 var(--font-head); }
+  .nav > a, .nav__item > a { white-space: nowrap; display: inline-flex; align-items: center; gap: .3em; padding: .75em .62em; border-radius: 10px; transition: background .2s, color .2s; }
+  .nav > a:hover, .nav__item > a:hover, .nav .is-active { background: rgba(127,140,160,.12); }
+  .nav .is-active { color: var(--blue); }
+  .on-dark .nav .is-active { color: var(--yellow); }
+  .nav__item { position: relative; }
+  .mega { position: absolute; top: calc(100% + 10px); left: 50%; translate: -50% 0; width: min(760px, 90vw); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 12px; background: #fff; color: var(--text); border-radius: 20px; box-shadow: var(--shadow-lg); border: 1px solid var(--line); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .25s, transform .25s var(--ease), visibility .25s; }
+  .mega--sm { width: min(620px, 90vw); }
+  .mega::before { content: ''; position: absolute; inset: -14px 0 auto; height: 14px; }
+  .has-menu:hover .mega, .has-menu:focus-within .mega { opacity: 1; visibility: visible; transform: none; }
+  .mega__link { display: flex; gap: .9rem; padding: 14px; border-radius: 14px; transition: background .2s; font-family: var(--font-body); }
+  .mega__link:hover { background: var(--paper); }
+  .mega__link strong { display: block; font: 700 .95rem/1.25 var(--font-head); margin-bottom: .25em; }
+  .mega__link small { display: block; color: var(--muted); font-size: .83rem; line-height: 1.4; font-weight: 400; }
+  .mega__ico { width: 40px; height: 40px; flex: none; border-radius: 11px; display: grid; place-items: center; background: var(--blue-soft); color: var(--blue); transition: background .2s, color .2s; }
+  .mega__link:hover .mega__ico { background: var(--blue); color: #fff; }
+  .site-header__cta { display: flex; align-items: center; gap: .6rem; }
+  .btn-portal { display: inline-flex; align-items: center; gap: .55rem; padding: .3rem 1rem .3rem .3rem; border-radius: 999px; font: 700 .9rem/1 var(--font-head); border: 1px solid rgba(127,140,160,.35); transition: border-color .25s, background .25s, color .25s; white-space: nowrap; }
+  .btn-portal__ico { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue-2), var(--blue)); color: #fff; box-shadow: 0 6px 16px -6px rgba(27,132,224,.8); }
+  .btn-portal:hover, .btn-portal.is-active { border-color: var(--blue-2); background: rgba(58,162,255,.1); }
+  .on-dark .btn-portal { border-color: rgba(255,255,255,.22); color: #fff; }
+  .on-dark .btn-portal:hover, .on-dark .btn-portal.is-active { border-color: var(--yellow); background: rgba(255,255,255,.06); }
+  @media (max-width: 1480px) { .nav { font-size: .9rem; } .nav > a, .nav__item > a { padding: .75em .5em; } .btn-portal { padding: .3rem; } .btn-portal__txt { display: none; } }
+  .burger { display: none; width: 44px; height: 44px; border-radius: 12px; border: 0; background: rgba(127,140,160,.14); cursor: pointer; position: relative; }
+  .burger span { position: absolute; left: 12px; right: 12px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .3s var(--ease), top .3s; }
+  .burger span:first-child { top: 17px; } .burger span:last-child { top: 25px; }
+  .menu-open .burger span:first-child { top: 21px; transform: rotate(45deg); }
+  .menu-open .burger span:last-child { top: 21px; transform: rotate(-45deg); }
+  .mobile-nav { display: none; }
+  @media (max-width: 1240px) {
+    .nav { display: none; }
+    .burger { display: block; }
+    .site-header__cta { margin-left: auto; }
+    .mobile-nav { display: block; position: fixed; inset: 0; z-index: 45; background: var(--ink); color: #fff; padding-top: 160px; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+    .menu-open .mobile-nav { opacity: 1; visibility: visible; }
+    .menu-open { overflow: hidden; }
+    .mobile-nav__in { width: min(100% - 2 * var(--gutter), 640px); margin: 0 auto 40px; display: grid; }
+    .mobile-nav a:not(.btn) { display: flex; gap: .8rem; align-items: center; padding: .8rem 0; border-bottom: 1px solid var(--line-dark); font: 600 1.05rem/1.3 var(--font-head); }
+    .mobile-nav a:not(.btn) svg { color: var(--blue-2); flex: none; }
+    .mobile-nav__label { margin: 1.6rem 0 .2rem; font: 700 .75rem/1 var(--font-head); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); }
+    .mobile-nav__cta { display: grid; gap: .7rem; margin-top: 2rem; }
+    .mobile-nav__cta .btn { justify-content: center; }
+  }
+  @media (max-width: 520px) { .site-header__cta .btn { display: none; } .logo img { height: 50px; } }
+</style>

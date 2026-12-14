@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { faq, firma } from '../data/site';
+---
+<Base title="Časté dotazy" description="Odpovědi na nejčastější otázky ke školením a revizím zdvihacích a elektrických zařízení.">
+  <PageHero title="Časté dotazy" eyebrow="Otázky a odpovědi" lead="Co nejčastěji řešíte před revizí nebo školením. Když tu odpověď nenajdete, zavolejte." crumbs={[{ href: '/caste-dotazy', label: 'Časté dotazy' }]} />
+  <section class="section section--paper">
+    <div class="container faqp">
+      <div data-accordion>
+        {faq.map((f, i) => (
+          <details class="faq-item" data-reveal style={`--d:${i % 4}`} open={i === 0}>
+            <summary>{f.q}<span class="faq-plus" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <aside class="card card--dark faqp__side" data-reveal>
+        <h3>Máte jinou otázku?</h3>
+        <p>Poradím zdarma a bez závazků.</p>
+        <a href={firma.telefonHref} class="btn btn--yellow"><Icon name="phone" size={18} /> {firma.telefon}</a>
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+  .faqp { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(20px, 4vw, 56px); align-items: start; }
+  @media (max-width: 900px) { .faqp { grid-template-columns: 1fr; } }
+  .faqp__side { position: sticky; top: 120px; }
+  .faqp__side p { color: var(--muted-dark); }
+</style>
+<style is:global>
+  .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 16px; margin-bottom: 10px; transition: box-shadow .3s, border-color .3s; }
+  .faq-item[open] { box-shadow: var(--shadow); border-color: transparent; }
+  .faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.15rem 1.3rem; font: 700 1.02rem/1.35 var(--font-head); }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item p { margin: 0; padding: 0 1.3rem 1.25rem; color: var(--muted); }
+  .faq-plus { width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--blue-soft); position: relative; transition: background .3s, transform .4s var(--ease); }
+  .faq-plus::before, .faq-plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; background: var(--blue); translate: -50% -50%; border-radius: 2px; }
+  .faq-plus::after { rotate: 90deg; }
+  .faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--blue); }
+  .faq-item[open] .faq-plus::before, .faq-item[open] .faq-plus::after { background: #fff; }
+</style>

@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { legislativa } from '../data/site';
+const skupiny = [...new Set(legislativa.map((l) => l.skupina))];
+---
+<Base title="Legislativa a normy" description="Přehled zákonů, nařízení vlády a technických norem, podle kterých provádíme revize a školení.">
+  <PageHero title="Legislativa a normy" eyebrow="Předpisy" lead="Školím a reviduji podle aktuálních předpisů. Přehled stav k prosinci 2026, včetně nové právní úpravy vyhrazených technických zařízení z roku 2022." crumbs={[{ href: '/legislativa', label: 'Legislativa' }]} />
+  <section class="section">
+    <div class="container lg">
+      {skupiny.map((g, gi) => (
+        <div class="lg__group" data-reveal style={`--d:${gi}`}>
+          <h2>{g}</h2>
+          <ul>{legislativa.filter((l) => l.skupina === g).map((l) => <li><Icon name="shield-check" size={18} /><span><strong>{l.kod}</strong>{l.popis}</span></li>)}</ul>
+        </div>
+      ))}
+      <div class="note" data-reveal><Icon name="file-text" size={22} /><p>Od 1. 7. 2022 platí pro vyhrazená technická zařízení zákon č. 250/2021 Sb. Původní vyhlášky č. 19/1979 Sb. a 50/1978 Sb. byly zrušeny a nahrazeny nařízeními vlády č. 190–194/2022 Sb.</p></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .lg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(20px, 3vw, 40px); }
+  .lg .note { grid-column: 1 / -1; }
+  .lg__group h2 { font-size: 1.3rem; margin-bottom: 1rem; }
+  .lg__group ul { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .lg__group li { display: flex; gap: .9rem; padding: 1rem 1.2rem; border-top: 1px solid var(--line); transition: background .2s; }
+  .lg__group li:first-child { border-top: 0; }
+  .lg__group li:hover { background: var(--paper); }
+  .lg__group li :global(svg) { color: var(--blue); flex: none; margin-top: .2rem; }
+  .lg__group strong { display: block; font-family: var(--font-head); }
+  .lg__group span { color: var(--muted); font-size: .94rem; }
+  .lg__group strong { color: var(--text); }
+</style>

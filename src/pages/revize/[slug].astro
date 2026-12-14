@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import DetailLayout from '../../components/DetailLayout.astro';
+import InquiryForm from '../../components/InquiryForm.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Icon from '../../components/Icon.astro';
+import { revize } from '../../data/site';
+export function getStaticPaths() { return revize.map((r) => ({ params: { slug: r.slug }, props: { r } })); }
+const { r } = Astro.props;
+const dalsi = revize.filter((x) => x.slug !== r.slug);
+---
+<Base title={`Revize: ${r.nazev}`} description={r.perex}>
+  <PageHero title={r.nazev} lead={r.perex} icon={r.ikona} eyebrow="Revize" crumbs={[{ href: '/revize', label: 'Revize' }, { href: `/revize/${r.slug}`, label: r.nazev }]}>
+    <div class="btns hero-btns" data-reveal style="--d:3"><a href="#poptavka" class="btn btn--yellow">Objednat revizi <Icon name="arrow-right" size={18} /></a></div>
+  </PageHero>
+  <DetailLayout ctaHref="#poptavka" ctaLabel="Objednat revizi" facts={[
+    { ikona: 'calendar-check', label: 'Jak často', value: r.lhuty },
+    { ikona: 'printer', label: 'Výstup', value: 'Revizní zpráva nebo protokol, vytištěný na místě' },
+    { ikona: 'map-pin', label: 'Kde', value: 'U vás, kdekoli v ČR a SR' },
+  ]}>
+    <div class="block" data-reveal>
+      <h2>Jaká zařízení reviduji</h2>
+      <ul class="list-check">{r.zarizeni.map((x) => <li>{x}</li>)}</ul>
+    </div>
+    <div class="block" data-reveal>
+      <h2>Co je revize, zkouška a inspekce</h2>
+      <div class="ukony">{r.ukony.map((u, i) => <div class="card" data-reveal style={`--d:${i}`}><span class="tag">{String(i + 1).padStart(2, '0')}</span><h3>{u.nazev}</h3><p>{u.popis}</p></div>)}</div>
+    </div>
+    <div class="block" data-reveal>
+      <h2>Co si připravit</h2>
+      <ol class="numlist">{r.pripravit.map((x) => <li>{x}</li>)}</ol>
+    </div>
+    <div class="block" data-reveal>
+      <h2>Podle jakých předpisů</h2>
+      <ul class="chips">{r.predpisy.map((x) => <li><Icon name="shield-check" size={16} />{x}</li>)}</ul>
+    </div>
+    <div class="note" data-reveal><Icon name="map-pin" size={22} /><p>Revize dělám v Česku i na Slovensku. Pokud se stroj přesouvá mezi zeměmi, napište, kde bude pracovat a jaké doklady k němu máte. Předem upřesním, jaký doklad dostanete.</p></div>
+  </DetailLayout>
+  <section class="section section--paper form-sec" id="poptavka">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">Nezávazná poptávka</p><h2>Objednat revizi</h2></div><p class="lead">Pomůže co nejvíc údajů ze štítku a z poslední revizní zprávy.</p></div>
+      <div class="form-card"><InquiryForm typ="revize" preselect={r.slug} /></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">Další revize</p><h2>Reviduji také</h2></div></div>
+      <div class="grid grid-3">{dalsi.map((x, i) => <ServiceCard href={`/revize/${x.slug}`} ikona={x.ikona} nazev={x.nazev} text={x.kratce} d={i} />)}</div>
+    </div>
+  </section>
+</Base>
+<style>
+  .ukony { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .ukony h3 { margin: .9rem 0 .4rem; }
+  .ukony p { color: var(--muted); margin: 0; font-size: .95rem; }
+</style>

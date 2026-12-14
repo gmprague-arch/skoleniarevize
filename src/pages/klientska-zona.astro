@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { firma } from '../data/site';
+const ucastnik = [
+  { i: 'graduation-cap', t: 'Absolvovaná školení', p: 'Přehled všech vašich školení s datem a výsledkem testu.' },
+  { i: 'badge-check', t: 'Osvědčení a průkazy', p: 'Doklady ke stažení v PDF, kdykoli je potřebujete.' },
+  { i: 'calendar-clock', t: 'Platnost a připomínky', p: 'Kdy vám končí platnost a kdy je čas na opakovací školení.' },
+];
+const firmaFce = [
+  { i: 'users', t: 'Přehled zaměstnanců', p: 'Kdo má jaké školení a komu brzy končí platnost.' },
+  { i: 'clipboard-check', t: 'Revize zařízení', p: 'Revizní zprávy všech strojů a termíny dalších revizí.' },
+  { i: 'file-text', t: 'Doklady na jednom místě', p: 'Podklady pro kontrolu z inspekce práce během pár vteřin.' },
+];
+---
+<Base title="Klientská zóna" description="Klientská zóna pro účastníky školení a firmy. Přehled školení, osvědčení a revizí na jednom místě.">
+  <section class="kz">
+    <div class="kz__glow" aria-hidden="true"></div>
+    <div class="container kz__in">
+      <div class="kz__intro" data-reveal>
+        <span class="kz__badge"><Icon name="flask-conical" size={14} /> Testovací režim</span>
+        <p class="eyebrow">Klientská zóna</p>
+        <h1>Vaše školení, doklady a revize. <span class="grad">Na jednom místě.</span></h1>
+        <p class="kz__lead">Po přihlášení uvidíte všechno, co jsme spolu udělali: absolvovaná školení, osvědčení ke stažení, revizní zprávy a termíny, které se blíží.</p>
+        <div class="kz__cols">
+          <div>
+            <h2 class="kz__h"><Icon name="user-round" size={18} /> Pro účastníky školení</h2>
+            <ul class="kz__list">{ucastnik.map((f) => <li><span class="kz__ico"><Icon name={f.i} size={18} /></span><span><strong>{f.t}</strong><small>{f.p}</small></span></li>)}</ul>
+          </div>
+          <div>
+            <h2 class="kz__h"><Icon name="building-2" size={18} /> Pro firmy</h2>
+            <ul class="kz__list">{firmaFce.map((f) => <li><span class="kz__ico"><Icon name={f.i} size={18} /></span><span><strong>{f.t}</strong><small>{f.p}</small></span></li>)}</ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="kz__card" data-reveal style="--d:1">
+        <div class="kz__card-top">
+          <span class="kz__lock"><Icon name="shield-check" size={26} /></span>
+          <div><h2>Přihlášení</h2><p>Účastník školení i firma</p></div>
+        </div>
+        <div class="kz__note" role="note"><Icon name="info" size={18} /><span>Klientská zóna je zatím v <strong>testovacím režimu</strong>. Přihlášení zatím není možné.</span></div>
+        <form class="kz__form" data-kz novalidate>
+          <div class="field"><label for="kz-u">Uživatelské jméno nebo e‑mail</label>
+            <div class="kz__inp"><Icon name="mail" size={18} /><input class="input" id="kz-u" name="u" autocomplete="username" placeholder="vas@email.cz" /></div></div>
+          <div class="field"><label for="kz-p">Heslo</label>
+            <div class="kz__inp"><Icon name="lock" size={18} /><input class="input" id="kz-p" name="p" type="password" autocomplete="current-password" placeholder="••••••••" /></div></div>
+          <div class="kz__row">
+            <label class="checkbox"><input type="checkbox" /> Zapamatovat si mě</label>
+            <a href="#" data-kz-forgot>Zapomenuté heslo?</a>
+          </div>
+          <button class="btn btn--yellow kz__btn" type="submit">Přihlásit se <Icon name="arrow-right" size={18} /></button>
+          <p class="kz__msg" hidden role="status"><Icon name="clock" size={16} /> Testovací režim: přihlášení zatím není možné. Spuštění chystáme spolu s online školením.</p>
+        </form>
+        <p class="kz__foot"><Icon name="key-round" size={15} /><span>Přístup vám založím po prvním školení nebo revizi. Dotazy posílejte na <a href={`mailto:${firma.email}`}>{firma.email}</a></span></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-kz]').forEach((f) => {
+    const msg = f.querySelector<HTMLElement>('.kz__msg')!;
+    const show = (e: Event) => { e.preventDefault(); msg.hidden = false; msg.classList.remove('is-shake'); void msg.offsetWidth; msg.classList.add('is-shake'); };
+    f.addEventListener('submit', show);
+    f.querySelector('[data-kz-forgot]')?.addEventListener('click', show);
+  });
+</script>
+
+<style>
+  .kz { position: relative; overflow: hidden; background: radial-gradient(1200px 600px at 85% -10%, rgba(27,132,224,.35), transparent 60%), var(--ink); color: #fff; padding: clamp(40px, 5vw, 80px) 0 clamp(50px, 6vw, 96px); }
+  .kz::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(180deg, #000, transparent 90%); pointer-events: none; }
+  .kz__glow { position: absolute; width: 520px; height: 520px; right: 8%; top: 30%; background: radial-gradient(circle, rgba(255,198,26,.14), transparent 65%); filter: blur(20px); pointer-events: none; }
+  .kz__in { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  @media (max-width: 980px) { .kz__in { grid-template-columns: 1fr; } }
+  .kz__badge { display: flex; width: fit-content; align-items: center; gap: .4rem; padding: .4rem .8rem; border-radius: 999px; background: rgba(255,198,26,.12); border: 1px solid rgba(255,198,26,.35); color: var(--yellow); font: 700 .78rem/1 var(--font-head); letter-spacing: .04em; margin-bottom: 1rem; }
+  .kz h1 { color: #fff; margin: .4rem 0 .9rem; }
+  .grad { background: linear-gradient(90deg, var(--blue-2), #9fd0ff 60%, var(--yellow)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .kz__lead { color: #b9c6da; font-size: 1.08rem; max-width: 56ch; margin: 0 0 1.8rem; }
+  .kz__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  @media (max-width: 620px) { .kz__cols { grid-template-columns: 1fr; } }
+  .kz__h { display: flex; align-items: center; gap: .5rem; font-size: 1rem; color: var(--yellow); margin: 0 0 .9rem; }
+  .kz__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+  .kz__list li { display: flex; gap: .8rem; }
+  .kz__list strong { display: block; font: 700 .95rem/1.25 var(--font-head); color: #fff; }
+  .kz__list small { display: block; color: #93a3bb; font-size: .86rem; line-height: 1.45; margin-top: .15rem; }
+  .kz__ico { width: 36px; height: 36px; flex: none; border-radius: 10px; display: grid; place-items: center; background: rgba(58,162,255,.14); color: var(--blue-2); border: 1px solid rgba(58,162,255,.22); }
+
+  .kz__card { position: relative; padding: clamp(24px, 3vw, 38px); border-radius: 26px; background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 40px 80px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.12); }
+  .kz__card::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: linear-gradient(140deg, rgba(255,198,26,.6), transparent 35%, transparent 65%, rgba(58,162,255,.6)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+  .kz__card-top { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.2rem; }
+  .kz__card-top h2 { color: #fff; font-size: 1.5rem; margin: 0; }
+  .kz__card-top p { margin: .2rem 0 0; color: #93a3bb; font-size: .9rem; }
+  .kz__lock { width: 56px; height: 56px; flex: none; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(135deg, var(--yellow), #ffa51a); color: var(--ink); box-shadow: 0 12px 30px -10px rgba(255,198,26,.6); }
+  .kz__note { display: flex; gap: .6rem; align-items: flex-start; padding: .8rem 1rem; border-radius: 14px; background: rgba(255,198,26,.1); border: 1px solid rgba(255,198,26,.28); color: #ffe7a3; font-size: .88rem; line-height: 1.45; margin-bottom: 1.3rem; }
+  .kz__note :global(svg) { flex: none; margin-top: 1px; color: var(--yellow); }
+  .kz__form { display: grid; gap: 1rem; }
+  .kz__form label { color: #dbe4f2; }
+  .kz__inp { position: relative; }
+  .kz__inp :global(svg) { position: absolute; left: 14px; top: 50%; translate: 0 -50%; color: #7f8fa8; pointer-events: none; }
+  .kz__inp .input { padding-left: 2.8em; background: rgba(6,11,22,.55); border-color: rgba(255,255,255,.14); color: #fff; }
+  .kz__inp .input::placeholder { color: #6b7a92; }
+  .kz__inp .input:focus { border-color: var(--blue-2); box-shadow: 0 0 0 4px rgba(58,162,255,.18); outline: none; }
+  .kz__row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; font-size: .88rem; color: #b9c6da; }
+  .kz__row a { color: var(--blue-2); }
+  .kz__row a:hover { text-decoration: underline; }
+  .kz__btn { width: 100%; justify-content: center; margin-top: .3rem; padding-block: 1rem; }
+  .kz__msg { display: flex; gap: .5rem; align-items: flex-start; margin: 0; padding: .8rem 1rem; border-radius: 12px; background: rgba(58,162,255,.12); border: 1px solid rgba(58,162,255,.3); color: #cfe5ff; font-size: .88rem; line-height: 1.45; }
+  .kz__msg :global(svg) { flex: none; margin-top: 2px; }
+  .kz__msg.is-shake { animation: kzshake .45s; }
+  @keyframes kzshake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+  .kz__foot { display: flex; gap: .5rem; align-items: flex-start; margin: 1.3rem 0 0; padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,.1); color: #93a3bb; font-size: .84rem; line-height: 1.45; }
+  .kz__foot :global(svg) { flex: none; margin-top: 2px; color: var(--yellow); }
+  .kz__foot a { color: #fff; text-decoration: underline; }
+</style>

@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import { firma } from '../data/site';
+interface Props { facts: { ikona: string; label: string; value: string }[]; ctaHref: string; ctaLabel: string }
+const { facts, ctaHref, ctaLabel } = Astro.props;
+---
+<section class="section detail">
+  <div class="container detail__in">
+    <div class="detail__main"><slot /></div>
+    <aside class="detail__side">
+      <div class="side card" data-reveal>
+        <h3>V kostce</h3>
+        <dl>
+          {facts.map((f) => (
+            <div class="fact"><dt><Icon name={f.ikona} size={18} />{f.label}</dt><dd>{f.value}</dd></div>
+          ))}
+        </dl>
+        <a href={ctaHref} class="btn btn--yellow side__btn">{ctaLabel} <Icon name="arrow-right" size={18} /></a>
+        <a href={firma.telefonHref} class="side__phone"><Icon name="phone" size={18} /><span><small>Raději zavoláte?</small>{firma.telefon}</span></a>
+      </div>
+    </aside>
+  </div>
+</section>
+<style is:global>
+  .detail__in { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(28px, 5vw, 72px); align-items: start; }
+  @media (min-width: 1800px) { .detail__in { grid-template-columns: minmax(0, 1fr) 400px; } }
+  @media (max-width: 980px) { .detail__in { grid-template-columns: 1fr; } .detail__side { order: -1; } }
+  .detail__side { position: sticky; top: 120px; }
+  .side h3 { font-size: 1.05rem; margin-bottom: 1rem; }
+  .side dl { margin: 0 0 1.4rem; display: grid; gap: 1rem; }
+  .fact dt { display: flex; gap: .5rem; align-items: center; font: 700 .78rem/1 var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; }
+  .fact dt svg { color: var(--blue); }
+  .fact dd { margin: 0; font-weight: 550; font-size: .96rem; }
+  .side__btn { width: 100%; justify-content: center; }
+  .side__phone { display: flex; gap: .8rem; align-items: center; margin-top: 1rem; padding: .9rem 1rem; border-radius: 14px; background: var(--paper); font: 750 1.05rem/1.2 var(--font-head); transition: background .2s; }
+  .side__phone:hover { background: var(--blue-soft); }
+  .side__phone svg { color: var(--blue); }
+  .side__phone small { display: block; font: 500 .78rem/1.3 var(--font-body); color: var(--muted); }
+  .block { margin-bottom: clamp(26px, 3vw, 40px); }
+  .block h2 { font-size: clamp(1.3rem, 2vw, 1.7rem); margin-bottom: .9rem; }
+  .block .lead { margin-bottom: 0; }
+  .numlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: n; }
+  .numlist li { counter-increment: n; display: grid; grid-template-columns: 44px 1fr; gap: 1rem; align-items: center; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 14px; transition: border-color .3s, transform .3s var(--ease); }
+  .numlist li:hover { border-color: var(--blue); transform: translateX(4px); }
+  .numlist li::before { content: counter(n, decimal-leading-zero); width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--ink); color: var(--yellow); font: 800 .9rem/1 var(--font-head); }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; }
+  .chips li { padding: .55em 1em; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); font-size: .9rem; font-weight: 550; display: inline-flex; gap: .45rem; align-items: center; }
+  .chips li svg { color: var(--blue); }
+  .note { display: flex; gap: 1rem; padding: 1.2rem 1.4rem; border-radius: 16px; background: var(--blue-soft); color: #0d3e6e; }
+  .note svg { flex: none; color: var(--blue); margin-top: .15rem; }
+  .note p { margin: 0; }
+  .form-sec { scroll-margin-top: 120px; }
+  .form-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(22px, 4vw, 48px); box-shadow: var(--shadow); }
+</style>

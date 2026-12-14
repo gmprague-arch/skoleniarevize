@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+---
+<Base title="Administrace – poptávky">
+  <PageHero title="Poptávky" eyebrow="Administrace" lead="Přehled poptávek z formulářů. Přístup je chráněný přes Cloudflare Access s dvoufázovým ověřením." />
+  <section class="section"><div class="container">
+    <p data-state>Načítám…</p>
+    <div class="tbl-wrap"><table class="tbl" hidden><thead><tr><th>Přijato</th><th>Typ</th><th>Firma</th><th>Kontakt</th><th>Služba</th><th>Detail</th><th>Hlídat</th></tr></thead><tbody></tbody></table></div>
+  </div></section>
+</Base>
+<script>
+  const state = document.querySelector('[data-state]')!;
+  const t = document.querySelector('table')!;
+  const esc = (s: string) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' } as any)[c]);
+  fetch('/api/admin/poptavky').then(async (r) => {
+    if (!r.ok) { state.textContent = r.status === 403 ? 'Přístup odepřen. Administrace funguje jen přes Cloudflare Access.' : 'Administrace zatím není na tomto náhledu zapnutá.'; return; }
+    const { items, user } = await r.json();
+    state.textContent = `Přihlášen: ${user} · ${items.length} poptávek`;
+    t.hidden = false;
+    t.querySelector('tbody')!.innerHTML = items.map((p: any) => `<tr><td>${new Date(p.prijato).toLocaleString('cs-CZ')}</td><td>${esc(p.typ)}</td><td>${esc(p.firma)}</td><td>${esc(p.jmeno)}<br><a href="mailto:${esc(p.email)}">${esc(p.email)}</a><br>${esc(p.telefon)}</td><td>${esc(p.sluzba)}</td><td>${esc([p.pocet && 'Počet: ' + p.pocet, p.zarizeni, p.misto, p.termin && 'Termín: ' + p.termin, p.zprava].filter(Boolean).join(' · '))}</td><td>${p.hlidat ? 'ano' : ''}</td></tr>`).join('');
+  }).catch(() => { state.textContent = 'Administrace zatím není na tomto náhledu zapnutá.'; });
+</script>
+<style>
+  .tbl-wrap { overflow-x: auto; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .tbl th, .tbl td { text-align: left; padding: .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .tbl th { font-family: var(--font-head); background: var(--paper); }
+  .tbl a { color: var(--blue); }
+</style>

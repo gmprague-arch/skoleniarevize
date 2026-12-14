@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import { firma } from '../data/site';
+---
+<Base title="Nezávazná poptávka" description="Poptávka školení nebo revize. Ozveme se s nabídkou a termínem do druhého pracovního dne.">
+  <PageHero title="Nezávazná poptávka" eyebrow="Poptávka" lead="Nejdřív zvolte, jestli poptáváte školení, nebo revizi. Formulář se tomu přizpůsobí. Povinné jsou jen pole s hvězdičkou, zbytek doladíme po telefonu." crumbs={[{ href: '/poptavka', label: 'Poptávka' }]} />
+  <section class="section section--paper">
+    <div class="container pp">
+      <div class="form-card pp__form" data-reveal><InquiryForm tabs /></div>
+      <aside class="pp__side">
+        <div class="card" data-reveal>
+          <h3>Co bude dál?</h3>
+          <ol class="pp__steps">
+            <li><strong>Do 2 pracovních dnů</strong> pošlu nabídku a návrh termínu.</li>
+            <li><strong>Potvrdíte termín</strong>, já přijedu k vám.</li>
+            <li><strong>Doklady</strong> dostanete hned na místě, fakturu po provedení.</li>
+          </ol>
+        </div>
+        <div class="card card--dark" data-reveal style="--d:1">
+          <h3>Raději zavoláte?</h3>
+          <a href={firma.telefonHref} class="pp__tel"><Icon name="phone" size={20} /> {firma.telefon}</a>
+          <a href={`mailto:${firma.email}`} class="pp__mail"><Icon name="mail" size={18} /> {firma.email}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+  .pp { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(20px, 3vw, 40px); align-items: start; }
+  @media (max-width: 1020px) { .pp { grid-template-columns: 1fr; } }
+  .pp__side { display: grid; gap: 16px; position: sticky; top: 120px; }
+  .pp__side h3 { font-size: 1.1rem; }
+  .pp__steps { margin: 0; padding-left: 1.2rem; display: grid; gap: .8rem; color: var(--muted); }
+  .pp__steps strong { color: var(--text); }
+  .pp__tel { display: flex; gap: .6rem; align-items: center; font: 800 1.35rem/1 var(--font-head); color: #fff; margin: .4rem 0 1rem; }
+  .pp__tel :global(svg), .pp__mail :global(svg) { color: var(--yellow); }
+  .pp__mail { display: flex; gap: .6rem; align-items: center; color: #dbe6f7; }
+</style>
