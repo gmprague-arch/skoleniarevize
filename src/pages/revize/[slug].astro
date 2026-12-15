@@ -25,7 +25,7 @@ const sousedi = r ? polozky.filter((x) => x.slug !== r.slug) : [];
     </PageHero>
     <section class="section" id="zarizeni">
       <div class="container">
-        <div class="section-head"><div><p class="eyebrow" data-reveal>{polozky.length} druhy zařízení</p><h2 data-reveal style="--d:1">Co revidujeme</h2></div><p class="lead" data-reveal style="--d:2">Přidejte do poptávky všechno, co potřebujete. Počty kusů upřesníte v dalším kroku.</p></div>
+        <div class="section-head"><div><p class="eyebrow" data-reveal>{polozky.length} {k.slug === 'kontroly' ? 'služeb' : 'druhů zařízení'}</p><h2 data-reveal style="--d:1">{k.slug === 'kontroly' ? 'Co pro vás uděláme' : 'Co revidujeme'}</h2></div><p class="lead" data-reveal style="--d:2">Přidejte do poptávky všechno, co potřebujete. Počty kusů upřesníte v dalším kroku.</p></div>
         <div class="items">
           {polozky.map((x, i) => <ItemCard href={`/revize/${x.slug}`} id={`revize:${x.slug}`} typ="revize" nazev={x.nazev} text={x.kratce} ikona={x.ikona} foto={x.foto} tag={x.stav ? 'Připravujeme' : undefined} d={i % 3} />)}
         </div>
@@ -35,7 +35,7 @@ const sousedi = r ? polozky.filter((x) => x.slug !== r.slug) : [];
   </Base>
 ) : (
   <Base title={`Revize: ${r.nazev}`} description={r.perex}>
-    <PageHero title={r.nazev} lead={r.perex} icon={r.foto ? undefined : r.ikona} eyebrow={`Revize · ${k.nazev}`} foto={r.foto} crumbs={[{ href: '/revize', label: 'Revize' }, { href: `/revize/${k.slug}`, label: k.nazev }, { href: `/revize/${r.slug}`, label: r.nazev }]}>
+    <PageHero title={r.nazev} lead={r.perex} icon={r.foto ? undefined : r.ikona} eyebrow={k.slug === 'kontroly' ? k.nazev : `Revize · ${k.nazev}`} foto={r.foto} crumbs={[{ href: '/revize', label: 'Revize' }, { href: `/revize/${k.slug}`, label: k.nazev }, { href: `/revize/${r.slug}`, label: r.nazev }]}>
       <div class="btns hero-btns" data-reveal style="--d:3">
         <AddToCart id={`revize:${r.slug}`} nazev={r.nazev} typ="revize" />
         <a href={`/revize/${k.slug}`} class="btn btn--ghost" style="color:#fff">Další zařízení <Icon name="arrow-right" size={18} /></a>
@@ -44,17 +44,17 @@ const sousedi = r ? polozky.filter((x) => x.slug !== r.slug) : [];
     </PageHero>
     <DetailLayout addId={`revize:${r.slug}`} addNazev={r.nazev} addTyp="revize" facts={[
       { ikona: 'calendar-check', label: 'Jak často', value: r.lhuty },
-      { ikona: 'printer', label: 'Výstup', value: 'Revizní zpráva nebo protokol, vytištěný na místě' },
+      { ikona: 'printer', label: 'Výstup', value: r.kat === 'kontroly' ? 'Záznam nebo zpráva, předaná na místě' : 'Revizní zpráva nebo protokol, vytištěný na místě' },
       { ikona: 'map-pin', label: 'Kde', value: 'U vás, kdekoli v ČR a SR' },
     ]}>
       <div class="block" data-reveal>
         <h2>Co sem patří</h2>
         <ul class="list-check">{r.zarizeni.map((x: string) => <li>{x}</li>)}</ul>
       </div>
-      <div class="block" data-reveal>
+      {r.ukony.length > 0 && <div class="block" data-reveal>
         <h2>Revize, zkouška a kontrola</h2>
         <div class="ukony">{r.ukony.map((u: any, i: number) => <div class="card" data-reveal style={`--d:${i}`}><span class="tag">{String(i + 1).padStart(2, '0')}</span><h3>{u.nazev}</h3><p>{u.popis}</p></div>)}</div>
-      </div>
+      </div>}
       <div class="block" data-reveal>
         <h2>Co si připravit</h2>
         <ol class="numlist">{r.pripravit.map((x: string) => <li>{x}</li>)}</ol>

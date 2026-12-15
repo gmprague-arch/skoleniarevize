@@ -76,11 +76,11 @@ const N = otazky.length;
           <h2>{q.t}</h2>
           <p class="dq-proc"><Icon name="info" size={16} /> {q.proc}</p>
           {(q.typ === 'one' || q.typ === 'many') && (
-            <div class:list={['dq-opts', { 'dq-opts--many': q.typ === 'many' }]}>
+            <div class:list={['dq-opts', 'dq-opts--many']}>
               {q.moznosti!.map((m) => <button type="button" class="dq-opt" data-opt={m} aria-pressed="false"><span class="dq-opt__box"><Icon name="check" size={14} stroke={3} /></span>{m}</button>)}
             </div>
           )}
-          {q.typ === 'many' && <p class="dq-hint">Můžete vybrat víc možností.</p>}
+          {(q.typ === 'many' || q.typ === 'one') && <p class="dq-hint">Můžete vybrat i víc možností najednou.</p>}
           {q.typ === 'text' && <textarea class="input dq-text" rows="4" placeholder={q.ph} data-text></textarea>}
           {q.typ === 'fields' && (
             <div class="dq-fields">{q.pole!.map((p) => <label class="field"><span>{p}</span><input class="input" data-field={p} placeholder="Stačí odhad nebo pár slov" /></label>)}</div>
@@ -171,7 +171,7 @@ const N = otazky.length;
   const next = (s: HTMLElement) => show(idx(s) + 1 < N ? String(idx(s) + 1) : 'end');
 
   qs.forEach((s) => {
-    const one = s.dataset.typ === 'one';
+    const one = false; // Robert si přál volit víc odpovědí najednou
     s.querySelectorAll<HTMLElement>('[data-opt]').forEach((b) => b.addEventListener('click', () => {
       if (one) s.querySelectorAll('[data-opt]').forEach((x) => x !== b && x.setAttribute('aria-pressed', 'false'));
       b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));

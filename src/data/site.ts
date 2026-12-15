@@ -16,18 +16,18 @@ export const firma = {
   mapa: 'https://www.google.com/maps/search/?api=1&query=P%C3%A1tova%201504%2F8%2C%20716%2000%20Ostrava-Radvanice',
 };
 
-// Ilustrativní čísla – před ostrým spuštěním potvrdí Robert Kubíček.
+// Čísla potvrdil Robert Kubíček v dotazníku (12/2026).
 export const cisla = [
-  { hodnota: 25000, plus: true, popis: 'provedených revizí' },
-  { hodnota: 1500, plus: true, popis: 'proškolených pracovníků' },
-  { hodnota: 20, plus: true, popis: 'let praxe v oboru' },
+  { hodnota: 35000, plus: true, popis: 'provedených revizí' },
+  { hodnota: 18000, plus: true, popis: 'proškolených pracovníků' },
+  { hodnota: 2008, plus: false, popis: 'v oboru od roku', rok: true },
   { hodnota: 2, plus: false, popis: 'země – Česko i Slovensko' },
-];
+]
 
 export const mestaCZ = ['Praha', 'Brno', 'Ostrava', 'Plzeň', 'Olomouc', 'Pardubice', 'Hradec Králové', 'Liberec', 'Ústí nad Labem', 'Karlovy Vary', 'České Budějovice', 'Jihlava', 'Zlín', 'Opava', 'Frýdek‑Místek', 'Havířov', 'Karviná', 'Most', 'Teplice', 'Děčín'];
 export const mestaSK = ['Bratislava', 'Trenčín', 'Nitra', 'Žilina', 'Trnava', 'Banská Bystrica', 'Martin', 'Prešov', 'Košice'];
 
-export type Ikona = 'vzv' | 'plosina' | 'vysky' | 'jerab' | 'bozp' | 'pozar' | 'auto' | 'vytah' | 'zakladac' | 'elektro';
+export type Ikona = 'vzv' | 'plosina' | 'vysky' | 'jerab' | 'bozp' | 'pozar' | 'auto' | 'vytah' | 'zakladac' | 'elektro' | string;
 
 export interface Kategorie { slug: string; ikona: Ikona; nazev: string; kratce: string; perex: string; foto?: string; jednotka: string }
 
@@ -127,17 +127,6 @@ export const skoleni: Skoleni[] = [
     predpisy: ['Zákoník práce č. 262/2006 Sb., § 103 odst. 2', 'Zákon č. 309/2006 Sb.'], online: true,
   },
   {
-    slug: 'pozarni-ochrana', kat: 'bezpecnost-prace', ikona: 'pozar', nazev: 'Školení požární ochrany (PO)',
-    kratce: 'Školení zaměstnanců i vedoucích, hasicí přístroje, evakuace.',
-    perex: 'Spojíme ho se školením BOZP, takže zaměstnance nemusíte posílat dvakrát. Naučí se, jak požáru předejít a co dělat, když vznikne.',
-    proKoho: ['Všichni zaměstnanci', 'Vedoucí zaměstnanci', 'Firmy, které chtějí BOZP a PO vyřešit najednou'],
-    obsah: ['Základní předpisy a kategorie činností', 'Třídy požáru, hasicí prostředky a jejich použití', 'Postup při vzniku požáru, ohlášení, evakuace', 'Povinnosti statutárních orgánů a zaměstnanců', 'Bezpečnostní značení'],
-    prubeh: ['Výklad s ukázkou hasicích přístrojů', 'Test znalostí', 'Záznam o školení'],
-    forma: 'Prezenčně, od 2027 i online', doklad: 'Záznam o školení o požární ochraně',
-    periodicita: 'Zaměstnanci nejméně 1× za 2 roky, vedoucí zaměstnanci 1× za 3 roky (§ 23 vyhlášky č. 246/2001 Sb.).',
-    predpisy: ['Zákon č. 133/1985 Sb. o požární ochraně', 'Vyhláška č. 246/2001 Sb. ve znění vyhl. č. 467/2025 Sb.'], online: true,
-  },
-  {
     slug: 'ridici-referenti', kat: 'bezpecnost-prace', ikona: 'auto', nazev: 'Řidiči referentských vozidel',
     kratce: 'Pro zaměstnance, kteří řídí služební nebo vlastní auto při práci.',
     perex: 'Školení pro všechny, kdo za volantem plní pracovní úkoly. Povinnost vyplývá ze zákoníku práce a pojišťovny se na ni při nehodě ptají.',
@@ -147,6 +136,28 @@ export const skoleni: Skoleni[] = [
     forma: 'Prezenčně, od 2027 i online', doklad: 'Záznam o školení s ověřením znalostí',
     periodicita: 'Lhůtu určuje zaměstnavatel ve vnitřním předpisu, obvykle 1× ročně.',
     predpisy: ['Zákoník práce č. 262/2006 Sb., § 103', 'Zákon č. 361/2000 Sb. o silničním provozu'], online: true,
+  },
+  {
+    slug: 'prvni-pomoc', kat: 'bezpecnost-prace', ikona: 'bozp', nazev: 'První pomoc na pracovišti',
+    kratce: 'Praktický kurz první pomoci pro zaměstnance přímo u vás ve firmě.',
+    perex: 'Krátký praktický kurz, po kterém vaši lidé vědí, co dělat při úrazu na pracovišti. Hodně praxe, málo teorie.',
+    proKoho: ['Všichni zaměstnanci', 'Vedoucí směn a mistři', 'Provozy s vyšším rizikem úrazu'],
+    obsah: ['Zajištění bezpečí a přivolání pomoci', 'Resuscitace a použití AED', 'Krvácení, zlomeniny, popáleniny', 'Úraz elektrickým proudem a pád z výšky', 'Lékárnička a evidence úrazů'],
+    prubeh: ['Výklad s ukázkami', 'Nácvik na figuríně', 'Modelové situace z vašeho provozu', 'Záznam o školení'],
+    forma: 'Prezenčně u vás', doklad: 'Záznam o školení',
+    periodicita: 'Doporučujeme jednou za 2 roky, u rizikových provozů častěji.',
+    predpisy: ['Zákoník práce č. 262/2006 Sb., § 102 a 103'], online: false,
+  },
+  {
+    slug: 'motorove-pily', kat: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Motorové pily a křovinořezy',
+    kratce: 'Školení obsluhy motorových pil a křovinořezů pro údržbu a stavby.',
+    perex: 'Pro údržbáře, zahradníky a stavebníky, kteří pracují s motorovou pilou nebo křovinořezem. Bezpečná obsluha, údržba a ochranné pomůcky.',
+    proKoho: ['Údržba areálů a zeleně', 'Stavební a montážní firmy', 'Obce a technické služby'],
+    obsah: ['Konstrukce a bezpečnostní prvky pily', 'Osobní ochranné pracovní prostředky', 'Bezpečné řezání a kácení', 'Údržba řetězu a stroje', 'Postup při úrazu'],
+    prubeh: ['Teorie u vás ve firmě', 'Praktická ukázka na stroji', 'Ověření znalostí', 'Záznam o školení'],
+    forma: 'Prezenčně u vás', doklad: 'Záznam o školení a ověření znalostí',
+    periodicita: 'Lhůtu určuje zaměstnavatel podle rizik, obvykle jednou za 1–2 roky.',
+    predpisy: ['Zákoník práce č. 262/2006 Sb., § 103', 'NV č. 378/2001 Sb.', 'Návod výrobce'], online: false,
   },
 ];
 
@@ -158,13 +169,13 @@ export const skoleniKategorie: Kategorie[] = [
   },
   {
     slug: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Bezpečnost práce', foto: '20130606_103443', jednotka: 'os.',
-    kratce: 'Práce ve výškách, BOZP, požární ochrana, řidiči referenti.',
-    perex: 'Školení BOZP, práce ve výškách a řidičů referentů na míru vašemu provozu. Klidně všechno při jedné návštěvě.',
+    kratce: 'Práce ve výškách, BOZP, řidiči referenti, první pomoc, motorové pily.',
+    perex: 'Školení BOZP, práce ve výškách, řidičů referentů, první pomoci a obsluhy motorových pil na míru vašemu provozu. Klidně všechno při jedné návštěvě.',
   },
 ];
 
 export interface Revize {
-  slug: string; kat: 'zdvihaci-zarizeni' | 'elektricka-zarizeni'; ikona: Ikona; nazev: string; kratce: string; perex: string;
+  slug: string; kat: 'zdvihaci-zarizeni' | 'elektricka-zarizeni' | 'kontroly'; ikona: Ikona; nazev: string; kratce: string; perex: string;
   foto?: string; stav?: 'pripravujeme';
   zarizeni: string[]; ukony: { nazev: string; popis: string }[];
   lhuty: string; predpisy: string[]; pripravit: string[];
@@ -175,13 +186,18 @@ export interface Revize {
 export const revizeKategorie: Kategorie[] = [
   {
     slug: 'zdvihaci-zarizeni', ikona: 'plosina', nazev: 'Zdvihací zařízení', foto: 'img_2305', jednotka: 'ks',
-    kratce: 'Pracovní plošiny, nakládací jeřáby, stavební výtahy, kladkostroje a zvedáky.',
+    kratce: 'Pracovní plošiny, jeřáby, stavební výtahy, regálové zakladače, kladkostroje a zvedáky.',
     perex: 'Revize, zkoušky a kontroly zdvihacích zařízení podle NV č. 193/2022 Sb. Strojní i elektrickou část uděláme při jedné návštěvě a protokol necháme rovnou u stroje.',
   },
   {
     slug: 'elektricka-zarizeni', ikona: 'elektro', nazev: 'Elektrická zařízení', jednotka: 'ks',
     kratce: 'Elektrické instalace, hromosvody, spotřebiče a nářadí, elektrická zařízení strojů.',
     perex: 'Revize elektrických instalací, hromosvodů, spotřebičů a elektrických zařízení strojů. Když přijedeme na plošinu nebo jeřáb, zrevidujeme rovnou i jeho elektro.',
+  },
+  {
+    slug: 'kontroly', ikona: 'clipboard-check', nazev: 'Kontroly a dokumentace', foto: 'img_2326', jednotka: 'ks',
+    kratce: 'Kontroly VZV, regálů a vázacích prostředků, provozní dokumentace, hlídání termínů.',
+    perex: 'Vše, co kolem techniky potřebujete mimo revize: kontroly vozíků, regálů a vázacích prostředků, dokumentaci a pomoc před kontrolou z inspekce.',
   },
 ];
 
@@ -229,9 +245,9 @@ export const revize: Revize[] = [
     pripravit: ['Typ výtahu a foto výrobního štítku', 'Místo stavby a výšku zdvihu', 'Poslední revizní zprávu, pokud existuje'],
   },
   {
-    slug: 'regalove-zakladace', kat: 'zdvihaci-zarizeni', ikona: 'zakladac', nazev: 'Regálové zakladače', stav: 'pripravujeme',
-    kratce: 'Zakladače ve výškových skladech. Službu připravujeme, poptávku můžete poslat už teď.',
-    perex: 'Revize regálových zakladačů připravujeme. Napište nám, jaké zakladače máte, a ozveme se, jakmile službu spustíme.',
+    slug: 'regalove-zakladace', kat: 'zdvihaci-zarizeni', ikona: 'zakladac', nazev: 'Regálové zakladače',
+    kratce: 'Kontroly, revize a zkoušky zakladačů ve výškových skladech.',
+    perex: 'Zakladač zrevidujeme v okně, kdy může stát, a sklad se zastaví na co nejkratší dobu. Mechanickou i elektrickou část uděláme najednou.',
     zarizeni: ['Zakladače se svisle pohyblivým stanovištěm obsluhy', 'Automatické zakladače ve výškových skladech'],
     ukony: [
       { nazev: 'Kontrola', popis: 'Nejpozději po 3 měsících.' },
@@ -241,6 +257,20 @@ export const revize: Revize[] = [
     lhuty: 'Zakladače se svisle pohyblivým stanovištěm obsluhy jsou vyhrazená zdvihací zařízení I. třídy: kontrola nejpozději po 3 měsících, revize 1× ročně, zkouška 1× za 2 roky (NV č. 193/2022 Sb.).',
     predpisy: ['Zákon č. 250/2021 Sb.', 'NV č. 193/2022 Sb.', 'ČSN EN 528'],
     pripravit: ['Typ a počet zakladačů', 'Provozní dokumentaci a poslední protokol', 'Okno, kdy může zakladač stát'],
+  },
+  {
+    slug: 'jeraby', kat: 'zdvihaci-zarizeni', ikona: 'jerab', nazev: 'Mostové, sloupové a věžové jeřáby',
+    kratce: 'Revize a zkoušky jeřábů v halách, ve skladech a na stavbách.',
+    perex: 'Mostové jeřáby v halách, sloupové jeřáby u linek i věžové jeřáby na stavbách. Domluvíme termín, aby výroba stála co nejkratší dobu.',
+    zarizeni: ['Mostové a portálové jeřáby', 'Sloupové a konzolové jeřáby', 'Věžové jeřáby na stavbách'],
+    ukony: [
+      { nazev: 'Kontrola', popis: 'Průběžná kontrola podle provozní dokumentace.' },
+      { nazev: 'Revize', popis: 'Ověření technického stavu, bezpečnostních prvků a dokumentace.' },
+      { nazev: 'Zkouška', popis: 'Funkční a zatěžovací zkouška podle NV č. 193/2022 Sb.' },
+    ],
+    lhuty: 'Lhůty podle NV č. 193/2022 Sb. a třídy zařízení, kratší může stanovit výrobce. Termín dalšího úkonu uvedeme v protokolu a pohlídáme.',
+    predpisy: ['Zákon č. 250/2021 Sb.', 'NV č. 193/2022 Sb.', 'ČSN ISO 12480‑1', 'Dokumentace výrobce'],
+    pripravit: ['Typ, nosnost a výrobní číslo jeřábu', 'Knihu jeřábu a poslední revizní zprávu', 'Okno, kdy může jeřáb stát'],
   },
   {
     slug: 'kladkostroje-a-zvedaky', kat: 'zdvihaci-zarizeni', ikona: 'jerab', nazev: 'Kladkostroje a zvedáky do 1 000 kg',
@@ -307,6 +337,60 @@ export const revize: Revize[] = [
     predpisy: ['ČSN EN 60204‑1', 'ČSN 33 1500', 'NV č. 190/2022 Sb.'],
     pripravit: ['Seznam strojů a typové štítky', 'Poslední revizní zprávy', 'Odstávku stroje na dobu měření'],
   },
+  {
+    slug: 'kontroly-vzv', kat: 'kontroly', ikona: 'vzv' as Ikona, nazev: 'Kontroly vysokozdvižných vozíků',
+    kratce: 'Pravidelné kontroly VZV podle návodu výrobce a ČSN 26 8805.',
+    perex: 'Zkontrolujeme celou flotilu vozíků najednou, přímo u vás ve skladu, a každý vozík dostane záznam o kontrole.',
+    zarizeni: ['Motorové a elektrické VZV', 'Nízkozdvižné a paletové vozíky', 'Retraky a vychystávací vozíky'],
+    ukony: [],
+    lhuty: 'Podle návodu výrobce, obvykle jednou ročně.',
+    predpisy: ['NV č. 378/2001 Sb.', 'ČSN 26 8805', 'Návod výrobce'], pripravit: ['Seznam vozíků a výrobní čísla', 'Poslední záznamy o kontrole', 'Vozíky připravené na jednom místě'],
+  },
+  {
+    slug: 'kontroly-regalu', kat: 'kontroly', ikona: 'zakladac' as Ikona, nazev: 'Kontroly skladových regálů',
+    kratce: 'Roční kontroly regálových systémů podle ČSN EN 15635.',
+    perex: 'Projdeme regály, označíme poškození podle závažnosti a dostanete přehlednou zprávu s doporučením.',
+    zarizeni: ['Paletové regály', 'Policové a konzolové regály', 'Mezipatra'],
+    ukony: [],
+    lhuty: 'Odborná kontrola nejméně jednou za 12 měsíců (ČSN EN 15635).',
+    predpisy: ['ČSN EN 15635', 'NV č. 378/2001 Sb.'], pripravit: ['Výkres nebo plán skladu', 'Štítky nosnosti regálů', 'Přístup do uliček'],
+  },
+  {
+    slug: 'kontroly-vazacich-prostredku', kat: 'kontroly', ikona: 'jerab' as Ikona, nazev: 'Kontroly řetězů, lan a popruhů',
+    kratce: 'Kontroly vázacích prostředků, evidence a vyřazování.',
+    perex: 'Vázací prostředky zkontrolujeme, označíme a vedeme evidenci. Poškozené rovnou vyřadíme.',
+    zarizeni: ['Řetězové a lanové vázací prostředky', 'Textilní popruhy a smyčky', 'Háky, třmeny a jiné příslušenství'],
+    ukony: [],
+    lhuty: 'Podle výrobce a místního provozního předpisu, obvykle jednou ročně.',
+    predpisy: ['ČSN ISO 12480‑1', 'NV č. 378/2001 Sb.', 'Návod výrobce'], pripravit: ['Seznam vázacích prostředků', 'Dosavadní evidenci, pokud je', 'Prostředky připravené na jednom místě'],
+  },
+  {
+    slug: 'provozni-dokumentace', kat: 'kontroly', ikona: 'file-text' as Ikona, nazev: 'Provozní dokumentace ke strojům',
+    kratce: 'Místní provozní předpisy, deníky a knihy zdvihacích zařízení.',
+    perex: 'Připravíme dokumentaci, kterou po vás chce inspekce: místní provozní bezpečnostní předpis, provozní deník i knihu zařízení.',
+    zarizeni: ['Místní provozní bezpečnostní předpis', 'Provozní deník a kniha zdvihacího zařízení', 'Pokyny pro obsluhu'],
+    ukony: [],
+    lhuty: 'Aktualizace při změně zařízení nebo provozu.',
+    predpisy: ['NV č. 193/2022 Sb.', 'NV č. 378/2001 Sb.'], pripravit: ['Seznam strojů', 'Návody výrobce', 'Stávající dokumentaci'],
+  },
+  {
+    slug: 'hlidani-terminu', kat: 'kontroly', ikona: 'bell-ring' as Ikona, nazev: 'Hlídání termínů',
+    kratce: 'Pohlídáme termíny revizí, kontrol a školení za vás.',
+    perex: 'Všechny lhůty máme v evidenci a před vypršením se ozveme sami. Žádné pokuty za prošlou revizi.',
+    zarizeni: ['Revize a zkoušky zařízení', 'Kontroly mezi revizemi', 'Opakovací školení'],
+    ukony: [],
+    lhuty: 'Průběžně, celý rok.',
+    predpisy: ['Zákon č. 250/2021 Sb.', 'Zákoník práce č. 262/2006 Sb.'], pripravit: ['Seznam zařízení a lidí', 'Poslední protokoly a záznamy'],
+  },
+  {
+    slug: 'pomoc-pred-kontrolou', kat: 'kontroly', ikona: 'shield-check' as Ikona, nazev: 'Pomoc před kontrolou z inspekce',
+    kratce: 'Připravíme podklady před kontrolou inspektorátu práce nebo TIČR.',
+    perex: 'Projdeme s vámi revize, školení a dokumentaci, aby kontrola proběhla v klidu.',
+    zarizeni: ['Kontrola inspektorátu práce', 'Kontrola TIČR', 'Audit dokumentace'],
+    ukony: [],
+    lhuty: 'Podle potřeby, nejlépe s předstihem.',
+    predpisy: ['Zákon č. 250/2021 Sb.', 'Zákon č. 251/2005 Sb.'], pripravit: ['Termín kontroly, pokud ho znáte', 'Dosavadní dokumentaci'],
+  },
 ];
 
 export interface Osvedceni {
@@ -318,7 +402,7 @@ export interface Osvedceni {
 export const osvedceni: Osvedceni[] = [
   {
     slug: 'revize-zdvihacich-zarizeni', nazev: 'Revize vyhrazených zdvihacích zařízení', typ: 'Osvědčení TIČR',
-    cislo: '3820/7/22/R,Z-ZZ-b,c,d', vydal: 'Technická inspekce České republiky', vydano: '19. 1. 2022', platnost: '19. 1. 2027', stav: 'obnova',
+    cislo: '3820/7/22/R,Z-ZZ-b,c,d', vydal: 'Technická inspekce České republiky', vydano: '19. 1. 2022', platnost: 'obnoveno, nové osvědčení doplníme', stav: 'obnova',
     rozsahPozn: 'Rozsah je přepsaný přesně z osvědčení. Podle platného NV č. 193/2022 Sb. jsou vyhrazené pracovní plošiny s motorickým pohonem a výškou zdvihu nad 1,5 m a stavební výtahy pro přepravu osob a nákladu.',
     rozsah: ['Jeřáby nad 5 000 kg – nakládací jeřáby (b5)', 'Pohyblivé pracovní plošiny s výškou zdvihu nad 3 m na pohyblivém podvozku (c1)', 'Stavební výtahy s výškou zdvihu nad 3 m s dopravou osob (d)'],
     coZnamena: 'Státem ověřená odborná způsobilost k provádění revizí a revizních zkoušek vyhrazených zdvihacích zařízení. Bez tohoto osvědčení nesmí revizi pracovní plošiny, nakládacího jeřábu ani stavebního výtahu nikdo podepsat.',
@@ -326,7 +410,7 @@ export const osvedceni: Osvedceni[] = [
   },
   {
     slug: 'revize-elektrickych-zarizeni', nazev: 'Revize vyhrazených elektrických zařízení', typ: 'Osvědčení TIČR',
-    cislo: '13452/7/22/R-EZ-E2A', vydal: 'Technická inspekce České republiky', vydano: '18. 1. 2022', platnost: '18. 1. 2027', stav: 'obnova',
+    cislo: '13452/7/22/R-EZ-E2A', vydal: 'Technická inspekce České republiky', vydano: '18. 1. 2022', platnost: 'obnoveno, nové osvědčení doplníme', stav: 'obnova',
     rozsah: ['E2A: zařízení do 1 kV AC / 1,5 kV DC', 'Včetně ochrany před bleskem a statickou elektřinou (hromosvody)', 'V prostředí bez nebezpečí výbuchu'],
     coZnamena: 'Oprávnění podepisovat revizní zprávy elektrických zařízení. Díky tomu zrevidujeme zdvihací i elektrickou část stroje při jedné návštěvě.',
     predpis: 'Zákon č. 250/2021 Sb., NV č. 190/2022 Sb.', pdf: '/pdf/osvedceni-elektro.pdf', nahled: '/img/osvedceni/osvedceni-elektro.webp', stranky: ['/img/osvedceni/osvedceni-elektro-s1.webp', '/img/osvedceni/osvedceni-elektro-s2.webp'], zeme: 'CZ',
@@ -369,7 +453,7 @@ export const faq = [
   { q: 'Kdy dostanu revizní zprávu?', a: 'Protokol vytiskneme přímo na místě, takže zůstane u stroje. Elektronickou verzi pošleme e‑mailem.' },
   { q: 'Zrevidujete elektro i strojní část najednou?', a: 'Ano. Máme osvědčení na revize zdvihacích i elektrických zařízení, takže obojí uděláme při jedné návštěvě a s jedním protokolem.' },
   { q: 'Děláte revize i na Slovensku?', a: 'Ano, máme slovenské osvědčení revizního technika zdvihacích zařízení. U strojů, které se přesouvají mezi ČR a SR, předem upřesníme, jaký doklad je pro kterou zemi potřeba.' },
-  { q: 'Bude možné školení absolvovat online?', a: 'Od ledna 2027 spouštíme e‑learning. Teorii BOZP, PO, řidičů referentů a VZV zvládnou zaměstnanci z počítače nebo z mobilu. Praktická část obsluhy techniky dál probíhá u vás.' },
+  { q: 'Bude možné školení absolvovat online?', a: 'Od ledna 2027 spouštíme e‑learning. Teorii BOZP, řidičů referentů, VZV a práce ve výškách zvládnou zaměstnanci z počítače nebo z mobilu. Praktická část obsluhy techniky dál probíhá u vás.' },
   { q: 'Můžete nám hlídat termíny?', a: 'Ano. Při poptávce zaškrtněte „Pohlídat termín“ a před vypršením revize nebo školení se vám sami ozveme.' },
 ];
 
@@ -406,9 +490,9 @@ export const fotky = [
 // Tým – role a fotky doplní Robert. Zatím siluety.
 export interface Clen { jmeno: string; role: string; oblast: 'vedeni' | 'revize' | 'skoleni' | 'podpora'; popis: string; tel?: boolean; doplnit?: boolean }
 export const tym: Clen[] = [
-  { jmeno: 'Robert Kubíček', role: 'Jednatel, revizní technik a školitel', oblast: 'skoleni', popis: 'Přes 20 let v oboru. Revize zdvihacích a elektrických zařízení, školení obsluhy techniky a BOZP.', tel: true },
-  { jmeno: 'Martin', role: 'Revizní technik', oblast: 'revize', popis: 'Revize a zkoušky plošin, jeřábů a stavebních výtahů po celé ČR a SR.', doplnit: true },
-  { jmeno: 'Kuba', role: 'Technik', oblast: 'revize', popis: 'Pomáhá s revizemi a zkouškami v terénu.', doplnit: true },
-  { jmeno: 'Lenka', role: 'Podpora a účetnictví', oblast: 'podpora', popis: 'Termíny, nabídky, faktury a hlídání lhůt. Ozve se vám po odeslání poptávky.', doplnit: true },
+  { jmeno: 'Robert Kubíček', role: 'Jednatel, revizní technik a školitel', oblast: 'skoleni', popis: 'V oboru od roku 2008. Revize zdvihacích a elektrických zařízení, školení obsluhy techniky a BOZP.', tel: true },
+  { jmeno: 'Martin', role: 'Revizní technik', oblast: 'revize', popis: 'Revize a zkoušky plošin, jeřábů a stavebních výtahů po celé ČR a SR.' },
+  { jmeno: 'Kuba', role: 'Revizní technik', oblast: 'revize', popis: 'Revize a zkoušky zdvihacích zařízení a elektro v terénu.' },
+  { jmeno: 'Lenka', role: 'Účetní', oblast: 'podpora', popis: 'Nabídky, faktury a termíny. Ozve se vám po odeslání poptávky.' },
 ];
 export const clenPro = (oblast: Clen['oblast']) => tym.find((c) => c.oblast === oblast)!;
