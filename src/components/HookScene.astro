@@ -1,0 +1,25 @@
+---
+// Animovaný hák jeřábu, který se jemně houpe (dekorace dlaždice). Respektuje „omezit pohyb“.
+---
+<svg class="hook" viewBox="0 0 120 260" aria-hidden="true">
+  <g class="hook__swing">
+    <path d="M60 0 V150" class="hook__rope" />
+    <path d="M54 0 V150" class="hook__rope hook__rope--2" />
+    <rect x="44" y="146" width="32" height="34" rx="6" class="hook__block" />
+    <circle cx="60" cy="163" r="6" class="hook__pin" />
+    <path d="M60 180 V196 M60 196 C60 196 82 198 82 220 C82 240 60 246 50 236 C44 230 44 222 50 220" class="hook__hook" />
+    <path d="M60 196 L44 206" class="hook__latch" />
+  </g>
+</svg>
+<style is:global>
+  .hook { position: absolute; top: 0; right: 16%; height: 62%; width: auto; pointer-events: none; filter: drop-shadow(0 10px 18px rgba(0,0,0,.35)); }
+  .hook__swing { transform-box: view-box; transform-origin: 57px 0; animation: hookSwing 6s ease-in-out infinite; }
+  .hook .hook__rope { stroke: rgba(255,255,255,.75); stroke-width: 2; fill: none; }
+  .hook .hook__block { fill: var(--yellow); }
+  .hook .hook__pin { fill: rgba(10,17,32,.7); }
+  .hook .hook__hook { stroke: #fff; stroke-width: 9; fill: none; stroke-linecap: round; }
+  .hook .hook__latch { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+  @keyframes hookSwing { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
+  @media (prefers-reduced-motion: reduce) { .hook__swing { animation: none; } }
+  @media (max-width: 600px) { .hook { height: 52%; right: 12%; } }
+</style>
