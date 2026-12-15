@@ -63,12 +63,11 @@ const pas = [...fotky, ...fotky];
       <div class="bento">
         <Tile href="/revize" nazev="Revize" text="Plošiny, nakládací jeřáby, stavební výtahy, kladkostroje a elektro." foto="img_2303" ikona="plosina" meta={`${revize.length} druhů zařízení`} size="lg" d={0} />
         <Tile href="/skoleni" nazev="Školení" text="Obsluha techniky, práce ve výškách, BOZP, řidiči referenti a první pomoc." foto="img_2302" ikona="graduation-cap" meta={`${skoleni.length} školení`} size="lg" d={1} />
-        <Tile href="/poptavka" nazev="Chci objednat" text="Poskládejte poptávku a my pošleme nabídku s termínem." ikona="clipboard-list" tone="yellow" tag="2 minuty" size="lg" d={2} />
+        <Tile href="/poptavka" scene="lift" nazev="Chci objednat" text="Poskládejte poptávku a my pošleme nabídku s termínem." ikona="clipboard-list" tone="yellow" tag="2 minuty" size="lg" d={2} />
         <Tile href="/revize/kontroly" nazev="Kontroly a dokumentace" text="Kontroly VZV, regálů a vázacích prostředků. Termíny pohlídáme za vás." foto="img_2326" ikona="clipboard-check" d={0} />
         <Tile href="/osvedceni" nazev="Osvědčení" text="Oprávnění TIČR a TI SR ke stažení." img={osvedceni[0].nahled} ikona="badge-check" d={1} />
         <Tile href="/nas-tym" nazev="Náš tým a kontakt" text="Jednáte přímo s lidmi, kteří k vám přijedou." foto="20130606_103443" ikona="users" d={2} />
       </div>
-      <p class="soon-note" data-reveal><Icon name="laptop" size={15} /> Připravujeme také online školení. <a href="/e-learning">Více o e‑learningu</a></p>
     </div>
   </section>
 
@@ -129,8 +128,6 @@ const pas = [...fotky, ...fotky];
 </Base>
 
 <style>
-  .soon-note { display: flex; align-items: center; justify-content: flex-end; gap: .4rem; margin: 18px 4px 0; color: var(--muted); font-size: .88rem; }
-  .soon-note a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
 
   .hero { position: relative; color: #fff; overflow: hidden; background: var(--ink); padding: clamp(48px, 7vw, 110px) 0 clamp(36px, 4vw, 56px); margin-top: -100px; padding-top: calc(100px + clamp(40px, 6vw, 96px)); }
   .hero__bg { position: absolute; inset: 0; }
@@ -143,7 +140,7 @@ const pas = [...fotky, ...fotky];
   .hero .lead { color: rgba(255,255,255,.82); margin-bottom: 1.6rem; max-width: 56ch; }
   .hero .btn--ghost { color: #fff; }
   .hero__stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(32px, 4vw, 56px); border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); overflow: hidden; }
-  .stat { padding: clamp(18px, 2.4vw, 30px) 1rem; text-align: left; padding-left: clamp(18px, 2.4vw, 32px); border-left: 1px solid rgba(255,255,255,.12); }
+  .stat { padding: clamp(18px, 2.4vw, 30px) 1rem; text-align: center; border-left: 1px solid rgba(255,255,255,.12); }
   .stat:first-child { border-left: 0; }
   .stat strong { display: block; font: 800 clamp(2rem, 3.6vw, 3.2rem)/1 var(--font-head); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: #fff; }
   .stat span { display: block; margin-top: .45rem; color: rgba(255,255,255,.7); font: 700 .74rem/1.3 var(--font-head); letter-spacing: .1em; text-transform: uppercase; }

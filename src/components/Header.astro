@@ -35,12 +35,12 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
             </div>
           ))}
           <a href="/poptavka?typ=skoleni" class="mega__cta"><Icon name="clipboard-list" size={18} /> Poskládat poptávku školení <Icon name="arrow-right" size={16} /></a>
-          <a href="/e-learning" class="mega__soon"><Icon name="laptop" size={15} /> Připravujeme e‑learning <span>od roku 2027</span></a>
         </div>
       </div>
       <a href="/osvedceni" class={active('/osvedceni')}>Osvědčení</a>
       <a href="/nas-tym" class={active('/nas-tym')}>Náš tým</a>
       <a href="/kontakt" class={active('/kontakt')}>Kontakt</a>
+      <a href="/e-learning" class={`nav-el ${active('/e-learning')}`}><Icon name="laptop" size={15} />E‑learning</a>
     </nav>
     <div class="site-header__cta">
       <a href="/klientska-zona" class={`btn-portal ${active('/klientska-zona')}`} title="Klientská zóna"><span class="btn-portal__ico"><Icon name="user-round" size={17} /></span><span class="btn-portal__txt">Klientská zóna</span></a>
@@ -69,8 +69,8 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
     <a href="/osvedceni"><Icon name="badge-check" size={18} />Osvědčení</a>
     <a href="/nas-tym"><Icon name="users" size={18} />Náš tým</a>
     <a href="/kontakt"><Icon name="map-pin" size={18} />Kontakt</a>
+    <a href="/e-learning" class="mobile-nav__el"><Icon name="laptop" size={18} />E‑learning</a>
     <a href="/caste-dotazy"><Icon name="file-text" size={18} />Časté dotazy</a>
-    <a href="/e-learning" class="mobile-nav__soon"><Icon name="laptop" size={16} />E‑learning <small>připravujeme</small></a>
     <a href="/klientska-zona"><Icon name="user-round" size={18} />Klientská zóna</a>
     <div class="mobile-nav__cta">
       <a href={firma.telefonHref} class="btn btn--ghost"><Icon name="phone" size={16} /> {firma.telefon}</a>
@@ -119,11 +119,11 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
   .mega--tree { left: auto; right: 20px; translate: 0 0; }
   .mega--3 { width: min(980px, 92vw); grid-template-columns: repeat(3, 1fr); }
   .mega__col { padding: 4px; }
-  .mega__soon { grid-column: 1 / -1; display: flex; align-items: center; gap: .45rem; justify-content: flex-end; padding: .35rem 10px 0; color: var(--muted, #6b7280); font: 600 .8rem/1.2 var(--font-body); }
-  .mega__soon span { opacity: .75; font-weight: 500; }
-  .mega__soon:hover { color: var(--ink); }
-  .mobile-nav .mobile-nav__soon { opacity: .6; font-size: .92em; }
-  .mobile-nav__soon small { margin-left: .4em; font-weight: 500; opacity: .85; }
+  .nav > a.nav-el { margin-left: .35rem; border: 1.5px solid var(--yellow); padding-top: .55em; padding-bottom: .55em; }
+  .nav > a.nav-el svg { color: #e5a900; }
+  .nav > a.nav-el:hover, .nav > a.nav-el.is-active { background: var(--yellow); color: var(--ink); }
+  .nav > a.nav-el:hover svg, .nav > a.nav-el.is-active svg { color: var(--ink); }
+  .mobile-nav a.mobile-nav__el svg { color: var(--yellow); }
   .mega__head { display: flex; gap: .8rem; align-items: center; padding: 12px; border-radius: 14px; background: var(--paper); font-family: var(--font-body); transition: background .2s; }
   .mega__head:hover { background: var(--blue-soft); }
   .mega__head strong { display: block; font: 800 1rem/1.2 var(--font-head); }

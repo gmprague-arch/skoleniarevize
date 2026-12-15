@@ -1,14 +1,15 @@
 ---
 // Velká obrázková dlaždice (rozcestník ve stylu katalogu). Bez fotky = ilustrace z ikony.
 import Icon from './Icon.astro';
-interface Props { href: string; nazev: string; text?: string; foto?: string; img?: string; ikona: string; tag?: string; meta?: string; d?: number; size?: 'lg' | 'md' | 'sm'; tone?: 'blue' | 'yellow' | 'ink' }
-const { href, nazev, text, foto, img, ikona, tag, meta, d = 0, size = 'md', tone = 'blue' } = Astro.props;
+import LiftScene from './LiftScene.astro';
+interface Props { href: string; nazev: string; text?: string; foto?: string; img?: string; ikona: string; tag?: string; meta?: string; d?: number; size?: 'lg' | 'md' | 'sm'; tone?: 'blue' | 'yellow' | 'ink'; scene?: 'lift' }
+const { href, nazev, text, foto, img, ikona, tag, meta, d = 0, size = 'md', tone = 'blue', scene } = Astro.props;
 ---
 <a href={href} class:list={['tile', `tile--${size}`, `tile--${tone}`, { 'tile--ill': !foto && !img, 'tile--doc': img }]} data-reveal style={`--d:${d}`} data-shine>
   <div class="tile__media" aria-hidden="true">
     {img ? <img src={img} alt="" loading="lazy" decoding="async" class="tile__doc" /> : foto
       ? <img src={`/img/foto/${foto}-960.webp`} alt="" loading="lazy" decoding="async" />
-      : <div class="tile__ill"><span class="tile__grid"></span><span class="tile__big"><Icon name={ikona} size={150} stroke={1} /></span></div>}
+      : <div class="tile__ill"><span class="tile__grid"></span>{scene === 'lift' ? <LiftScene /> : <span class="tile__big"><Icon name={ikona} size={150} stroke={1} /></span>}</div>}
   </div>
   <div class="tile__body">
     <div class="tile__top">
