@@ -15,7 +15,7 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
     <nav class="nav" aria-label="Hlavní navigace">
       <div class="nav__item has-menu">
         <a href="/revize" class={active('/revize')}>Revize <Icon name="chevron-down" size={14} /></a>
-        <div class="mega mega--tree">
+        <div class="mega mega--tree mega--3">
           {revizeKategorie.map((k) => (
             <div class="mega__col">
               <a href={`/revize/${k.slug}`} class="mega__head"><span class="mega__ico"><Icon name={k.ikona} size={20} /></span><span><strong>{k.nazev}</strong><small>Zobrazit vše</small></span><Icon name="arrow-right" size={16} class="mega__arr" /></a>
@@ -89,7 +89,8 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
   .mobile-nav .nav-badge { top: 0; margin-left: .4em; }
   .site-header { position: sticky; top: 0; z-index: 50; transition: background .35s, box-shadow .35s, backdrop-filter .35s; background: rgba(255,255,255,.86); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); box-shadow: 0 1px 0 var(--line); }
   .site-header.on-dark:not(.is-scrolled) { background: var(--ink); box-shadow: 0 1px 0 var(--line-dark); color: #fff; }
-  .site-header.on-dark.is-scrolled { background: rgba(10,17,32,.82); color: #fff; box-shadow: 0 10px 30px -12px rgba(0,0,0,.5); }
+  body:has(main > .hero:first-child, main > .phero:first-child, main > .pq-hero:first-child) .site-header.on-dark:not(.is-scrolled) { background: linear-gradient(180deg, rgba(10,17,32,.55), rgba(10,17,32,0)); box-shadow: none; }
+  .site-header.on-dark.is-scrolled { background: rgba(10,17,32,.72); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); color: #fff; box-shadow: 0 10px 30px -12px rgba(0,0,0,.5); }
   .site-header__in { display: flex; align-items: center; gap: 1.2rem; min-height: 100px; }
   .logo { flex: none; }
   .logo img { height: 68px; width: auto; }
@@ -113,6 +114,10 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
   .mega__link:hover .mega__ico { background: var(--blue); color: #fff; }
 
   .mega--tree { width: min(720px, 92vw); grid-template-columns: 1fr 1fr; gap: 6px 10px; padding: 14px; }
+  .nav { position: relative; }
+  .nav__item:has(.mega--tree) { position: static; }
+  .mega--tree { left: auto; right: 20px; translate: 0 0; }
+  .mega--3 { width: min(980px, 92vw); grid-template-columns: repeat(3, 1fr); }
   .mega__col { padding: 4px; }
   .mega__head { display: flex; gap: .8rem; align-items: center; padding: 12px; border-radius: 14px; background: var(--paper); font-family: var(--font-body); transition: background .2s; }
   .mega__head:hover { background: var(--blue-soft); }

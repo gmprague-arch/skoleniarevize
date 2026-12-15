@@ -13,15 +13,15 @@ import { revize, revizeKategorie, clenPro } from '../../data/site';
   </PageHero>
   <section class="section">
     <div class="container">
-      <div class="tiles tiles--2">
-        {revizeKategorie.map((k, i) => <Tile href={`/revize/${k.slug}`} nazev={k.nazev} text={k.kratce} foto={k.foto} ikona={k.ikona} meta={`${revize.filter((r) => r.kat === k.slug).length} druhy zařízení`} size="lg" d={i} />)}
+      <div class="tiles">
+        {revizeKategorie.map((k, i) => <Tile href={`/revize/${k.slug}`} nazev={k.nazev} text={k.kratce} foto={k.foto} ikona={k.ikona} meta={`${revize.filter((r) => r.kat === k.slug).length} ${k.slug === 'kontroly' ? 'služeb' : 'druhů'}`} size="lg" d={i} />)}
       </div>
     </div>
   </section>
   {revizeKategorie.map((k, ki) => (
     <section class:list={['section', { 'section--paper': ki % 2 === 0 }]} id={k.slug}>
       <div class="container">
-        <div class="section-head"><div><p class="eyebrow" data-reveal>Revize</p><h2 data-reveal style="--d:1">{k.nazev}</h2></div><a href={`/revize/${k.slug}`} class="btn btn--ghost" data-reveal>Více o kategorii <Icon name="arrow-right" size={18} /></a></div>
+        <div class="section-head"><div><p class="eyebrow" data-reveal>{k.slug === 'kontroly' ? 'Služby' : 'Revize'}</p><h2 data-reveal style="--d:1">{k.nazev}</h2></div><a href={`/revize/${k.slug}`} class="btn btn--ghost" data-reveal>Více o kategorii <Icon name="arrow-right" size={18} /></a></div>
         <div class="items">
           {revize.filter((r) => r.kat === k.slug).map((r, i) => <ItemCard href={`/revize/${r.slug}`} id={`revize:${r.slug}`} typ="revize" nazev={r.nazev} text={r.kratce} ikona={r.ikona} foto={r.foto} tag={r.stav ? 'Připravujeme' : undefined} d={i % 3} />)}
         </div>

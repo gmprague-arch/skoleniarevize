@@ -22,8 +22,7 @@ const pas = [...fotky, ...fotky];
 ---
 <Base title="home">
   <section class="hero">
-    <div class="hero__grid" aria-hidden="true"></div>
-    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__bg" aria-hidden="true"><img src="/img/foto/img_2303-960.webp" alt="" fetchpriority="high" /></div>
     <div class="container hero__in">
       <div class="hero__copy">
         <p class="eyebrow" data-reveal>Revize a školení · Česko a Slovensko</p>
@@ -38,22 +37,20 @@ const pas = [...fotky, ...fotky];
           {rychle.map((q) => <a href={q.h}><Icon name={q.i} size={16} />{q.t}</a>)}
         </div>
       </div>
-      <div class="hero__visual" data-reveal="zoom" style="--d:2">
-        <div class="hero__photo hero__photo--a"><img src="/img/foto/img_2305-960.webp" alt="Kloubová pracovní plošina" width="565" height="753" fetchpriority="high" /></div>
-        <div class="hero__photo hero__photo--b"><img src="/img/foto/img_2331-480.webp" alt="Závěsná plošina u komína elektrárny" width="480" height="640" /></div>
-        <div class="hero__chip"><Icon name="printer" size={18} /> Protokol hned na místě</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="stats">
-    <div class="container stats__in">
-      {cisla.map((c, i) => (
+      <div class="hero__stats" data-reveal style="--d:5">
+        {cisla.map((c, i) => (
         <div class="stat" data-reveal style={`--d:${i}`}>
-          <strong data-count={c.hodnota} data-plus={c.plus ? '1' : '0'}>0</strong>
+          {(c as any).rok ? <strong>{c.hodnota}</strong> : <strong data-count={c.hodnota} data-plus={c.plus ? '1' : '0'}>0</strong>}
           <span>{c.popis}</span>
         </div>
       ))}
+      </div>
+      <ul class="hero__why" data-reveal style="--d:6">
+        <li><Icon name="calendar-check" size={18} /> Termín obvykle do týdne</li>
+        <li><Icon name="printer" size={18} /> Protokol hned na místě</li>
+        <li><Icon name="id-card" size={18} /> Plastové průkazy po školení</li>
+        <li><Icon name="bell-ring" size={18} /> Termíny pohlídáme</li>
+      </ul>
     </div>
   </section>
 
@@ -65,7 +62,7 @@ const pas = [...fotky, ...fotky];
       </div>
       <div class="bento">
         <Tile href="/revize" nazev="Revize" text="Plošiny, nakládací jeřáby, stavební výtahy, kladkostroje a elektro." foto="img_2303" ikona="plosina" meta={`${revize.length} druhů zařízení`} size="lg" d={0} />
-        <Tile href="/skoleni" nazev="Školení" text="Obsluha techniky, práce ve výškách, BOZP, PO a řidiči referenti." foto="img_2302" ikona="graduation-cap" meta={`${skoleni.length} školení`} size="lg" d={1} />
+        <Tile href="/skoleni" nazev="Školení" text="Obsluha techniky, práce ve výškách, BOZP, řidiči referenti a první pomoc." foto="img_2302" ikona="graduation-cap" meta={`${skoleni.length} školení`} size="lg" d={1} />
         <Tile href="/poptavka" nazev="Chci objednat" text="Poskládejte poptávku a my pošleme nabídku s termínem." ikona="clipboard-list" tone="yellow" tag="2 minuty" size="lg" d={2} />
         <Tile href="/e-learning" nazev="E‑learning" text="Teorie online, praxe u vás. Spouštíme v lednu 2027." ikona="laptop" tag="Novinka" d={0} />
         <Tile href="/osvedceni" nazev="Osvědčení" text="Oprávnění TIČR a TI SR ke stažení." img={osvedceni[0].nahled} ikona="badge-check" d={1} />
@@ -131,32 +128,26 @@ const pas = [...fotky, ...fotky];
 </Base>
 
 <style>
-  .hero { position: relative; background: var(--ink); color: #fff; overflow: hidden; padding: clamp(32px, 4vw, 60px) 0 clamp(40px, 5vw, 72px); }
-  .hero h1 { font-size: clamp(1.9rem, 3.6vw, 3.1rem); }
-  .hero__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000, transparent 80%); }
-  .hero__glow { position: absolute; width: 1100px; height: 1100px; right: -380px; top: -420px; background: radial-gradient(circle, rgba(27,132,224,.42), transparent 60%); animation: drift 14s ease-in-out infinite alternate; }
-  @keyframes drift { to { transform: translate(-80px, 60px) scale(1.08); } }
-  .hero__in { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
-  .hero h1 { margin-bottom: .45em; }
-  .hl { background: linear-gradient(90deg, #fff 0%, var(--blue-2) 60%, var(--yellow) 120%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero .lead { color: #b9c5d8; margin-bottom: 1.5rem; }
+
+  .hero { position: relative; color: #fff; overflow: hidden; background: var(--ink); padding: clamp(48px, 7vw, 110px) 0 clamp(36px, 4vw, 56px); margin-top: -100px; padding-top: calc(100px + clamp(40px, 6vw, 96px)); }
+  .hero__bg { position: absolute; inset: 0; }
+  .hero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; }
+  .hero__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,17,32,.94) 0%, rgba(10,17,32,.78) 45%, rgba(10,17,32,.45) 100%), linear-gradient(0deg, rgba(10,17,32,.85), transparent 45%); }
+  .hero__in { position: relative; z-index: 1; }
+  .hero__copy { max-width: 760px; }
+  .hero h1 { font-size: clamp(2.3rem, 5.4vw, 4.6rem); letter-spacing: -.04em; margin-bottom: .35em; }
+  .hl { color: var(--yellow); background: none; }
+  .hero .lead { color: rgba(255,255,255,.82); margin-bottom: 1.6rem; max-width: 56ch; }
   .hero .btn--ghost { color: #fff; }
-  .hero__trust { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; font-size: .92rem; color: #c9d4e5; }
-  .hero__trust li { display: flex; gap: .45rem; align-items: center; }
-  .hero__trust svg { color: var(--yellow); }
-  .hero__visual { position: relative; aspect-ratio: 1 / 1.05; max-width: 390px; justify-self: end; width: 100%; }
-  .hero__photo { position: absolute; border-radius: 26px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); border: 1px solid rgba(255,255,255,.12); }
-  .hero__photo img { width: 100%; height: 100%; object-fit: cover; }
-  .hero__photo--a { inset: 0 18% 6% 0; }
-  .hero__photo--b { width: 44%; aspect-ratio: 3/4; right: 0; bottom: 0; border: 6px solid var(--ink); }
-  @media (max-width: 960px) { .hero__in { grid-template-columns: 1fr; } .hero__visual { justify-self: center; max-width: 340px; } }
-  .stats { background: linear-gradient(120deg, var(--blue) 0%, #1468bf 100%); color: #fff; }
-  .stats__in { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .stat { padding: clamp(28px, 4vw, 52px) 1rem; text-align: center; border-left: 1px solid rgba(255,255,255,.16); }
+  .hero__stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(32px, 4vw, 56px); border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); overflow: hidden; }
+  .stat { padding: clamp(18px, 2.4vw, 30px) 1rem; text-align: left; padding-left: clamp(18px, 2.4vw, 32px); border-left: 1px solid rgba(255,255,255,.12); }
   .stat:first-child { border-left: 0; }
-  .stat strong { display: block; font: 800 clamp(2.2rem, 4.4vw, 3.8rem)/1 var(--font-head); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .stat span { display: block; margin-top: .5rem; color: rgba(255,255,255,.82); font-size: .95rem; }
-  @media (max-width: 760px) { .stats__in { grid-template-columns: 1fr 1fr; } .stat:nth-child(3) { border-left: 0; } .stat:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.16); } }
+  .stat strong { display: block; font: 800 clamp(2rem, 3.6vw, 3.2rem)/1 var(--font-head); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: #fff; }
+  .stat span { display: block; margin-top: .45rem; color: rgba(255,255,255,.7); font: 700 .74rem/1.3 var(--font-head); letter-spacing: .1em; text-transform: uppercase; }
+  @media (max-width: 760px) { .hero__stats { grid-template-columns: 1fr 1fr; } .stat:nth-child(3) { border-left: 0; } .stat:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.12); } }
+  .hero__why { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; font-size: .93rem; color: rgba(255,255,255,.85); }
+  .hero__why li { display: flex; gap: .5rem; align-items: center; }
+  .hero__why :global(svg) { color: var(--yellow); }
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.6vw, 22px); counter-reset: s; position: relative; }
   .steps::before { content: ''; position: absolute; top: 34px; left: 6%; right: 6%; height: 2px; background: repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 18px); }
   .step { position: relative; padding: 0 .4rem; }
@@ -177,9 +168,7 @@ const pas = [...fotky, ...fotky];
   .marquee__item:hover img { transform: scale(1.06); filter: none; }
   .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
   @media (max-width: 900px) { .faq-wrap { grid-template-columns: 1fr; } }
-  .faq-all { display: inline-flex; gap: .4rem; align-items: center; margin-top: 1.2rem; font: 700 .95rem/1 var(--font-head); color: var(--blue); }  .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.8rem); max-width: 15ch; }
-  .hero__chip { position: absolute; left: -8%; bottom: 14%; display: flex; gap: .5rem; align-items: center; padding: .8rem 1rem; border-radius: 14px; background: rgba(255,255,255,.95); color: var(--ink); font: 700 .88rem/1 var(--font-head); box-shadow: 0 20px 40px -16px rgba(0,0,0,.6); animation: floaty 6s ease-in-out infinite; }
-  .hero__chip :global(svg) { color: var(--blue); }
+  .faq-all { display: inline-flex; gap: .4rem; align-items: center; margin-top: 1.2rem; font: 700 .95rem/1 var(--font-head); color: var(--blue); }
   @keyframes floaty { 50% { transform: translateY(-8px); } }
   .quick { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin-top: 1.6rem; }
   .quick__l { font-size: .85rem; color: var(--muted-dark); margin-right: .3rem; }

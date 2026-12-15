@@ -23,7 +23,7 @@ const { title, lead, crumbs = [], icon, eyebrow, foto } = Astro.props;
   </div>
 </section>
 <style>
-  .phero { position: relative; background: var(--ink); color: #fff; padding: clamp(28px, 3.5vw, 52px) 0 clamp(36px, 4vw, 60px); overflow: hidden; }
+  .phero { position: relative; background: var(--ink); color: #fff; padding: calc(100px + clamp(28px, 3.5vw, 52px)) 0 clamp(36px, 4vw, 60px); margin-top: -100px; overflow: hidden; }
   .phero::after { content: ''; position: absolute; width: 900px; height: 900px; right: -300px; top: -500px; background: radial-gradient(circle, rgba(27,132,224,.35), transparent 60%); pointer-events: none; }
   .phero__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(180deg, #000, transparent 90%); }
   .phero__in { position: relative; z-index: 1; }
@@ -32,7 +32,7 @@ const { title, lead, crumbs = [], icon, eyebrow, foto } = Astro.props;
   .phero__foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,17,32,.88) 0%, rgba(10,17,32,.62) 55%, rgba(10,17,32,.4) 100%); }
   .phero--foto .phero__grid { display: none; }
   .phero--foto::after { display: none; }
-  .phero--foto { padding-block: clamp(40px, 5vw, 84px) clamp(48px, 5.5vw, 92px); }
+  .phero--foto { padding-top: calc(100px + clamp(44px, 6vw, 100px)); padding-bottom: clamp(52px, 6vw, 100px); }
   @media (max-width: 760px) { .phero__foto::after { background: rgba(10,17,32,.72); } }
   .phero h1 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); max-width: 22ch; margin-bottom: .35em; }
   .phero .lead { color: var(--muted-dark); margin: 0; }

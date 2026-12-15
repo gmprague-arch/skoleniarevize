@@ -9,7 +9,7 @@ const stromy = [
 ];
 const volby = [
   { v: 'revize', ikona: 'plosina', t: 'Revize', p: 'Plošiny, jeřáby, výtahy, kladkostroje, elektro' },
-  { v: 'skoleni', ikona: 'graduation-cap', t: 'Školení', p: 'Obsluha techniky, výšky, BOZP, PO, řidiči' },
+  { v: 'skoleni', ikona: 'graduation-cap', t: 'Školení', p: 'Obsluha techniky, výšky, BOZP, řidiči, první pomoc' },
   { v: 'oboji', ikona: 'layers', t: 'Revize i školení', p: 'Spojíme to do jedné návštěvy' },
   { v: 'poradit', ikona: 'message-circle-question', t: 'Nevím, poraďte mi', p: 'Popíšete situaci, my navrhneme řešení' },
 ];
@@ -20,7 +20,7 @@ const lenka = clenPro('podpora');
     <div class="container">
       <nav class="crumbs-l" aria-label="Drobečková navigace"><a href="/">Úvod</a> / <span>Poptávka</span></nav>
       <h1>Vaše poptávka</h1>
-      <p class="lead">Vyberte, co potřebujete, jako v e‑shopu. Nic neplatíte, nabídku a termín pošleme do druhého pracovního dne.</p>
+      <p class="lead">Vyberte, co potřebujete, jako v e‑shopu. Služby nabízíme firmám a organizacím. Nic neplatíte, nabídku a termín pošleme do druhého pracovního dne.</p>
       <ol class="pq-steps" aria-label="Kroky">
         <li data-stepnav="1" class="is-on"><span>1</span>Co chcete</li>
         <li data-stepnav="2"><span>2</span>Výběr položek</li>
@@ -279,7 +279,7 @@ const lenka = clenPro('podpora');
 </script>
 
 <style>
-  .pq-hero { background: var(--ink); color: #fff; padding: clamp(26px, 3.4vw, 48px) 0 clamp(24px, 3vw, 40px); position: relative; overflow: hidden; scroll-margin-top: 100px; }
+  .pq-hero { background: var(--ink); color: #fff; padding: calc(100px + clamp(26px, 3.4vw, 48px)) 0 clamp(24px, 3vw, 40px); margin-top: -100px; position: relative; overflow: hidden; scroll-margin-top: 100px; }
   .pq-hero::after { content: ''; position: absolute; width: 900px; height: 900px; right: -300px; top: -520px; background: radial-gradient(circle, rgba(27,132,224,.35), transparent 60%); pointer-events: none; }
   .pq-hero .container { position: relative; z-index: 1; }
   .crumbs-l { font-size: .85rem; color: var(--muted-dark); margin-bottom: .8rem; }
