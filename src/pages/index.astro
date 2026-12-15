@@ -64,10 +64,11 @@ const pas = [...fotky, ...fotky];
         <Tile href="/revize" nazev="Revize" text="Plošiny, nakládací jeřáby, stavební výtahy, kladkostroje a elektro." foto="img_2303" ikona="plosina" meta={`${revize.length} druhů zařízení`} size="lg" d={0} />
         <Tile href="/skoleni" nazev="Školení" text="Obsluha techniky, práce ve výškách, BOZP, řidiči referenti a první pomoc." foto="img_2302" ikona="graduation-cap" meta={`${skoleni.length} školení`} size="lg" d={1} />
         <Tile href="/poptavka" nazev="Chci objednat" text="Poskládejte poptávku a my pošleme nabídku s termínem." ikona="clipboard-list" tone="yellow" tag="2 minuty" size="lg" d={2} />
-        <Tile href="/e-learning" nazev="E‑learning" text="Teorie online, praxe u vás. Spouštíme v lednu 2027." ikona="laptop" tag="Novinka" d={0} />
+        <Tile href="/revize/kontroly" nazev="Kontroly a dokumentace" text="Kontroly VZV, regálů a vázacích prostředků. Termíny pohlídáme za vás." foto="img_2326" ikona="clipboard-check" d={0} />
         <Tile href="/osvedceni" nazev="Osvědčení" text="Oprávnění TIČR a TI SR ke stažení." img={osvedceni[0].nahled} ikona="badge-check" d={1} />
         <Tile href="/nas-tym" nazev="Náš tým a kontakt" text="Jednáte přímo s lidmi, kteří k vám přijedou." foto="20130606_103443" ikona="users" d={2} />
       </div>
+      <p class="soon-note" data-reveal><Icon name="laptop" size={15} /> Připravujeme také online školení. <a href="/e-learning">Více o e‑learningu</a></p>
     </div>
   </section>
 
@@ -128,6 +129,8 @@ const pas = [...fotky, ...fotky];
 </Base>
 
 <style>
+  .soon-note { display: flex; align-items: center; justify-content: flex-end; gap: .4rem; margin: 18px 4px 0; color: var(--muted); font-size: .88rem; }
+  .soon-note a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
 
   .hero { position: relative; color: #fff; overflow: hidden; background: var(--ink); padding: clamp(48px, 7vw, 110px) 0 clamp(36px, 4vw, 56px); margin-top: -100px; padding-top: calc(100px + clamp(40px, 6vw, 96px)); }
   .hero__bg { position: absolute; inset: 0; }
