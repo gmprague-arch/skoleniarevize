@@ -4,7 +4,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Odhalení při scrollu
 const io = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+}, { rootMargin: '0px 0px 12% 0px', threshold: 0 });
 document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
 // Lesk sledující kurzor
@@ -101,6 +101,28 @@ document.addEventListener('click', (e) => {
   const id = b.dataset.add!;
   if (cart.get().some((x) => x.id === id)) { location.href = poptavkaUrl(); return; }
   cart.add({ id, nazev: b.dataset.nazev!, typ: b.dataset.typ as Polozka['typ'], jednotka: b.dataset.jednotka || 'ks' });
-  const hb = document.querySelector('[data-cart-link]'); hb?.classList.remove('bump'); void (hb as HTMLElement)?.offsetWidth; hb?.classList.add('bump');
+  document.querySelectorAll<HTMLElement>('[data-cart-link]').forEach((hb) => { hb.classList.remove('bump'); void hb.offsetWidth; hb.classList.add('bump'); });
   toast(`Přidáno: ${b.dataset.nazev}`);
+});
+
+// Galerie: šipky, posuvník, jemné automatické posouvání
+document.querySelectorAll<HTMLElement>('[data-gal]').forEach((g) => {
+  const tr = g.querySelector<HTMLElement>('[data-gal-track]')!; const bar = g.querySelector<HTMLElement>('[data-gal-bar]');
+  const prev = g.querySelector<HTMLButtonElement>('[data-gal-prev]'); const next = g.querySelector<HTMLButtonElement>('[data-gal-next]');
+  const step = () => (tr.querySelector<HTMLElement>('.gal__item')?.offsetWidth || 300) + 16;
+  let raf = 0;
+  const upd = () => { raf = 0; const max = tr.scrollWidth - tr.clientWidth; const p = max > 0 ? tr.scrollLeft / max : 0;
+    if (bar) { const w = Math.max(.12, tr.clientWidth / tr.scrollWidth); bar.style.width = (w * 100) + '%'; bar.style.transform = `translateX(${p * (1 / w - 1) * 100}%)`; }
+    if (prev) prev.disabled = tr.scrollLeft < 4; if (next) next.disabled = tr.scrollLeft > max - 4; };
+  tr.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  addEventListener('resize', upd); upd();
+  prev?.addEventListener('click', () => tr.scrollBy({ left: -step() * 2 }));
+  next?.addEventListener('click', () => tr.scrollBy({ left: step() * 2 }));
+  if (reduce) return;
+  let hold = false; let vis = false;
+  ['pointerenter', 'touchstart', 'focusin'].forEach((ev) => g.addEventListener(ev, () => { hold = true; }, { passive: true }));
+  ['pointerleave', 'focusout'].forEach((ev) => g.addEventListener(ev, () => { hold = false; }));
+  new IntersectionObserver((es) => { vis = es[0].isIntersecting; }).observe(g);
+  setInterval(() => { if (hold || !vis || document.hidden) return; const max = tr.scrollWidth - tr.clientWidth;
+    tr.scrollTo({ left: tr.scrollLeft >= max - 4 ? 0 : Math.min(max, tr.scrollLeft + step()) }); }, 3500);
 });

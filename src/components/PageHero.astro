@@ -29,9 +29,10 @@ const hasBig = !!foto && existsSync(`public/img/foto/${foto}-2400.webp`);
   .phero::after { content: ''; position: absolute; width: 900px; height: 900px; right: -300px; top: -500px; background: radial-gradient(circle, rgba(27,132,224,.35), transparent 60%); pointer-events: none; }
   .phero__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(180deg, #000, transparent 90%); }
   .phero__in { position: relative; z-index: 1; }
-  .phero__foto { position: absolute; inset: 0; }
-  .phero__foto img { width: 100%; height: 100%; object-fit: cover; }
-  .phero__foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,17,32,.88) 0%, rgba(10,17,32,.62) 55%, rgba(10,17,32,.4) 100%); }
+  .phero__foto { position: absolute; inset: 100px 0 0 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 70px); mask-image: linear-gradient(180deg, transparent 0, #000 70px); }
+  .phero__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 15%; }
+  @media (min-width: 1000px) { .phero__foto { left: 34%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 70px), linear-gradient(90deg, transparent 0, #000 25%); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, transparent 0, #000 70px), linear-gradient(90deg, transparent 0, #000 25%); mask-composite: intersect; } }
+  .phero__foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,17,32,.55) 0%, rgba(10,17,32,.3) 50%, rgba(10,17,32,.2) 100%); }
   .phero--foto .phero__grid { display: none; }
   .phero--foto::after { display: none; }
   .phero--foto { padding-top: calc(100px + clamp(44px, 6vw, 100px)); padding-bottom: clamp(52px, 6vw, 100px); }
