@@ -63,10 +63,10 @@ const pas = [...fotky, ...fotky];
       <div class="bento">
         <Tile href="/revize" scene="hook" nazev="Revize" text="Plošiny, nakládací jeřáby, stavební výtahy, kladkostroje a elektro." foto="revize-zdvihacich-zarizeni" ikona="plosina" meta={`${revize.length} druhů zařízení`} size="lg" d={0} />
         <Tile href="/skoleni" nazev="Školení" text="Obsluha techniky, práce ve výškách, BOZP, řidiči referenti a první pomoc." foto="skoleni-obsluha-techniky" ikona="graduation-cap" meta={`${skoleni.length} školení`} size="lg" d={1} />
-        <Tile href="/poptavka" scene="lift" nazev="Chci objednat" text="Poskládejte poptávku a my pošleme nabídku s termínem." ikona="clipboard-list" tone="yellow" tag="2 minuty" size="lg" d={2} />
+        <Tile href="/poptavka" scene="order" nazev="Chci objednat" text="Poskládejte poptávku a my pošleme nabídku s termínem." ikona="clipboard-list" tone="yellow" tag="2 minuty" size="lg" d={2} />
         <Tile href="/revize/kontroly" nazev="Kontroly a dokumentace" text="Kontroly VZV, regálů a vázacích prostředků. Termíny pohlídáme za vás." foto="kontroly-a-dokumentace" ikona="clipboard-check" d={0} />
         <Tile href="/osvedceni" nazev="Osvědčení" text="Oprávnění TIČR a TI SR ke stažení." img={osvedceni[0].nahled} ikona="badge-check" d={1} />
-        <Tile href="/nas-tym" nazev="Náš tým a kontakt" text="Jednáte přímo s lidmi, kteří k vám přijedou." foto="20130606_103443" ikona="users" d={2} />
+        <Tile href="/nas-tym" nazev="Náš tým a kontakt" text="Jednáte přímo s lidmi, kteří k vám přijedou." scene="team" ikona="users" tone="ink" d={2} />
       </div>
     </div>
   </section>

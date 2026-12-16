@@ -10,12 +10,12 @@
   --blue-soft: #e6f0fa;
   --yellow: #ffc61a;
   --yellow-2: #ffd84d;
-  --paper: #f4f1ea;
+  --paper: #e9f2fc;
   --white: #fff;
   --text: #0e1626;
   --muted: #5b6678;
   --muted-dark: #9aa7bd;
-  --line: #e6e1d6;
+  --line: #d9e5f2;
   --line-dark: rgba(255, 255, 255, .09);
   --ok: #19a463;
   --warn: #e08a00;
@@ -152,7 +152,7 @@ select.input { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg
 .input.is-bad { border-color: #e2563b; box-shadow: 0 0 0 4px rgba(226,86,59,.12); }
 
 /* Teplé pozadí a průhledné panely (styl jako mujrevizak.cz) */
-body { background: #fbf9f5; }
+body { background: #f3f8fe; }
 .card, .item, .person, .dq-card, .pq-panel { background: rgba(255,255,255,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .section--paper { background: radial-gradient(1200px 500px at 100% 0%, rgba(27,132,224,.06), transparent 60%), var(--paper); }
 .section--dark { background: radial-gradient(900px 500px at 0% 0%, rgba(27,132,224,.22), transparent 60%), var(--ink); }
