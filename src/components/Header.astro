@@ -9,8 +9,8 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
 <header class:list={['site-header', { 'on-dark': dark }]}>
   <div class="container site-header__in">
     <a href="/" class="logo" aria-label="REVIZE KUBÍČEK – úvod">
-      <img src="/img/brand/logo-white.webp" alt="REVIZE KUBÍČEK s.r.o." width="900" height="202" class="logo--white" />
-      <img src="/img/brand/logo.webp" alt="" width="900" height="202" class="logo--dark" aria-hidden="true" />
+      <img src="/img/brand/revizovna-white.svg" alt="REVIZOVNA.cz – technické revize" width="795" height="190" class="logo--white" />
+      <img src="/img/brand/revizovna.svg" alt="" width="795" height="190" class="logo--dark" aria-hidden="true" />
     </a>
     <nav class="nav" aria-label="Hlavní navigace">
       <div class="nav__item has-menu">
@@ -89,11 +89,11 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
   .mobile-nav .nav-badge { top: 0; margin-left: .4em; }
   .site-header { position: sticky; top: 0; z-index: 50; transition: background .35s, box-shadow .35s, backdrop-filter .35s; background: rgba(255,255,255,.86); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); box-shadow: 0 1px 0 var(--line); }
   .site-header.on-dark:not(.is-scrolled) { background: var(--ink); box-shadow: 0 1px 0 var(--line-dark); color: #fff; }
-  body:has(main > .hero:first-child, main > .phero:first-child, main > .pq-hero:first-child) .site-header.on-dark:not(.is-scrolled) { background: linear-gradient(180deg, rgba(10,17,32,.55), rgba(10,17,32,0)); box-shadow: none; }
-  .site-header.on-dark.is-scrolled { background: rgba(10,17,32,.72); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); color: #fff; box-shadow: 0 10px 30px -12px rgba(0,0,0,.5); }
+  body:has(main > .hero:first-child, main > .phero:first-child, main > .pq-hero:first-child) .site-header.on-dark:not(.is-scrolled) { background: linear-gradient(180deg, rgba(20,27,45,.55), rgba(20,27,45,0)); box-shadow: none; }
+  .site-header.on-dark.is-scrolled { background: rgba(20,27,45,.72); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); color: #fff; box-shadow: 0 10px 30px -12px rgba(0,0,0,.5); }
   .site-header__in { display: flex; align-items: center; gap: 1.2rem; min-height: 100px; }
   .logo { flex: none; }
-  .logo img { height: 68px; width: auto; }
+  .logo img { height: 58px; width: auto; }
   .logo--white { display: none; }
   .on-dark .logo--white { display: block; } .on-dark .logo--dark { display: none; }
   .nav { display: flex; gap: .2rem; margin-left: auto; font: 600 .95rem/1 var(--font-head); }
@@ -153,8 +153,8 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
   .mtree a.mtree__i:last-child { padding-bottom: 1rem; }
   .site-header__cta { display: flex; align-items: center; gap: .6rem; }
   .btn-portal { display: inline-flex; align-items: center; gap: .55rem; padding: .3rem 1rem .3rem .3rem; border-radius: 999px; font: 700 .9rem/1 var(--font-head); border: 1px solid rgba(127,140,160,.35); transition: border-color .25s, background .25s, color .25s; white-space: nowrap; }
-  .btn-portal__ico { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue-2), var(--blue)); color: #fff; box-shadow: 0 6px 16px -6px rgba(27,132,224,.8); }
-  .btn-portal:hover, .btn-portal.is-active { border-color: var(--blue-2); background: rgba(58,162,255,.1); }
+  .btn-portal__ico { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue-2), var(--blue)); color: #fff; box-shadow: 0 6px 16px -6px rgba(255,198,26,0.44); }
+  .btn-portal:hover, .btn-portal.is-active { border-color: var(--blue-2); background: rgba(255,198,26,.1); }
   .on-dark .btn-portal { border-color: rgba(255,255,255,.22); color: #fff; }
   .on-dark .btn-portal:hover, .on-dark .btn-portal.is-active { border-color: var(--yellow); background: rgba(255,255,255,.06); }
   @media (max-width: 1480px) { .nav { font-size: .9rem; } .nav > a, .nav__item > a { padding: .75em .5em; } .btn-portal { padding: .3rem; } .btn-portal__txt { display: none; } }
@@ -178,6 +178,6 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
     .mobile-nav__cta { display: grid; gap: .7rem; margin-top: 2rem; }
     .mobile-nav__cta .btn { justify-content: center; }
   }
-  @media (max-width: 520px) { .cartbtn__txt, .site-header__cta .btn-portal { display: none; } .cartbtn { padding: .7em .9em; } .logo img { height: 50px; } .site-header__in { gap: .6rem; } }
-  @media (max-width: 360px) { .logo img { height: 40px; } }
+  @media (max-width: 520px) { .cartbtn__txt, .site-header__cta .btn-portal { display: none; } .cartbtn { padding: .7em .9em; } .logo img { height: 42px; } .site-header__in { gap: .6rem; } }
+  @media (max-width: 360px) { .logo img { height: 34px; } }
 </style>

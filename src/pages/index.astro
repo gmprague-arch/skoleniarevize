@@ -135,7 +135,7 @@ const pas = [...fotky, ...fotky];
   .hero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; transform-origin: 70% 35%; will-change: transform; animation: heroCam 32s ease-in-out infinite alternate; }
   @keyframes heroCam { from { transform: scale(1.02) translate3d(0, 0, 0); } to { transform: scale(1.14) translate3d(-1.5%, -2%, 0); } }
   @media (prefers-reduced-motion: reduce) { .hero__bg img { animation: none; } }
-  .hero__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,17,32,.94) 0%, rgba(10,17,32,.78) 45%, rgba(10,17,32,.45) 100%), linear-gradient(0deg, rgba(10,17,32,.85), transparent 45%); }
+  .hero__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,27,45,.94) 0%, rgba(20,27,45,.78) 45%, rgba(20,27,45,.45) 100%), linear-gradient(0deg, rgba(20,27,45,.85), transparent 45%); }
   .hero__in { position: relative; z-index: 1; }
   .hero__copy { max-width: 760px; }
   .hero h1 { font-size: clamp(2.3rem, 5.4vw, 4.6rem); letter-spacing: -.04em; margin-bottom: .35em; }
@@ -175,7 +175,7 @@ const pas = [...fotky, ...fotky];
   @keyframes floaty { 50% { transform: translateY(-8px); } }
   .quick { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin-top: 1.6rem; }
   .quick__l { font-size: .85rem; color: var(--muted-dark); margin-right: .3rem; }
-  .quick a { display: inline-flex; gap: .4rem; align-items: center; padding: .5em .85em; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); font: 600 .86rem/1 var(--font-head); color: #dbe6f7; transition: background .25s, border-color .25s, color .25s, transform .25s var(--ease); }
+  .quick a { display: inline-flex; gap: .4rem; align-items: center; padding: .5em .85em; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); font: 600 .86rem/1 var(--font-head); color: #e8ebf1; transition: background .25s, border-color .25s, color .25s, transform .25s var(--ease); }
   .quick a :global(svg) { color: var(--blue-2); }
   .quick a:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); transform: translateY(-2px); }
   .quick a:hover :global(svg) { color: var(--ink); }

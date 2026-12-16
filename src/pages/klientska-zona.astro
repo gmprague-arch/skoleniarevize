@@ -68,7 +68,7 @@ const firmaFce = [
 </script>
 
 <style>
-  .kz { position: relative; overflow: hidden; background: radial-gradient(1200px 600px at 85% -10%, rgba(27,132,224,.35), transparent 60%), var(--ink); color: #fff; padding: clamp(40px, 5vw, 80px) 0 clamp(50px, 6vw, 96px); }
+  .kz { position: relative; overflow: hidden; background: radial-gradient(1200px 600px at 85% -10%, rgba(255,198,26,0.193), transparent 60%), var(--ink); color: #fff; padding: clamp(40px, 5vw, 80px) 0 clamp(50px, 6vw, 96px); }
   .kz::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(180deg, #000, transparent 90%); pointer-events: none; }
   .kz__glow { position: absolute; width: 520px; height: 520px; right: 8%; top: 30%; background: radial-gradient(circle, rgba(255,198,26,.14), transparent 65%); filter: blur(20px); pointer-events: none; }
   .kz__in { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
@@ -84,10 +84,10 @@ const firmaFce = [
   .kz__list li { display: flex; gap: .8rem; }
   .kz__list strong { display: block; font: 700 .95rem/1.25 var(--font-head); color: #fff; }
   .kz__list small { display: block; color: #93a3bb; font-size: .86rem; line-height: 1.45; margin-top: .15rem; }
-  .kz__ico { width: 36px; height: 36px; flex: none; border-radius: 10px; display: grid; place-items: center; background: rgba(58,162,255,.14); color: var(--blue-2); border: 1px solid rgba(58,162,255,.22); }
+  .kz__ico { width: 36px; height: 36px; flex: none; border-radius: 10px; display: grid; place-items: center; background: rgba(255,198,26,.14); color: var(--blue-2); border: 1px solid rgba(255,198,26,.22); }
 
   .kz__card { position: relative; padding: clamp(24px, 3vw, 38px); border-radius: 26px; background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 40px 80px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.12); }
-  .kz__card::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: linear-gradient(140deg, rgba(255,198,26,.6), transparent 35%, transparent 65%, rgba(58,162,255,.6)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+  .kz__card::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: linear-gradient(140deg, rgba(255,198,26,.6), transparent 35%, transparent 65%, rgba(255,198,26,.6)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
   .kz__card-top { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.2rem; }
   .kz__card-top h2 { color: #fff; font-size: 1.5rem; margin: 0; }
   .kz__card-top p { margin: .2rem 0 0; color: #93a3bb; font-size: .9rem; }
@@ -100,12 +100,12 @@ const firmaFce = [
   .kz__inp :global(svg) { position: absolute; left: 14px; top: 50%; translate: 0 -50%; color: #7f8fa8; pointer-events: none; }
   .kz__inp .input { padding-left: 2.8em; background: rgba(6,11,22,.55); border-color: rgba(255,255,255,.14); color: #fff; }
   .kz__inp .input::placeholder { color: #6b7a92; }
-  .kz__inp .input:focus { border-color: var(--blue-2); box-shadow: 0 0 0 4px rgba(58,162,255,.18); outline: none; }
+  .kz__inp .input:focus { border-color: var(--blue-2); box-shadow: 0 0 0 4px rgba(255,198,26,.18); outline: none; }
   .kz__row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; font-size: .88rem; color: #b9c6da; }
   .kz__row a { color: var(--blue-2); }
   .kz__row a:hover { text-decoration: underline; }
   .kz__btn { width: 100%; justify-content: center; margin-top: .3rem; padding-block: 1rem; }
-  .kz__msg { display: flex; gap: .5rem; align-items: flex-start; margin: 0; padding: .8rem 1rem; border-radius: 12px; background: rgba(58,162,255,.12); border: 1px solid rgba(58,162,255,.3); color: #cfe5ff; font-size: .88rem; line-height: 1.45; }
+  .kz__msg { display: flex; gap: .5rem; align-items: flex-start; margin: 0; padding: .8rem 1rem; border-radius: 12px; background: rgba(255,198,26,.12); border: 1px solid rgba(255,198,26,.3); color: #fff1c2; font-size: .88rem; line-height: 1.45; }
   .kz__msg :global(svg) { flex: none; margin-top: 2px; }
   .kz__msg.is-shake { animation: kzshake .45s; }
   @keyframes kzshake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }

@@ -17,7 +17,7 @@ const rok = new Date().getFullYear();
     </div>
     <div class="footer__grid">
       <div class="footer__brand">
-        <img src="/img/brand/logo-white.webp" alt="REVIZE KUBÍČEK s.r.o." width="900" height="202" loading="lazy" />
+        <img src="/img/brand/revizovna-white.svg" alt="REVIZOVNA.cz – technické revize" width="795" height="190" loading="lazy" />
         <p>Revize zdvihacích a elektrických zařízení a školení obsluhy techniky. Česko a Slovensko.</p>
         <a href={firma.telefonHref} class="footer__phone"><Icon name="phone" size={18} /> {firma.telefon}</a>
         <a href={`mailto:${firma.email}`} class="footer__mail"><Icon name="mail" size={18} /> {firma.email}</a>
@@ -59,9 +59,9 @@ const rok = new Date().getFullYear();
 </footer>
 <style>
   .footer { background: var(--ink); color: #c4cfdf; padding: 0 0 28px; position: relative; overflow: hidden; }
-  .footer::before { content: ''; position: absolute; inset: 0; background: radial-gradient(800px 400px at 85% 0%, rgba(27,132,224,.18), transparent 60%); pointer-events: none; }
+  .footer::before { content: ''; position: absolute; inset: 0; background: radial-gradient(800px 400px at 85% 0%, rgba(255,198,26,0.099), transparent 60%); pointer-events: none; }
   .footer .container { position: relative; }
-  .footer__cta { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; padding: clamp(36px, 5vw, 60px); margin-bottom: clamp(32px, 4vw, 52px); border-radius: var(--radius-lg); background: linear-gradient(120deg, var(--blue) 0%, #135fb0 100%); color: #fff; transform: translateY(0); position: relative; overflow: hidden; top: 0; margin-top: 0; }
+  .footer__cta { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; padding: clamp(36px, 5vw, 60px); margin-bottom: clamp(32px, 4vw, 52px); border-radius: var(--radius-lg); background: linear-gradient(120deg, #2b3654 0%, #141b2d 100%); border: 1px solid rgba(255,198,26,.3); color: #fff; transform: translateY(0); position: relative; overflow: hidden; top: 0; margin-top: 0; }
   .footer { padding-top: clamp(36px, 4vw, 60px); }
   .footer__cta::after { content: ''; position: absolute; right: -60px; bottom: -80px; width: 320px; height: 320px; border-radius: 50%; border: 40px solid rgba(255,255,255,.07); pointer-events: none; }
   .footer__cta h2 { margin: 0 0 .3em; font-size: clamp(1.6rem, 3vw, 2.4rem); }
@@ -69,7 +69,7 @@ const rok = new Date().getFullYear();
   .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line-dark); }
   @media (max-width: 980px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; } }
-  .footer__brand img { height: 36px; width: auto; margin-bottom: 1.2rem; }
+  .footer__brand img { height: 52px; width: auto; margin-bottom: 1.2rem; }
   .footer__brand p { max-width: 34ch; }
   .footer h3 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #fff; margin-bottom: 1rem; }
   .footer h3.mt { margin-top: 1.8rem; }

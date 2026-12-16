@@ -27,20 +27,20 @@ const { href, nazev, text, foto, img, ikona, tag, meta, d = 0, size = 'md', tone
   </div>
 </a>
 <style is:global>
-  .tile { position: relative; display: block; border-radius: 26px; overflow: hidden; color: #fff; background: var(--ink); isolation: isolate; min-height: 300px; box-shadow: 0 1px 2px rgba(10,17,32,.06), 0 20px 40px -24px rgba(10,17,32,.45); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .tile { position: relative; display: block; border-radius: 26px; overflow: hidden; color: #fff; background: var(--ink); isolation: isolate; min-height: 300px; box-shadow: 0 1px 2px rgba(20,27,45,.06), 0 20px 40px -24px rgba(20,27,45,.45); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
   .tile--lg { min-height: clamp(340px, 34vw, 460px); }
   .tile--sm { min-height: 240px; }
-  .tile:hover { transform: translateY(-6px); box-shadow: 0 2px 4px rgba(10,17,32,.06), 0 40px 70px -30px rgba(10,17,32,.6); }
+  .tile:hover { transform: translateY(-6px); box-shadow: 0 2px 4px rgba(20,27,45,.06), 0 40px 70px -30px rgba(20,27,45,.6); }
   .tile__media { position: absolute; inset: 0; z-index: -1; }
   .tile__media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform 1.2s var(--ease), filter .6s; filter: saturate(.9); }
   .tile:hover .tile__media img { transform: scale(1.09); filter: saturate(1.05); }
-  .tile__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,17,32,.15) 0%, rgba(10,17,32,.25) 40%, rgba(10,17,32,.92) 100%); }
-  .tile--doc .tile__media { background: radial-gradient(120% 90% at 100% 0%, #2a3a5c, #0a1120); }
+  .tile__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,27,45,.15) 0%, rgba(20,27,45,.25) 40%, rgba(20,27,45,.92) 100%); }
+  .tile--doc .tile__media { background: radial-gradient(120% 90% at 100% 0%, #2a3a5c, #141b2d); }
   .tile--doc .tile__media img.tile__doc { width: 62%; height: auto; position: absolute; right: -4%; top: 8%; transform: rotate(6deg); border-radius: 8px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); filter: none; }
   .tile--doc:hover .tile__media img.tile__doc { transform: rotate(2deg) translateY(-8px) scale(1.03); }
-  .tile__ill { position: absolute; inset: 0; background: radial-gradient(120% 90% at 100% 0%, #2a8ff0 0%, #145fb4 40%, #0c2850 100%); }
+  .tile__ill { position: absolute; inset: 0; background: radial-gradient(120% 90% at 100% 0%, #2b3654 0%, #1b2338 40%, #0e1424 100%); }
   .tile--yellow .tile__ill { background: radial-gradient(120% 90% at 100% 0%, #ffd84d 0%, #f0a800 45%, #6a4a00 100%); }
-  .tile--ink .tile__ill { background: radial-gradient(120% 90% at 100% 0%, #2a3a5c 0%, #142038 45%, #0a1120 100%); }
+  .tile--ink .tile__ill { background: radial-gradient(120% 90% at 100% 0%, #2a3a5c 0%, #142038 45%, #141b2d 100%); }
   .tile__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 34px 34px; mask-image: radial-gradient(ellipse at 80% 20%, #000, transparent 75%); }
   .tile__big { position: absolute; right: -14px; top: -6px; color: rgba(255,255,255,.22); transition: transform 1s var(--ease), color .6s; }
   .tile:hover .tile__big { transform: rotate(-6deg) scale(1.08); color: rgba(255,255,255,.34); }

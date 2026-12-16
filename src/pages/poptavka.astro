@@ -131,7 +131,7 @@ const lenka = clenPro('podpora');
           <button type="button" class="pq-cart__clear" data-clear hidden><Icon name="trash-2" size={14} /> Vyprázdnit</button>
         </div>
         <div class="pq-who">
-          <div class="pq-who__av" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="74" r="38" fill="#3aa2ff"/><path d="M28 200c0-46 32-74 72-74s72 28 72 74z" fill="#1b84e0"/></svg></div>
+          <div class="pq-who__av" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="74" r="38" fill="#ffc61a"/><path d="M28 200c0-46 32-74 72-74s72 28 72 74z" fill="#141b2d"/></svg></div>
           <div><small>Poptávku vyřizuje</small><strong>{lenka.jmeno}, {lenka.role.toLowerCase()}</strong><a href={firma.telefonHref}><Icon name="phone" size={14} /> {firma.telefon}</a></div>
         </div>
         <ol class="pq-next">
@@ -280,7 +280,7 @@ const lenka = clenPro('podpora');
 
 <style>
   .pq-hero { background: var(--ink); color: #fff; padding: calc(100px + clamp(26px, 3.4vw, 48px)) 0 clamp(24px, 3vw, 40px); margin-top: -100px; position: relative; overflow: hidden; scroll-margin-top: 100px; }
-  .pq-hero::after { content: ''; position: absolute; width: 900px; height: 900px; right: -300px; top: -520px; background: radial-gradient(circle, rgba(27,132,224,.35), transparent 60%); pointer-events: none; }
+  .pq-hero::after { content: ''; position: absolute; width: 900px; height: 900px; right: -300px; top: -520px; background: radial-gradient(circle, rgba(255,198,26,0.193), transparent 60%); pointer-events: none; }
   .pq-hero .container { position: relative; z-index: 1; }
   .crumbs-l { font-size: .85rem; color: var(--muted-dark); margin-bottom: .8rem; }
   .crumbs-l a:hover { color: #fff; }
@@ -340,7 +340,7 @@ const lenka = clenPro('podpora');
   .pq-qty small { width: 30px; font-size: .78rem; color: var(--muted); }
   @media (max-width: 600px) { .pq-row { grid-template-columns: auto 1fr; } .pq-qty { grid-column: 1 / -1; justify-self: end; } }
   .pq-jine { margin-top: 18px; }
-  @media (max-width: 1020px) { [data-step="2"] .pq-nav { position: sticky; bottom: 0; z-index: 5; background: #fff; margin: 18px -20px -20px; padding: 12px 20px; border-radius: 0 0 26px 26px; box-shadow: 0 -12px 30px -14px rgba(10,17,32,.3); } }
+  @media (max-width: 1020px) { [data-step="2"] .pq-nav { position: sticky; bottom: 0; z-index: 5; background: #fff; margin: 18px -20px -20px; padding: 12px 20px; border-radius: 0 0 26px 26px; box-shadow: 0 -12px 30px -14px rgba(20,27,45,.3); } }
   .pq-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
   .pq-err { margin: 16px 0 0; padding: .9rem 1.1rem; border-radius: 12px; background: #fff3e0; color: #8a4b00; font-size: .93rem; }
   .pq-err :global(a) { text-decoration: underline; font-weight: 700; }
