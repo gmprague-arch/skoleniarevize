@@ -478,7 +478,6 @@ export const legislativa = [
 
 export const fotky = [
   { src: 'img_2305', alt: 'Kloubová pracovní plošina před revizí', w: 565, h: 753 },
-  { src: '20130606_103443', alt: 'Revizní technik na výškové konstrukci', w: 960, h: 540 },
   { src: 'img_2352', alt: 'Závěsná plošina u komína elektrárny', w: 565, h: 753 },
   { src: 'img_2303', alt: 'Kloubové plošiny proti obloze', w: 753, h: 565 },
   { src: 'img_2328', alt: 'Závěsné lávky na střeše elektrárny', w: 753, h: 565 },

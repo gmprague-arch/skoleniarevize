@@ -1,0 +1,53 @@
+---
+// Animovaná ilustrace: člověk u notebooku vyplňuje poptávku, formulář se plní a odešle. Zástupce, dokud nebude fotka.
+---
+<svg class="order" viewBox="0 0 260 300" aria-hidden="true">
+  <g class="order__card">
+    <rect x="128" y="22" width="112" height="138" rx="12" class="order__paper" />
+    <rect x="142" y="38" width="52" height="8" rx="4" class="order__ink" />
+    <rect x="142" y="60" width="84" height="12" rx="4" class="order__field" />
+    <rect x="142" y="60" width="84" height="12" rx="4" class="order__fill order__fill--1" />
+    <rect x="142" y="82" width="84" height="12" rx="4" class="order__field" />
+    <rect x="142" y="82" width="84" height="12" rx="4" class="order__fill order__fill--2" />
+    <rect x="142" y="104" width="84" height="12" rx="4" class="order__field" />
+    <rect x="142" y="104" width="84" height="12" rx="4" class="order__fill order__fill--3" />
+    <rect x="142" y="128" width="54" height="18" rx="9" class="order__btn" />
+    <g class="order__ok"><circle cx="226" cy="30" r="14" class="order__okbg" /><path d="M219 30 l5 5 l9 -10" class="order__okmark" /></g>
+  </g>
+  <g class="order__man">
+    <circle cx="70" cy="150" r="17" class="order__body" />
+    <path d="M40 252 Q40 186 70 182 Q100 186 104 226 L104 252 Z" class="order__body" />
+    <path d="M96 214 L136 226" class="order__arm" />
+  </g>
+  <path d="M112 236 L176 236 L190 206 L126 206 Z" class="order__body order__laptop" />
+  <rect x="104" y="236" width="88" height="6" rx="3" class="order__body" />
+  <path d="M10 252 H250" class="order__desk" />
+  <path d="M40 252 V290 M220 252 V290" class="order__desk" />
+</svg>
+<style is:global>
+  .order { position: absolute; right: 2%; bottom: 0; height: 90%; width: auto; max-width: 74%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .order .order__body { fill: rgba(10,17,32,.62); stroke: none; }
+  .order .order__arm { stroke: rgba(10,17,32,.62); stroke-width: 12; }
+  .order .order__laptop { fill: rgba(10,17,32,.62); }
+  .order .order__desk { stroke: rgba(10,17,32,.35); stroke-width: 6; }
+  .order .order__paper { fill: rgba(255,255,255,.92); }
+  .order .order__ink { fill: rgba(10,17,32,.55); }
+  .order .order__field { fill: rgba(10,17,32,.1); }
+  .order .order__fill { fill: #1b84e0; opacity: .75; transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); animation: orderFill 8s ease-in-out infinite; }
+  .order .order__fill--2 { animation-name: orderFill2; }
+  .order .order__fill--3 { animation-name: orderFill3; }
+  .order .order__btn { fill: #0a1120; animation: orderBtn 8s ease-in-out infinite; }
+  .order .order__okbg { fill: #19a463; }
+  .order .order__okmark { stroke: #fff; stroke-width: 3.5; }
+  .order__ok { transform-box: fill-box; transform-origin: 50% 50%; transform: scale(0); animation: orderOk 8s cubic-bezier(.3,1.6,.5,1) infinite; }
+  .order__card { animation: orderFloat 8s ease-in-out infinite; }
+  .order__arm { animation: orderType .5s ease-in-out infinite alternate; }
+  @keyframes orderFill { 0%, 6% { transform: scaleX(0); } 22%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  @keyframes orderFill2 { 0%, 24% { transform: scaleX(0); } 40%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  @keyframes orderFill3 { 0%, 42% { transform: scaleX(0); } 58%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  @keyframes orderBtn { 0%, 62% { fill: #0a1120; } 66%, 90% { fill: #ffc61a; } 100% { fill: #0a1120; } }
+  @keyframes orderOk { 0%, 66% { transform: scale(0); } 72%, 90% { transform: scale(1); } 100% { transform: scale(0); } }
+  @keyframes orderFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes orderType { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+  @media (prefers-reduced-motion: reduce) { .order, .order * { animation: none !important; } .order .order__fill { transform: scaleX(1); } .order__ok { transform: scale(1); } }
+</style>
