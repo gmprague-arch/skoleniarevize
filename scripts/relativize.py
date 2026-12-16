@@ -23,6 +23,7 @@ for root, _, files in os.walk(dst):
                 return '<script type="module">' + js.replace('</script', '<\\/script') + '</script>'
             s = re.sub(r'<script type="module" src="(/_astro/[^"]+\.js)"></script>', inl, s)
             s = re.sub(r'(href|src|action)="(/[^"]*)"', lambda m: f'{m.group(1)}="{fix(m.group(2), rel)}"', s)
+            s = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + ', '.join(' '.join([fix(x.split()[0], rel)] + x.split()[1:]) for x in m.group(1).split(',')) + '"', s)
             s = re.sub(r'url\((/[^)]*)\)', lambda m: f'url({fix(m.group(1), rel)})', s)
             s = re.sub(r'&quot;(/(?:img|pdf)/[^&]*)&quot;', lambda m: f'&quot;{fix(m.group(1), rel)}&quot;', s)
             open(fp, 'w', encoding='utf-8').write(s)

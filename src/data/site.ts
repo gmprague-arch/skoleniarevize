@@ -39,7 +39,7 @@ export interface Skoleni {
 
 export const skoleni: Skoleni[] = [
   {
-    slug: 'obsluha-vzv', kat: 'obsluha-techniky', ikona: 'vzv', nazev: 'Obsluha vysokozdvižných vozíků (VZV)',
+    slug: 'obsluha-vzv', foto: 'skoleni-obsluhy-vzv', kat: 'obsluha-techniky', ikona: 'vzv', nazev: 'Obsluha vysokozdvižných vozíků (VZV)',
     kratce: 'Vstupní i opakovací školení řidičů VZV s praktickým zácvikem a ověřením znalostí.',
     perex: 'Připravíme obsluhu motorových i elektrických vysokozdvižných vozíků přímo na technice, se kterou ve vašem skladu nebo výrobě skutečně jezdí.',
     proKoho: ['Noví řidiči VZV před prvním nasazením (vstupní školení)', 'Stávající obsluha v pravidelných intervalech (opakovací školení)', 'Sklady, výroba, logistická centra a stavby'],
@@ -50,7 +50,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['Zákoník práce č. 262/2006 Sb., § 103', 'NV č. 378/2001 Sb.', 'ČSN 26 8805'], online: true,
   },
   {
-    slug: 'obsluha-pracovnich-plosin', kat: 'obsluha-techniky', foto: 'img_2305', ikona: 'plosina', nazev: 'Obsluha pracovních plošin',
+    slug: 'obsluha-pracovnich-plosin', kat: 'obsluha-techniky', foto: 'skoleni-obsluhy-pracovnich-plosin', ikona: 'plosina', nazev: 'Obsluha pracovních plošin',
     kratce: 'Praktické zaškolení obsluhy nůžkových, kloubových a teleskopických plošin.',
     perex: 'Plošiny revidujeme každý den, takže víme, kde obsluha nejčastěji chybuje. Na školení se naučí plošinu zkontrolovat, bezpečně ustavit a v krizi i nouzově spustit.',
     proKoho: ['Nová obsluha pojízdných zdvihacích pracovních plošin', 'Stávající obsluha na opakovacím školení', 'Stavebnictví, údržba, energetika, půjčovny techniky'],
@@ -94,7 +94,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['NV č. 193/2022 Sb.', 'ČSN EN 528', 'Návod výrobce'], online: false,
   },
   {
-    slug: 'prace-ve-vyskach', kat: 'bezpecnost-prace', foto: '20130606_103443', ikona: 'vysky', nazev: 'Práce ve výškách',
+    slug: 'prace-ve-vyskach', kat: 'bezpecnost-prace', foto: 'skoleni-prace-ve-vyskach', ikona: 'vysky', nazev: 'Práce ve výškách',
     kratce: 'Bezpečná práce ve výškách a nad volnou hloubkou, kotvení a osobní zajištění.',
     perex: 'Pro všechny, kdo pracují na střechách, lešeních, konstrukcích nebo z plošin. Školení stavíme na rizicích vašeho konkrétního pracoviště.',
     proKoho: ['Montéři, údržbáři, pokrývači, stavebníci', 'Obsluha plošin a lešení', 'Vedoucí pracovníci, kteří práci ve výšce organizují'],
@@ -105,7 +105,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['NV č. 362/2005 Sb.', 'Zákoník práce č. 262/2006 Sb., § 103'], online: true,
   },
   {
-    slug: 'jerabnici-a-vazaci', kat: 'obsluha-techniky', ikona: 'jerab', nazev: 'Jeřábníci a vazači břemen',
+    slug: 'jerabnici-a-vazaci', foto: 'skoleni-jerabniku-a-vazacu', kat: 'obsluha-techniky', ikona: 'jerab', nazev: 'Jeřábníci a vazači břemen',
     kratce: 'Teorie i praxe podle typu jeřábu, vázacích prostředků a vašeho pracoviště.',
     perex: 'Školíme nové i stávající jeřábníky a vazače. Praxi děláme na jeřábu a s vázacími prostředky, které u vás opravdu používáte.',
     proKoho: ['Noví jeřábníci a vazači břemen', 'Stávající obsluha na opakovacím školení', 'Výroba, sklady a stavby s jeřáby a kladkostroji'],
@@ -116,7 +116,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['NV č. 193/2022 Sb.', 'ČSN ISO 12480‑1', 'NV č. 378/2001 Sb.'], online: false,
   },
   {
-    slug: 'bozp', kat: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Školení BOZP',
+    slug: 'bozp', foto: 'skoleni-bozp', kat: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Školení BOZP',
     kratce: 'Vstupní a periodické školení bezpečnosti práce na míru vašim pozicím.',
     perex: 'Žádné uspávání předpisy. Školení BOZP přizpůsobíme pracovním pozicím a rizikům vašeho provozu, od kanceláře po výrobu a sklad.',
     proKoho: ['Noví zaměstnanci při nástupu', 'Stávající zaměstnanci v pravidelných intervalech', 'Vedoucí pracovníci'],
@@ -163,12 +163,12 @@ export const skoleni: Skoleni[] = [
 
 export const skoleniKategorie: Kategorie[] = [
   {
-    slug: 'obsluha-techniky', ikona: 'vzv', nazev: 'Obsluha techniky', foto: 'img_2302', jednotka: 'os.',
+    slug: 'obsluha-techniky', ikona: 'vzv', nazev: 'Obsluha techniky', foto: 'skoleni-obsluha-techniky', jednotka: 'os.',
     kratce: 'Plošiny, VZV, jeřáby a vazači, hydraulické ruky, stavební výtahy, zakladače.',
     perex: 'Školíme obsluhu přímo na technice, se kterou vaši lidé opravdu pracují. Teorie, praxe, ověření znalostí a doklad pro každého účastníka.',
   },
   {
-    slug: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Bezpečnost práce', foto: '20130606_103443', jednotka: 'os.',
+    slug: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Bezpečnost práce', foto: 'skoleni-bezpecnost-prace', jednotka: 'os.',
     kratce: 'Práce ve výškách, BOZP, řidiči referenti, první pomoc, motorové pily.',
     perex: 'Školení BOZP, práce ve výškách, řidičů referentů, první pomoci a obsluhy motorových pil na míru vašemu provozu. Klidně všechno při jedné návštěvě.',
   },
@@ -185,17 +185,17 @@ export interface Revize {
 // Strom revizí: kategorie → zařízení (jako katalog v půjčovně)
 export const revizeKategorie: Kategorie[] = [
   {
-    slug: 'zdvihaci-zarizeni', ikona: 'plosina', nazev: 'Zdvihací zařízení', foto: 'img_2305', jednotka: 'ks',
+    slug: 'zdvihaci-zarizeni', ikona: 'plosina', nazev: 'Zdvihací zařízení', foto: 'revize-zdvihacich-zarizeni', jednotka: 'ks',
     kratce: 'Pracovní plošiny, jeřáby, stavební výtahy, regálové zakladače, kladkostroje a zvedáky.',
     perex: 'Revize, zkoušky a kontroly zdvihacích zařízení podle NV č. 193/2022 Sb. Strojní i elektrickou část uděláme při jedné návštěvě a protokol necháme rovnou u stroje.',
   },
   {
-    slug: 'elektricka-zarizeni', ikona: 'elektro', nazev: 'Elektrická zařízení', jednotka: 'ks',
+    slug: 'elektricka-zarizeni', foto: 'revize-elektrickych-zarizeni', ikona: 'elektro', nazev: 'Elektrická zařízení', jednotka: 'ks',
     kratce: 'Elektrické instalace, hromosvody, spotřebiče a nářadí, elektrická zařízení strojů.',
     perex: 'Revize elektrických instalací, hromosvodů, spotřebičů a elektrických zařízení strojů. Když přijedeme na plošinu nebo jeřáb, zrevidujeme rovnou i jeho elektro.',
   },
   {
-    slug: 'kontroly', ikona: 'clipboard-check', nazev: 'Kontroly a dokumentace', foto: 'img_2326', jednotka: 'ks',
+    slug: 'kontroly', ikona: 'clipboard-check', nazev: 'Kontroly a dokumentace', foto: 'kontroly-a-dokumentace', jednotka: 'ks',
     kratce: 'Kontroly VZV, regálů a vázacích prostředků, provozní dokumentace, hlídání termínů.',
     perex: 'Vše, co kolem techniky potřebujete mimo revize: kontroly vozíků, regálů a vázacích prostředků, dokumentaci a pomoc před kontrolou z inspekce.',
   },
@@ -203,7 +203,7 @@ export const revizeKategorie: Kategorie[] = [
 
 export const revize: Revize[] = [
   {
-    slug: 'pracovni-plosiny', kat: 'zdvihaci-zarizeni', ikona: 'plosina', nazev: 'Pracovní plošiny', foto: 'img_2303',
+    slug: 'pracovni-plosiny', kat: 'zdvihaci-zarizeni', ikona: 'plosina', nazev: 'Pracovní plošiny', foto: 'revize-pracovni-plosiny',
     kratce: 'Nůžkové, kloubové, teleskopické a závěsné plošiny s výškou zdvihu nad 1,5 m.',
     perex: 'Plošiny jsou naše denní chleba. Zkontrolujeme a vyzkoušíme stroj i jeho elektrickou část, protokol vytiskneme na místě a plošina může pokračovat v práci.',
     zarizeni: ['Nůžkové plošiny', 'Kloubové a teleskopické plošiny', 'Plošiny na podvozku automobilu', 'Závěsné a fasádní plošiny', 'Stožárové šplhací plošiny'],
@@ -217,7 +217,7 @@ export const revize: Revize[] = [
     pripravit: ['Typ a výrobní číslo (foto štítku)', 'Poslední protokol a deník zdvihacího zařízení', 'Přístup ke stroji a obsluhu na místě'],
   },
   {
-    slug: 'nakladaci-jeraby', kat: 'zdvihaci-zarizeni', ikona: 'jerab', nazev: 'Nakládací jeřáby',
+    slug: 'nakladaci-jeraby', foto: 'revize-nakladaci-jeraby', kat: 'zdvihaci-zarizeni', ikona: 'jerab', nazev: 'Nakládací jeřáby',
     kratce: 'Hydraulické ruky na nákladních autech, kontejnerové a hákové nosiče s jeřábem.',
     perex: 'Hydraulickou ruku zrevidujeme u vás na dvoře nebo na stavbě. Zkontrolujeme nosnou konstrukci, hydrauliku, jistící prvky i elektro.',
     zarizeni: ['Nakládací jeřáby (hydraulické ruce) na automobilech', 'Jeřáby s drapákem a rotátorem', 'Jeřáby na kontejnerových nosičích'],
@@ -231,7 +231,7 @@ export const revize: Revize[] = [
     pripravit: ['Typ jeřábu a SPZ vozidla', 'Poslední revizní zprávu a knihu jeřábu', 'Místo, kde jeřáb bude stát'],
   },
   {
-    slug: 'stavebni-vytahy', kat: 'zdvihaci-zarizeni', ikona: 'vytah', nazev: 'Stavební výtahy', foto: 'img_2291',
+    slug: 'stavebni-vytahy', kat: 'zdvihaci-zarizeni', ikona: 'vytah', nazev: 'Stavební výtahy', foto: 'revize-stavebni-vytahy',
     kratce: 'Revize a zkoušky stavebních výtahů pro přepravu osob a nákladu.',
     perex: 'Stavební výtah musí mít platnou revizi dřív, než na něj nastoupí první člověk. Přijedeme na stavbu a domluvíme se podle postupu výstavby.',
     zarizeni: ['Stavební výtahy pro přepravu osob a nákladu', 'Výtahy po montáži, přestavbě nebo prodloužení dráhy'],
@@ -245,7 +245,7 @@ export const revize: Revize[] = [
     pripravit: ['Typ výtahu a foto výrobního štítku', 'Místo stavby a výšku zdvihu', 'Poslední revizní zprávu, pokud existuje'],
   },
   {
-    slug: 'regalove-zakladace', kat: 'zdvihaci-zarizeni', ikona: 'zakladac', nazev: 'Regálové zakladače',
+    slug: 'regalove-zakladace', foto: 'revize-regalove-zakladace', kat: 'zdvihaci-zarizeni', ikona: 'zakladac', nazev: 'Regálové zakladače',
     kratce: 'Kontroly, revize a zkoušky zakladačů ve výškových skladech.',
     perex: 'Zakladač zrevidujeme v okně, kdy může stát, a sklad se zastaví na co nejkratší dobu. Mechanickou i elektrickou část uděláme najednou.',
     zarizeni: ['Zakladače se svisle pohyblivým stanovištěm obsluhy', 'Automatické zakladače ve výškových skladech'],
@@ -259,7 +259,7 @@ export const revize: Revize[] = [
     pripravit: ['Typ a počet zakladačů', 'Provozní dokumentaci a poslední protokol', 'Okno, kdy může zakladač stát'],
   },
   {
-    slug: 'jeraby', kat: 'zdvihaci-zarizeni', ikona: 'jerab', nazev: 'Mostové, sloupové a věžové jeřáby',
+    slug: 'jeraby', foto: 'revize-mostove-a-vezove-jeraby', kat: 'zdvihaci-zarizeni', ikona: 'jerab', nazev: 'Mostové, sloupové a věžové jeřáby',
     kratce: 'Revize a zkoušky jeřábů v halách, ve skladech a na stavbách.',
     perex: 'Mostové jeřáby v halách, sloupové jeřáby u linek i věžové jeřáby na stavbách. Domluvíme termín, aby výroba stála co nejkratší dobu.',
     zarizeni: ['Mostové a portálové jeřáby', 'Sloupové a konzolové jeřáby', 'Věžové jeřáby na stavbách'],
