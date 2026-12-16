@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 const hasBig = !!foto && existsSync(`public/img/foto/${foto}-2400.webp`);
 ---
 <section class:list={['phero', { 'phero--foto': foto }]}>
-  {foto && <div class="phero__foto" aria-hidden="true"><img src={`/img/foto/${foto}-960.webp`} srcset={hasBig ? `/img/foto/${foto}-960.webp 960w, /img/foto/${foto}-1600.webp 1600w, /img/foto/${foto}-2400.webp 2400w` : undefined} sizes="100vw" alt="" fetchpriority="high" /></div>}
+  {foto && <div class="phero__foto hfoto" aria-hidden="true"><img src={`/img/foto/${foto}-960.webp`} srcset={hasBig ? `/img/foto/${foto}-960.webp 960w, /img/foto/${foto}-1600.webp 1600w, /img/foto/${foto}-2400.webp 2400w` : undefined} sizes="100vw" alt="" fetchpriority="high" /></div>}
   <div class="phero__grid" aria-hidden="true"></div>
   <div class="container phero__in">
     <nav class="crumbs" aria-label="Drobečková navigace" data-reveal="fade">
@@ -25,18 +25,14 @@ const hasBig = !!foto && existsSync(`public/img/foto/${foto}-2400.webp`);
   </div>
 </section>
 <style>
-  .phero { position: relative; background: var(--ink); color: #fff; padding: calc(100px + clamp(28px, 3.5vw, 52px)) 0 clamp(36px, 4vw, 60px); margin-top: -100px; overflow: hidden; }
+  .phero { position: relative; background: transparent; color: #fff; padding: calc(100px + clamp(28px, 3.5vw, 52px)) 0 clamp(36px, 4vw, 60px); margin-top: -100px; overflow: hidden; }
   .phero::after { content: ''; position: absolute; width: 900px; height: 900px; right: -300px; top: -500px; background: radial-gradient(circle, rgba(27,132,224,.35), transparent 60%); pointer-events: none; }
   .phero__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(180deg, #000, transparent 90%); }
   .phero__in { position: relative; z-index: 1; }
-  .phero__foto { position: absolute; inset: 100px 0 0 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 70px); mask-image: linear-gradient(180deg, transparent 0, #000 70px); }
-  .phero__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 15%; }
-  @media (min-width: 1000px) { .phero__foto { left: 34%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 70px), linear-gradient(90deg, transparent 0, #000 25%); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, transparent 0, #000 70px), linear-gradient(90deg, transparent 0, #000 25%); mask-composite: intersect; } }
-  .phero__foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,17,32,.55) 0%, rgba(10,17,32,.3) 50%, rgba(10,17,32,.2) 100%); }
   .phero--foto .phero__grid { display: none; }
   .phero--foto::after { display: none; }
-  .phero--foto { padding-top: calc(100px + clamp(44px, 6vw, 100px)); padding-bottom: clamp(52px, 6vw, 100px); }
-  @media (max-width: 760px) { .phero__foto::after { background: rgba(10,17,32,.72); } }
+  .phero--foto { padding-top: calc(100px + clamp(40px, 5vw, 80px)); padding-bottom: clamp(48px, 5.5vw, 90px); min-height: clamp(380px, 38vw, 560px); }
+  .phero--foto .phero__in > * { max-width: 640px; }
   .phero h1 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); max-width: 22ch; margin-bottom: .35em; }
   .phero .lead { color: var(--muted-dark); margin: 0; }
   .phero__row { display: flex; gap: 1.6rem; align-items: flex-start; }
