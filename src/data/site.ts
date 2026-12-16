@@ -477,13 +477,16 @@ export const legislativa = [
 ];
 
 export const fotky = [
-  { src: 'img_2305', alt: 'Kloubová pracovní plošina před revizí', w: 565, h: 753 },
-  { src: 'img_2352', alt: 'Závěsná plošina u komína elektrárny', w: 565, h: 753 },
-  { src: 'img_2303', alt: 'Kloubové plošiny proti obloze', w: 753, h: 565 },
-  { src: 'img_2328', alt: 'Závěsné lávky na střeše elektrárny', w: 753, h: 565 },
-  { src: 'img_2338', alt: 'Chladicí věže elektrárny z pracovní lávky', w: 753, h: 565 },
-  { src: '20130925_131605', alt: 'Fasádní plošina při práci', w: 960, h: 540 },
-  { src: 'img_2291', alt: 'Stavební výtah v betonové šachtě', w: 513, h: 705 },
+  { src: 'galerie-01-nuzkova-plosina-hala', alt: 'Nůžková plošina ve skladové hale', w: 480, h: 320 },
+  { src: 'galerie-02-kloubova-plosina-fasada', alt: 'Kloubová plošina u fasády', w: 480, h: 320 },
+  { src: 'galerie-03-teleskopicka-plosina', alt: 'Teleskopická pracovní plošina', w: 480, h: 320 },
+  { src: 'galerie-04-autojerab', alt: 'Autojeřáb s vysunutými podpěrami', w: 480, h: 320 },
+  { src: 'galerie-05-vezovy-jerab', alt: 'Věžový jeřáb nad stavbou', w: 480, h: 320 },
+  { src: 'galerie-06-nakladaci-jerab-hydraulicka-ruka', alt: 'Nakládací jeřáb zvedá paletu', w: 480, h: 320 },
+  { src: 'galerie-07-mostovy-jerab-hala', alt: 'Mostový jeřáb ve výrobní hale', w: 480, h: 320 },
+  { src: 'galerie-08-vzv-regaly', alt: 'Vysokozdvižný vozík mezi regály', w: 480, h: 320 },
+  { src: 'galerie-09-stavebni-vytah', alt: 'Stavební výtah na lešení', w: 480, h: 320 },
+  { src: 'galerie-10-technik-kontrola', alt: 'Revizní technik při kontrole stroje', w: 480, h: 320 },
 ];
 
 // Tým – role a fotky doplní Robert. Zatím siluety.
