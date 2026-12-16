@@ -31,7 +31,7 @@ import { faq, firma } from '../data/site';
   .faqp__side p { color: var(--muted-dark); }
 </style>
 <style is:global>
-  .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 16px; margin-bottom: 10px; transition: box-shadow .3s, border-color .3s; }
+  .faq-item { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 10px; transition: box-shadow .3s, border-color .3s; }
   .faq-item[open] { box-shadow: var(--shadow); border-color: transparent; }
   .faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.15rem 1.3rem; font: 700 1.02rem/1.35 var(--font-head); }
   .faq-item summary::-webkit-details-marker { display: none; }
@@ -40,5 +40,5 @@ import { faq, firma } from '../data/site';
   .faq-plus::before, .faq-plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; background: var(--blue); translate: -50% -50%; border-radius: 2px; }
   .faq-plus::after { rotate: 90deg; }
   .faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--blue); }
-  .faq-item[open] .faq-plus::before, .faq-item[open] .faq-plus::after { background: #fff; }
+  .faq-item[open] .faq-plus::before, .faq-item[open] .faq-plus::after { background: var(--glass); }
 </style>

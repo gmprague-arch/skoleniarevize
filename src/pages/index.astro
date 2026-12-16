@@ -61,7 +61,7 @@ const pas = [...fotky, ...fotky];
         <p class="lead" data-reveal style="--d:2">Revize i školení najdete jako přehledný katalog. Klikněte na dlaždici a vyberte konkrétní službu.</p>
       </div>
       <div class="bento">
-        <Tile href="/revize" scene="hook" nazev="Revize" text="Plošiny, nakládací jeřáby, stavební výtahy, kladkostroje a elektro." foto="revize-zdvihacich-zarizeni" ikona="plosina" meta={`${revize.length} druhů zařízení`} size="lg" d={0} />
+        <Tile href="/revize" nazev="Revize" text="Plošiny, nakládací jeřáby, stavební výtahy, kladkostroje a elektro." foto="revize-zdvihacich-zarizeni" ikona="plosina" meta={`${revize.length} druhů zařízení`} size="lg" d={0} />
         <Tile href="/skoleni" nazev="Školení" text="Obsluha techniky, práce ve výškách, BOZP, řidiči referenti a první pomoc." foto="skoleni-obsluha-techniky" ikona="graduation-cap" meta={`${skoleni.length} školení`} size="lg" d={1} />
         <Tile href="/poptavka" scene="order" nazev="Chci objednat" text="Poskládejte poptávku a my pošleme nabídku s termínem." ikona="clipboard-list" tone="yellow" tag="2 minuty" size="lg" d={2} />
         <Tile href="/revize/kontroly" nazev="Kontroly a dokumentace" text="Kontroly VZV, regálů a vázacích prostředků. Termíny pohlídáme za vás." foto="kontroly-a-dokumentace" ikona="clipboard-check" d={0} />
@@ -154,7 +154,7 @@ const pas = [...fotky, ...fotky];
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.6vw, 22px); counter-reset: s; position: relative; }
   .steps::before { content: ''; position: absolute; top: 34px; left: 6%; right: 6%; height: 2px; background: repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 18px); }
   .step { position: relative; padding: 0 .4rem; }
-  .step__n { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #fff; border: 2px solid var(--line); font: 800 1.2rem/1 var(--font-head); color: var(--blue); margin-bottom: 1.3rem; position: relative; transition: background .3s, color .3s, border-color .3s, transform .4s var(--ease); }
+  .step__n { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--glass); border: 2px solid var(--line); font: 800 1.2rem/1 var(--font-head); color: var(--blue); margin-bottom: 1.3rem; position: relative; transition: background .3s, color .3s, border-color .3s, transform .4s var(--ease); }
   .step:hover .step__n { background: var(--yellow); border-color: var(--yellow); color: var(--ink); transform: scale(1.08); }
   @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; row-gap: 2rem; } .steps::before { display: none; } }
   @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
@@ -183,7 +183,7 @@ const pas = [...fotky, ...fotky];
   @media (max-width: 1000px) { .bento { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 620px) { .bento { grid-template-columns: 1fr; } }
   .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.4vw, 18px); counter-reset: f; }
-  .flow__s { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px 22px 24px; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+  .flow__s { position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 22px; padding: 26px 22px 24px; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
   .flow__s:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
   .flow__s:not(:last-child)::after { content: ''; position: absolute; right: -14px; top: 50px; width: 18px; height: 18px; border-top: 2px solid var(--blue); border-right: 2px solid var(--blue); rotate: 45deg; opacity: .45; z-index: 1; }
   .flow__n { position: absolute; right: 18px; top: 14px; font: 800 3.2rem/1 var(--font-head); color: var(--paper); letter-spacing: -.04em; -webkit-text-stroke: 1px var(--line); }
@@ -195,7 +195,7 @@ const pas = [...fotky, ...fotky];
   @media (max-width: 560px) { .flow { grid-template-columns: 1fr; } }
 </style>
 <style is:global>
-  .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 16px; margin-bottom: 10px; transition: box-shadow .3s, border-color .3s; }
+  .faq-item { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 10px; transition: box-shadow .3s, border-color .3s; }
   .faq-item[open] { box-shadow: var(--shadow); border-color: transparent; }
   .faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.15rem 1.3rem; font: 700 1.02rem/1.35 var(--font-head); }
   .faq-item summary::-webkit-details-marker { display: none; }
@@ -205,5 +205,5 @@ const pas = [...fotky, ...fotky];
   .faq-plus::before, .faq-plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; background: var(--blue); translate: -50% -50%; border-radius: 2px; transition: background .3s; }
   .faq-plus::after { rotate: 90deg; }
   .faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--blue); }
-  .faq-item[open] .faq-plus::before, .faq-item[open] .faq-plus::after { background: #fff; }
+  .faq-item[open] .faq-plus::before, .faq-item[open] .faq-plus::after { background: var(--glass); }
 </style>

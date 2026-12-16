@@ -102,7 +102,7 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
   .nav .is-active { color: var(--blue); }
   .on-dark .nav .is-active { color: var(--yellow); }
   .nav__item { position: relative; }
-  .mega { position: absolute; top: calc(100% + 10px); left: 50%; translate: -50% 0; width: min(760px, 90vw); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 12px; background: #fff; color: var(--text); border-radius: 20px; box-shadow: var(--shadow-lg); border: 1px solid var(--line); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .25s, transform .25s var(--ease), visibility .25s; }
+  .mega { position: absolute; top: calc(100% + 10px); left: 50%; translate: -50% 0; width: min(760px, 90vw); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 12px; background: var(--glass); color: var(--text); border-radius: 20px; box-shadow: var(--shadow-lg); border: 1px solid var(--line); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .25s, transform .25s var(--ease), visibility .25s; }
   .mega--sm { width: min(620px, 90vw); }
   .mega::before { content: ''; position: absolute; inset: -14px 0 auto; height: 14px; }
   .has-menu:hover .mega, .has-menu:focus-within .mega { opacity: 1; visibility: visible; transform: none; }
@@ -134,7 +134,7 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
   .mega__col li a::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #c6d2e2; flex: none; transition: background .2s; }
   .mega__col li a:hover { background: var(--paper); color: var(--blue); padding-left: 16px; }
   .mega__col li a:hover::before { background: var(--yellow); }
-  .mega__col em { margin-left: auto; font: 700 .66rem/1 var(--font-head); font-style: normal; text-transform: uppercase; letter-spacing: .05em; padding: .35em .5em; border-radius: 6px; background: #fff3d1; color: #8a6200; }
+  .mega__col em { margin-left: auto; font: 700 .66rem/1 var(--font-head); font-style: normal; text-transform: uppercase; letter-spacing: .05em; padding: .35em .5em; border-radius: 6px; background: rgba(255,198,26,.16); color: var(--yellow); }
   .mega__cta { grid-column: 1 / -1; display: flex; align-items: center; gap: .6rem; justify-content: center; padding: 12px; border-radius: 12px; background: var(--ink); color: #fff; font: 700 .92rem/1 var(--font-head); }
   .mega__cta:hover { background: var(--blue); }
   .cartbtn { position: relative; display: inline-flex; align-items: center; gap: .5rem; padding: .72em 1.15em; border-radius: 999px; background: var(--yellow); color: var(--ink); font: 800 .92rem/1 var(--font-head); white-space: nowrap; transition: transform .3s var(--ease), box-shadow .3s; }
