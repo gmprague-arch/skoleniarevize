@@ -18,7 +18,7 @@ const lenka = clenPro('podpora');
 <Base title="Poptávka" description="Poskládejte si poptávku revizí a školení jako v e‑shopu. Nabídku a termín pošleme do druhého pracovního dne.">
   <section class="pq-hero">
     <div class="container">
-      <nav class="crumbs-l" aria-label="Drobečková navigace"><a href="/">Úvod</a> / <span>Poptávka</span></nav>
+      <nav class="crumbs" aria-label="Drobečková navigace"><a href="/" class="crumb-home"><Icon name="house" size={17} />Úvod</a><Icon name="chevron-right" size={14} class="crumb-sep" /><span>Poptávka</span></nav>
       <h1>Vaše poptávka</h1>
       <p class="lead">Vyberte, co potřebujete, jako v e‑shopu. Služby nabízíme firmám a organizacím. Nic neplatíte, nabídku a termín pošleme do druhého pracovního dne.</p>
       <ol class="pq-steps" aria-label="Kroky">
@@ -35,7 +35,7 @@ const lenka = clenPro('podpora');
       <div class="pq__main">
         <!-- KROK 1 -->
         <div class="pq-panel" data-step="1">
-          <h2>Co potřebujete?</h2>
+          <h2>S čím vám pomůžeme?</h2>
           <div class="pq-volby">
             {volby.map((o) => (
               <button type="button" class="pq-volba" data-volba={o.v}>
@@ -157,7 +157,8 @@ const lenka = clenPro('podpora');
   const panels = [...root.querySelectorAll<HTMLElement>('[data-step]')];
   const navs = [...document.querySelectorAll<HTMLElement>('[data-stepnav]')];
   let step = 1; let volba = 'oboji';
-  const go = (n: number, scroll = true) => {
+  const go = (n: number, scroll = true, push = true) => {
+    if (push && n !== step) history.pushState({ pq: n }, '');
     step = n;
     panels.forEach((p) => (p.hidden = Number(p.dataset.step) !== n));
     navs.forEach((l) => { const k = Number(l.dataset.stepnav); l.classList.toggle('is-on', k === n); l.classList.toggle('is-done', k < n); });
@@ -272,9 +273,12 @@ const lenka = clenPro('podpora');
 
   // Start: z odkazu ?typ= nebo s plným košíkem rovnou na výběr
   const q = new URLSearchParams(location.search).get('typ');
-  if (q === 'revize' || q === 'skoleni') { volba = q; filtr(q); go(2, false); }
-  else if (cart.get().length) { filtr('vse'); go(2, false); }
-  else go(1, false);
+  if (q === 'revize' || q === 'skoleni') { volba = q; filtr(q); go(2, false, false); }
+  else if (cart.get().length) { filtr('vse'); go(2, false, false); }
+  else go(1, false, false);
+  history.replaceState({ pq: step }, '');
+  window.addEventListener('popstate', (e) => { const n = (e.state && e.state.pq) || 1; if (step === 5 && n < 5) { history.pushState({ pq: 5 }, ''); return; } go(n, true, false); });
+  navs.forEach((l) => l.addEventListener('click', () => { const k = Number(l.dataset.stepnav); if (k < step && step < 5) go(k); }));
   sync();
 </script>
 
@@ -282,8 +286,6 @@ const lenka = clenPro('podpora');
   .pq-hero { background: var(--ink); color: #fff; padding: calc(100px + clamp(26px, 3.4vw, 48px)) 0 clamp(24px, 3vw, 40px); margin-top: -100px; position: relative; overflow: hidden; scroll-margin-top: 100px; }
   .pq-hero::after { content: ''; position: absolute; width: 900px; height: 900px; right: -300px; top: -520px; background: radial-gradient(circle, rgba(27,132,224,.35), transparent 60%); pointer-events: none; }
   .pq-hero .container { position: relative; z-index: 1; }
-  .crumbs-l { font-size: .85rem; color: var(--muted-dark); margin-bottom: .8rem; }
-  .crumbs-l a:hover { color: #fff; }
   .pq-hero h1 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); margin-bottom: .3em; }
   .pq-hero .lead { color: var(--muted-dark); margin-bottom: 1.6rem; }
   .pq-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -291,7 +293,8 @@ const lenka = clenPro('podpora');
   .pq-steps span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); flex: none; font-size: .85rem; transition: background .3s, color .3s; }
   .pq-steps li.is-on { background: rgba(255,198,26,.12); border-color: var(--yellow); color: #fff; }
   .pq-steps li.is-on span { background: var(--yellow); color: var(--ink); }
-  .pq-steps li.is-done { color: #fff; }
+  .pq-steps li.is-done { color: #fff; cursor: pointer; }
+  .pq-steps li.is-done:hover { border-color: rgba(255,255,255,.35); }
   .pq-steps li.is-done span { background: var(--ok); color: #fff; }
   @media (max-width: 760px) { .pq-steps { grid-template-columns: repeat(4, auto); } .pq-steps li { font-size: 0; gap: 0; padding: .5rem; justify-content: center; } .pq-steps li.is-on { font-size: .82rem; gap: .5rem; padding: .5rem .8rem; } }
 

@@ -1,0 +1,69 @@
+---
+// Tři cesty kontaktu: 1) zavolat, 2) rychle zanechat kontakt, 3) poptávkový formulář
+import Icon from './Icon.astro';
+import { firma } from '../data/site';
+interface Props { title?: string; compact?: boolean }
+const { title = 'Nenašli jste, co hledáte? Nevadí.', compact = false } = Astro.props;
+const WEB3 = 'a6655ebc-4e0a-4e82-a96c-0a6bb2c7967d';
+---
+<div class:list={['qc', { 'qc--compact': compact }]} data-qc data-web3={WEB3}>
+  {!compact && <h3 class="qc__title">{title}</h3>}
+  <a href={firma.telefonHref} class="qc__call"><Icon name="phone" size={22} /><span><small>1. Nejrychleji zavolejte</small>{firma.telefon}</span></a>
+  <form class="qc__form" novalidate>
+    <p class="qc__lbl"><strong>2. Nechte nám kontakt, ozveme se vám</strong> Stačí jméno a telefon nebo e‑mail.</p>
+    <div class="qc__row">
+      <input class="input" name="jmeno" placeholder="Jméno" autocomplete="name" aria-label="Jméno" />
+      <input class="input" name="kontakt" placeholder="Telefon nebo e‑mail" autocomplete="on" aria-label="Telefon nebo e‑mail" required />
+    </div>
+    <textarea class="input" name="zprava" rows="2" placeholder="S čím potřebujete pomoct? (nepovinné, stačí pár slov)" aria-label="S čím potřebujete pomoct"></textarea>
+    <input type="text" name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button type="submit" class="btn btn--yellow">Ozvěte se mi <Icon name="send" size={17} /></button>
+    <p class="qc__msg" role="status" hidden></p>
+  </form>
+  <a href="/poptavka" class="qc__form-link"><Icon name="clipboard-list" size={18} /> 3. Nebo vyplňte podrobnou poptávku <Icon name="arrow-right" size={16} /></a>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-qc]').forEach((root) => {
+    const form = root.querySelector('form')!;
+    const msg = root.querySelector('.qc__msg') as HTMLElement;
+    const show = (t: string, ok: boolean) => { msg.hidden = false; msg.textContent = t; msg.classList.toggle('is-ok', ok); };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const kontakt = String(fd.get('kontakt') || '').trim();
+      const inp = form.querySelector('[name=kontakt]') as HTMLInputElement;
+      const valid = /@.+\./.test(kontakt) || kontakt.replace(/\D/g, '').length >= 9;
+      inp.classList.toggle('is-bad', !valid);
+      if (!valid) { show('Napište prosím telefon nebo e‑mail, ať se vám můžeme ozvat.', false); inp.focus(); return; }
+      if (fd.get('web')) { form.reset(); show('Děkujeme, ozveme se vám co nejdřív.', true); return; }
+      const btn = form.querySelector('button')!; btn.classList.add('is-loading');
+      let ok = false;
+      try {
+        const body = { access_key: root.dataset.web3, subject: 'Rychlý kontakt z webu: ozvěte se mi', from_name: 'Web Školení a revize (test)', 'Jméno': fd.get('jmeno') || '', 'Telefon nebo e-mail': kontakt, 'S čím pomoct': fd.get('zprava') || '', 'Stránka': location.pathname };
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body) });
+        ok = r.ok && (await r.json()).success;
+      } catch {}
+      btn.classList.remove('is-loading');
+      if (ok) { form.reset(); show('Děkujeme, máme to. Ozveme se vám co nejdřív.', true); }
+      else show('Odeslání se nepodařilo. Zavolejte nám prosím na +420 602 713 877.', false);
+    });
+  });
+</script>
+<style is:global>
+  .qc { display: grid; gap: 14px; max-width: 620px; }
+  .qc__title { font-size: 1.2rem; margin: 0; }
+  .qc__call { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 18px; background: var(--yellow); color: var(--ink); font: 800 clamp(1.25rem, 2vw, 1.55rem)/1.1 var(--font-head); box-shadow: 0 18px 40px -18px rgba(255,198,26,.7); transition: transform .25s var(--ease); }
+  .qc__call:hover { transform: translateY(-2px); }
+  .qc__call small { display: block; font: 700 .78rem/1.2 var(--font-head); letter-spacing: .06em; text-transform: uppercase; opacity: .75; margin-bottom: .2rem; }
+  .qc__form { display: grid; gap: 10px; padding: 16px; border-radius: 18px; background: var(--gloss), rgba(16,26,46,.72); border: 1px solid rgba(170,200,240,.16); }
+  .qc__lbl { margin: 0 0 2px; color: var(--muted); font-size: .95rem; }
+  .qc__lbl strong { display: block; color: #fff; font-family: var(--font-head); font-size: 1.02rem; }
+  .qc__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .qc__form textarea { resize: vertical; min-height: 56px; }
+  .qc__form .btn { justify-self: start; }
+  .qc__msg { margin: 0; font-weight: 600; color: #ffb4a3; }
+  .qc__msg.is-ok { color: #8be3a8; }
+  .qc__form-link { display: inline-flex; align-items: center; gap: .5rem; font: 700 .98rem/1.2 var(--font-head); color: var(--blue-2); }
+  .qc__form-link:hover { color: #fff; }
+  @media (max-width: 560px) { .qc__row { grid-template-columns: 1fr; } .qc__form .btn { justify-self: stretch; justify-content: center; } }
+</style>

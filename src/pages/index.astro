@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import QuickContact from '../components/QuickContact.astro';
 import Tile from '../components/Tile.astro';
 import { firma, cisla, faq, fotky, osvedceni, revize, skoleni } from '../data/site';
 const kroky = [
@@ -21,14 +22,14 @@ const rychle = [
 ---
 <Base title="home">
   <section class="hero">
-    <div class="hero__bg hfoto" aria-hidden="true"><img src="/img/foto/revize-a-skoleni-pracovni-plosina-uvod-1600.webp" srcset="/img/foto/revize-a-skoleni-pracovni-plosina-uvod-960.webp 960w, /img/foto/revize-a-skoleni-pracovni-plosina-uvod-1600.webp 1600w, /img/foto/revize-a-skoleni-pracovni-plosina-uvod-2400.webp 2400w" sizes="100vw" alt="" fetchpriority="high" /></div>
+    <div class="hero__bg hfoto" aria-hidden="true"><img src="/img/foto/uvod-hlavni-fotka-den-1600.webp" srcset="/img/foto/uvod-hlavni-fotka-den-960.webp 960w, /img/foto/uvod-hlavni-fotka-den-1600.webp 1600w, /img/foto/uvod-hlavni-fotka-den-2400.webp 2400w" sizes="100vw" alt="" fetchpriority="high" /></div>
     <div class="container hero__in">
       <div class="hero__copy">
         <p class="eyebrow" data-reveal>Revize a školení · Česko a Slovensko</p>
         <h1 data-reveal style="--d:1">Revize a školení <span class="hl">objednáte jako v e‑shopu.</span></h1>
         <p class="lead" data-reveal style="--d:2">Vyberte, co potřebujete, přidejte do poptávky a odešlete. Cenu a termín máte do druhého pracovního dne.</p>
         <div class="btns" data-reveal style="--d:3">
-          <a href="/poptavka" class="btn btn--yellow">Poskládat poptávku <Icon name="arrow-right" size={18} /></a>
+          <a href="/poptavka" class="btn btn--yellow">Poptávka <Icon name="arrow-right" size={18} /></a>
           <a href={firma.telefonHref} class="btn btn--ghost"><Icon name="phone" size={18} /> {firma.telefon}</a>
         </div>
         <div class="quick" data-reveal style="--d:4">
@@ -116,8 +117,8 @@ const rychle = [
       <div>
         <p class="eyebrow" data-reveal>Časté dotazy</p>
         <h2 data-reveal style="--d:1">Na co se ptáte nejčastěji</h2>
-        <p class="lead" data-reveal style="--d:2">Nenašli jste odpověď? Zavolejte, poradíme zdarma.</p>
-        <a href={firma.telefonHref} class="btn" data-reveal style="--d:3"><Icon name="phone" size={18} /> {firma.telefon}</a>
+        <p class="lead" data-reveal style="--d:2">Nenašli jste odpověď? Poradíme zdarma.</p>
+        <div data-reveal style="--d:3"><QuickContact compact /></div>
       </div>
       <div data-accordion>
         {[faq[0], faq[2], faq[1], faq[8]].map((f, i) => (

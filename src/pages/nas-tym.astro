@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Person from '../components/Person.astro';
 import Icon from '../components/Icon.astro';
+import QuickContact from '../components/QuickContact.astro';
 import { tym, firma } from '../data/site';
 const oblasti = [
   { ikona: 'plosina', t: 'Revize', p: 'Plošiny, jeřáby, stavební výtahy, kladkostroje a elektro.', kdo: 'Martin a Kuba', h: '/revize' },
@@ -34,8 +35,8 @@ const oblasti = [
   </section>
   <section class="section">
     <div class="container cta-row" data-reveal>
-      <div><h2>Chcete s námi mluvit?</h2><p class="lead">Zavolejte nebo pošlete poptávku. Ozveme se do druhého pracovního dne.</p></div>
-      <div class="btns"><a href="/poptavka" class="btn btn--yellow">Poskládat poptávku <Icon name="arrow-right" size={18} /></a><a href={firma.telefonHref} class="btn btn--ghost"><Icon name="phone" size={18} /> {firma.telefon}</a></div>
+      <div><h2>Chcete s námi mluvit?</h2><p class="lead">Zavolejte, nechte nám kontakt, nebo pošlete poptávku.</p></div>
+      <QuickContact compact />
     </div>
   </section>
 </Base>
@@ -47,6 +48,7 @@ const oblasti = [
   .obl__c h3 { margin: 1.2rem 0 .4rem; }
   .obl__c p { color: var(--muted); }
   .obl__kdo { margin-top: auto; display: inline-flex; gap: .4rem; align-items: center; font: 700 .92rem/1 var(--font-head); color: var(--blue); }
+  .cta-row > .qc { flex: 1 1 420px; }
   .cta-row { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; padding: clamp(28px, 4vw, 52px); border-radius: 28px; background: var(--paper); }
   .cta-row h2 { margin-bottom: .3em; }
   .cta-row .lead { margin: 0; }
