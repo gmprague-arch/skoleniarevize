@@ -72,7 +72,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['NV č. 193/2022 Sb.', 'NV č. 378/2001 Sb.', 'Návod výrobce jeřábu'], online: false,
   },
   {
-    slug: 'obsluha-stavebnich-vytahu', kat: 'obsluha-techniky', foto: 'img_2291', ikona: 'vytah', nazev: 'Obsluha stavebních výtahů',
+    slug: 'obsluha-stavebnich-vytahu', kat: 'obsluha-techniky', ikona: 'vytah', nazev: 'Obsluha stavebních výtahů',
     kratce: 'Zaškolení obsluhy stavebních výtahů pro osoby a náklad přímo na stavbě.',
     perex: 'Obsluhu stavebního výtahu zaškolíme na stavbě, kde výtah právě stojí. Kontrola před směnou, nakládání, nouzové situace.',
     proKoho: ['Obsluha stavebních výtahů', 'Stavbyvedoucí a mistři', 'Montážní firmy'],
@@ -168,7 +168,7 @@ export const skoleniKategorie: Kategorie[] = [
     perex: 'Školíme obsluhu přímo na technice, se kterou vaši lidé opravdu pracují. Teorie, praxe, ověření znalostí a doklad pro každého účastníka.',
   },
   {
-    slug: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Bezpečnost práce', foto: 'skoleni-bezpecnost-prace', jednotka: 'os.',
+    slug: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Bezpečnost práce', jednotka: 'os.',
     kratce: 'Práce ve výškách, BOZP, řidiči referenti, první pomoc, motorové pily.',
     perex: 'Školení BOZP, práce ve výškách, řidičů referentů, první pomoci a obsluhy motorových pil na míru vašemu provozu. Klidně všechno při jedné návštěvě.',
   },

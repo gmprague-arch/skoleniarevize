@@ -157,7 +157,8 @@ select.input { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg
   --paper: #15223d;
   --white: #0b1324;
   --text: #e9eef7;
-  --muted: #a3b2c9;
+  --muted: #c3cee0;
+  --muted-dark: #c8d3e5;
   --line: rgba(160, 190, 230, .14);
   --blue-soft: rgba(58, 162, 255, .14);
   --shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 18px 40px -22px rgba(0,0,0,.8);
