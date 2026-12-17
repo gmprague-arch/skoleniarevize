@@ -1,0 +1,39 @@
+---
+// Malá lišta cookies. Google Analytics (GA4) se načte jen po souhlasu a jen když je vyplněné GA_ID.
+import { GA_ID } from '../data/site';
+---
+<div class="ck" data-ck data-ga={GA_ID} role="dialog" aria-label="Souhlas s cookies" hidden>
+  <p>Používáme analytické cookies pro měření návštěvnosti. <a href="/ochrana-osobnich-udaju#cookies">Více</a></p>
+  <div class="ck__btns">
+    <button type="button" class="ck__no" data-ck-no>Odmítnout</button>
+    <button type="button" class="ck__ok" data-ck-ok>Souhlasím</button>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var bar = document.querySelector('[data-ck]'); if (!bar) return;
+    var KEY = 'cookie-souhlas-v1', ga = bar.getAttribute('data-ga');
+    function load() {
+      if (!ga || window.__gaLoaded) return; window.__gaLoaded = true;
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', ga, { anonymize_ip: true });
+    }
+    var v = null; try { v = localStorage.getItem(KEY); } catch (e) {}
+    if (v === 'ano') load(); else if (v !== 'ne') bar.hidden = false;
+    function set(x) { try { localStorage.setItem(KEY, x); } catch (e) {} bar.hidden = true; if (x === 'ano') load(); }
+    bar.querySelector('[data-ck-ok]').addEventListener('click', function () { set('ano'); });
+    bar.querySelector('[data-ck-no]').addEventListener('click', function () { set('ne'); });
+    document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-ck-open]'); if (t) { e.preventDefault(); bar.hidden = false; } });
+  })();
+</script>
+<style is:global>
+  .ck { position: fixed; left: 16px; bottom: 16px; z-index: 60; max-width: 330px; display: grid; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(10,17,32,.94); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 18px 40px -18px rgba(0,0,0,.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #dfe7f3; font-size: .78rem; line-height: 1.4; }
+  .ck[hidden] { display: none; }
+  .ck p { margin: 0; color: #dfe7f3; }
+  .ck a { color: var(--blue-2); text-decoration: underline; }
+  .ck__btns { display: flex; gap: 8px; justify-content: flex-end; }
+  .ck button { font: 700 .78rem/1 var(--font-head); padding: .55em .9em; border-radius: 999px; cursor: pointer; border: 1px solid rgba(255,255,255,.2); background: transparent; color: #fff; }
+  .ck .ck__ok { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+  @media (max-width: 520px) { .ck { left: 8px; right: 8px; bottom: 8px; max-width: none; grid-template-columns: 1fr auto; align-items: center; } .ck__btns { flex-direction: column; gap: 6px; } }
+</style>

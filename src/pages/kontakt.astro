@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Person from '../components/Person.astro';
 import Icon from '../components/Icon.astro';
+import CoverageMap from '../components/CoverageMap.astro';
 import QuickContact from '../components/QuickContact.astro';
 import { firma, tym, mestaCZ, mestaSK } from '../data/site';
 ---
@@ -34,12 +35,9 @@ import { firma, tym, mestaCZ, mestaSK } from '../data/site';
     <div class="container">
       <div class="section-head">
         <div><p class="eyebrow" data-reveal>Působnost</p><h2 data-reveal style="--d:1">Přijedeme po celém Česku a Slovensku</h2></div>
-        <p class="lead" data-reveal style="--d:2">Sídlo máme v Ostravě, ale jezdíme do všech krajů. Revize i školení děláme přímo u vás.</p>
+        <p class="lead" data-reveal style="--d:2">Sídlo máme v Ostravě a jezdíme do všech krajů Česka i Slovenska. Revize i školení děláme přímo u vás.</p>
       </div>
-      <div class="cities" data-reveal>
-        <div class="cities__col"><h3><span class="flag">CZ</span> Česká republika</h3><ul>{mestaCZ.map((m) => <li>{m}</li>)}<li class="more">a další místa po domluvě</li></ul></div>
-        <div class="cities__col"><h3><span class="flag">SK</span> Slovensko</h3><ul>{mestaSK.map((m) => <li>{m}</li>)}<li class="more">a další místa po domluvě</li></ul></div>
-      </div>
+      <CoverageMap />
     </div>
   </section>
 </Base>

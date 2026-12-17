@@ -2,25 +2,25 @@
 // Tři cesty kontaktu: 1) zavolat, 2) rychle zanechat kontakt, 3) poptávkový formulář
 import Icon from './Icon.astro';
 import { firma } from '../data/site';
-interface Props { title?: string; compact?: boolean }
-const { title = 'Nenašli jste, co hledáte? Nevadí.', compact = false } = Astro.props;
+interface Props { title?: string; compact?: boolean; inline?: boolean }
+const { title = 'Nenašli jste, co hledáte? Nevadí.', compact = false, inline = false } = Astro.props;
 const WEB3 = 'a6655ebc-4e0a-4e82-a96c-0a6bb2c7967d';
 ---
-<div class:list={['qc', { 'qc--compact': compact }]} data-qc data-web3={WEB3}>
-  {!compact && <h3 class="qc__title">{title}</h3>}
-  <a href={firma.telefonHref} class="qc__call"><Icon name="phone" size={22} /><span><small>1. Nejrychleji zavolejte</small>{firma.telefon}</span></a>
+<div class:list={['qc', { 'qc--compact': compact, 'qc--inline': inline }]} data-qc data-web3={WEB3}>
+  {!compact && !inline && <h3 class="qc__title">{title}</h3>}
+  {!inline && <a href={firma.telefonHref} class="qc__call"><Icon name="phone" size={22} /><span><small>1. Nejrychleji zavolejte</small>{firma.telefon}</span></a>}
   <form class="qc__form" novalidate>
-    <p class="qc__lbl"><strong>2. Nechte nám kontakt, ozveme se vám</strong> Stačí jméno a telefon nebo e‑mail.</p>
+    <p class="qc__lbl"><strong>{inline ? 'Nechte nám kontakt, ozveme se vám' : '2. Nechte nám kontakt, ozveme se vám'}</strong> {inline ? 'Stačí telefon nebo e‑mail.' : 'Stačí jméno a telefon nebo e‑mail.'}</p>
     <div class="qc__row">
       <input class="input" name="jmeno" placeholder="Jméno" autocomplete="name" aria-label="Jméno" />
       <input class="input" name="kontakt" placeholder="Telefon nebo e‑mail" autocomplete="on" aria-label="Telefon nebo e‑mail" required />
     </div>
-    <textarea class="input" name="zprava" rows="2" placeholder="S čím potřebujete pomoct? (nepovinné, stačí pár slov)" aria-label="S čím potřebujete pomoct"></textarea>
+    {!inline && <textarea class="input" name="zprava" rows="2" placeholder="S čím potřebujete pomoct? (nepovinné, stačí pár slov)" aria-label="S čím potřebujete pomoct"></textarea>}
     <input type="text" name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <button type="submit" class="btn btn--yellow">Ozvěte se mi <Icon name="send" size={17} /></button>
     <p class="qc__msg" role="status" hidden></p>
   </form>
-  <a href="/poptavka" class="qc__form-link"><Icon name="clipboard-list" size={18} /> 3. Nebo vyplňte podrobnou poptávku <Icon name="arrow-right" size={16} /></a>
+  {!inline && <a href="/poptavka" class="qc__form-link"><Icon name="clipboard-list" size={18} /> 3. Nebo vyplňte podrobnou poptávku <Icon name="arrow-right" size={16} /></a>}
 </div>
 <script>
   document.querySelectorAll<HTMLElement>('[data-qc]').forEach((root) => {
@@ -65,5 +65,13 @@ const WEB3 = 'a6655ebc-4e0a-4e82-a96c-0a6bb2c7967d';
   .qc__msg.is-ok { color: #8be3a8; }
   .qc__form-link { display: inline-flex; align-items: center; gap: .5rem; font: 700 .98rem/1.2 var(--font-head); color: var(--blue-2); }
   .qc__form-link:hover { color: #fff; }
+  .qc--inline { max-width: 600px; }
+  .qc--inline .qc__form { grid-template-columns: .8fr 1.2fr auto; align-items: end; padding: 12px 14px; background: rgba(10,18,34,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .qc--inline .qc__lbl { grid-column: 1 / -1; font-size: .88rem; }
+  .qc--inline .qc__lbl strong { display: inline; margin-right: .4rem; }
+  .qc--inline .qc__row { display: contents; }
+  .qc--inline .qc__msg { grid-column: 1 / -1; }
+  .qc--inline .input { padding-block: .7em; }
+  @media (max-width: 640px) { .qc--inline .qc__form { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .qc__row { grid-template-columns: 1fr; } .qc__form .btn { justify-self: stretch; justify-content: center; } }
 </style>

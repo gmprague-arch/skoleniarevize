@@ -1,5 +1,8 @@
 // Veškerý obsah webu na jednom místě. Struktura odpovídá budoucím kolekcím v CMS.
 
+// Google Analytics 4 – měřicí ID (G-XXXXXXX). Prázdné = měření vypnuté.
+export const GA_ID = '';
+
 export const firma = {
   nazev: 'REVIZE KUBÍČEK s.r.o.',
   jednatel: 'Robert Kubíček',
@@ -191,7 +194,7 @@ export const revizeKategorie: Kategorie[] = [
   },
   {
     slug: 'elektricka-zarizeni', foto: 'revize-elektrickych-zarizeni', ikona: 'elektro', nazev: 'Elektrická zařízení', jednotka: 'ks',
-    kratce: 'Elektrické instalace, hromosvody, spotřebiče a nářadí, elektrická zařízení strojů.',
+    kratce: 'Elektrické instalace, hromosvody, nářadí a spotřebiče, elektrická zařízení strojů.',
     perex: 'Revize elektrických instalací, hromosvodů, spotřebičů a elektrických zařízení strojů. Když přijedeme na plošinu nebo jeřáb, zrevidujeme rovnou i jeho elektro.',
   },
   {
@@ -312,8 +315,8 @@ export const revize: Revize[] = [
     pripravit: ['Adresu a velikost objektu', 'Poslední revizní zprávu hromosvodu', 'Přístup na střechu'],
   },
   {
-    slug: 'spotrebice-a-naradi', foto: 'revize-spotrebice-a-naradi', kat: 'elektricka-zarizeni', ikona: 'elektro', nazev: 'Spotřebiče a nářadí',
-    kratce: 'Revize ručního elektrického nářadí, prodlužovacích přívodů a spotřebičů.',
+    slug: 'spotrebice-a-naradi', foto: 'revize-spotrebice-a-naradi', kat: 'elektricka-zarizeni', ikona: 'elektro', nazev: 'Nářadí a spotřebiče',
+    kratce: 'Revize firemního elektrického nářadí, prodlužovacích přívodů a spotřebičů na pracovištích.',
     perex: 'Nářadí z celé dílny nebo stavby zrevidujeme najednou, označíme štítkem a dostanete přehlednou evidenci.',
     zarizeni: ['Ruční elektrické nářadí', 'Prodlužovací a pohyblivé přívody', 'Spotřebiče v kancelářích a dílnách'],
     ukony: [
@@ -492,7 +495,7 @@ export const fotky = [
 // Tým – role a fotky doplní Robert. Zatím siluety.
 export interface Clen { jmeno: string; role: string; oblast: 'vedeni' | 'revize' | 'skoleni' | 'podpora'; popis: string; tel?: boolean; doplnit?: boolean; foto?: string }
 export const tym: Clen[] = [
-  { jmeno: 'Robert Kubíček', role: 'Jednatel, revizní technik a školitel', oblast: 'skoleni', popis: 'V oboru od roku 2008. Revize zdvihacích a elektrických zařízení, školení obsluhy techniky a BOZP.', tel: true, foto: '20130606_103443' },
+  { jmeno: 'Robert Kubíček', role: 'Jednatel, revizní technik a školitel', oblast: 'skoleni', popis: 'V oboru od roku 2008. Revize zdvihacích a elektrických zařízení, školení obsluhy techniky a BOZP.', tel: true, foto: 'robert-kubicek-docasne' },
   { jmeno: 'Martin', role: 'Revizní technik', oblast: 'revize', popis: 'Revize a zkoušky plošin, jeřábů a stavebních výtahů po celé ČR a SR.' },
   { jmeno: 'Kuba', role: 'Revizní technik', oblast: 'revize', popis: 'Revize a zkoušky zdvihacích zařízení a elektro v terénu.' },
   { jmeno: 'Lenka', role: 'Účetní', oblast: 'podpora', popis: 'Nabídky, faktury a termíny. Ozve se vám po odeslání poptávky.' },
