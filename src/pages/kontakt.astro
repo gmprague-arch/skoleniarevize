@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Person from '../components/Person.astro';
 import Icon from '../components/Icon.astro';
+import QuickContact from '../components/QuickContact.astro';
 import { firma, tym, mestaCZ, mestaSK } from '../data/site';
 ---
 <Base title="Kontakt" description="REVIZE KUBÍČEK s.r.o., Pátova 1504/8, Ostrava-Radvanice. Tel. +420 602 713 877, info@skoleniarevize.cz.">
-  <PageHero title="Kontakt" foto="kontakt-revizni-technik-prijezd" eyebrow="Ozvěte se" lead="Nejrychleji po telefonu. Poptávku si můžete poskládat i online, ozveme se do druhého pracovního dne." crumbs={[{ href: '/kontakt', label: 'Kontakt' }]}>
-    <div class="btns hero-btns" data-reveal style="--d:3"><a href="/poptavka" class="btn btn--yellow">Poskládat poptávku <Icon name="arrow-right" size={18} /></a></div>
+  <PageHero title="Kontakt" foto="kontakt-revizni-technik-prijezd" eyebrow="Ozvěte se" lead="Nejrychleji po telefonu. Poptávku můžete poslat i online, ozveme se do druhého pracovního dne." crumbs={[{ href: '/kontakt', label: 'Kontakt' }]}>
+    <div class="btns hero-btns" data-reveal style="--d:3"><a href="/poptavka" class="btn btn--yellow">Poptávka <Icon name="arrow-right" size={18} /></a></div>
   </PageHero>
   <section class="section">
     <div class="container kt">
@@ -15,6 +16,12 @@ import { firma, tym, mestaCZ, mestaSK } from '../data/site';
       <a href={`mailto:${firma.email}`} class="card kt__c" data-reveal style="--d:1"><span class="icon-badge"><Icon name="mail" size={24} /></span><small>E‑mail</small><strong>{firma.email}</strong></a>
       <a href={firma.mapa} target="_blank" rel="noopener" class="card kt__c" data-reveal style="--d:2"><span class="icon-badge"><Icon name="map-pin" size={24} /></span><small>Sídlo</small><strong>{firma.ulice}, {firma.mesto}</strong></a>
       <div class="card kt__c" data-reveal style="--d:3"><span class="icon-badge"><Icon name="building-2" size={24} /></span><small>Fakturační údaje</small><strong>{firma.nazev}</strong><span class="kt__s">IČO {firma.ico} · DIČ {firma.dic}<br />Jednatel: {firma.jednatel}</span></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container kt-qc">
+      <div><p class="eyebrow" data-reveal>Nechcete volat?</p><h2 data-reveal style="--d:1">Nechte nám kontakt, ozveme se vám</h2><p class="lead" data-reveal style="--d:2">Stačí jméno a telefon nebo e‑mail. Pokud víte, s čím potřebujete pomoct, napište pár slov.</p></div>
+      <div data-reveal style="--d:2"><QuickContact compact /></div>
     </div>
   </section>
   <section class="section section--paper">
@@ -53,4 +60,6 @@ import { firma, tym, mestaCZ, mestaSK } from '../data/site';
   .cities li:hover { background: var(--blue); color: #fff; transform: translateY(-2px); }
   .cities li.more { background: none; color: var(--muted); font-style: italic; }
   .cities li.more:hover { transform: none; color: var(--muted); }
+  .kt-qc { display: grid; grid-template-columns: 1fr minmax(0, 560px); gap: clamp(24px, 4vw, 64px); align-items: start; }
+  @media (max-width: 900px) { .kt-qc { grid-template-columns: 1fr; } }
 </style>

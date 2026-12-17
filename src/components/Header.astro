@@ -22,7 +22,7 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
               <ul>{revize.filter((r) => r.kat === k.slug).map((r) => <li><a href={`/revize/${r.slug}`}>{r.nazev}{r.stav && <em>připravujeme</em>}</a></li>)}</ul>
             </div>
           ))}
-          <a href="/poptavka?typ=revize" class="mega__cta"><Icon name="clipboard-list" size={18} /> Poskládat poptávku revizí <Icon name="arrow-right" size={16} /></a>
+          <a href="/poptavka?typ=revize" class="mega__cta"><Icon name="clipboard-list" size={18} /> Poptávka revizí <Icon name="arrow-right" size={16} /></a>
         </div>
       </div>
       <div class="nav__item has-menu">
@@ -34,7 +34,7 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
               <ul>{skoleni.filter((s) => s.kat === k.slug).map((s) => <li><a href={`/skoleni/${s.slug}`}>{s.nazev}</a></li>)}</ul>
             </div>
           ))}
-          <a href="/poptavka?typ=skoleni" class="mega__cta"><Icon name="clipboard-list" size={18} /> Poskládat poptávku školení <Icon name="arrow-right" size={16} /></a>
+          <a href="/poptavka?typ=skoleni" class="mega__cta"><Icon name="clipboard-list" size={18} /> Poptávka školení <Icon name="arrow-right" size={16} /></a>
         </div>
       </div>
       <a href="/osvedceni" class={active('/osvedceni')}>Osvědčení</a>

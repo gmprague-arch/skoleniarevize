@@ -10,8 +10,8 @@ const hasBig = !!foto && existsSync(`public/img/foto/${foto}-2400.webp`);
   <div class="phero__grid" aria-hidden="true"></div>
   <div class="container phero__in">
     <nav class="crumbs" aria-label="Drobečková navigace" data-reveal="fade">
-      <a href="/">Úvod</a>
-      {crumbs.map((c) => <><Icon name="chevron-down" size={12} class="crumb-sep" /><a href={c.href}>{c.label}</a></>)}
+      <a href="/" class="crumb-home"><Icon name="house" size={17} />Úvod</a>
+      {crumbs.map((c) => <><Icon name="chevron-right" size={14} class="crumb-sep" /><a href={c.href}>{c.label}</a></>)}
     </nav>
     <div class="phero__row">
       {icon && <span class="phero__icon" data-reveal="zoom"><Icon name={icon} size={34} stroke={1.5} /></span>}
@@ -46,7 +46,4 @@ const hasBig = !!foto && existsSync(`public/img/foto/${foto}-2400.webp`);
   .phero__row { display: flex; gap: 1.6rem; align-items: flex-start; }
   .phero__icon { width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; flex: none; background: linear-gradient(135deg, var(--blue), #135fb0); box-shadow: 0 20px 40px -14px rgba(27,132,224,.7); margin-top: .4rem; }
   @media (max-width: 640px) { .phero__row { flex-direction: column; gap: 1rem; } .phero__icon { width: 60px; height: 60px; } }
-  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; font-size: .85rem; color: var(--muted-dark); margin-bottom: 1rem; }
-  .crumbs a:hover { color: #fff; }
-  .crumbs :global(.crumb-sep) { rotate: -90deg; opacity: .6; }
 </style>

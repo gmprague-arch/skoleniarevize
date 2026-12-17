@@ -210,3 +210,13 @@ select.input { background-color: rgba(8,14,28,.7); }
   .hfoto { top: 0; left: 0; max-width: none; aspect-ratio: auto; opacity: .3; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 80%, transparent 100%); }
   .hfoto img { object-position: 70% 30%; }
 }
+
+/* Drobečková navigace: větší a výraznější */
+.crumbs { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1.1rem; padding: .5rem .95rem; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font: 700 1rem/1.2 var(--font-head); color: #dfe7f3; }
+.crumbs a { color: #dfe7f3; transition: color .2s; }
+.crumbs a:hover { color: var(--yellow); }
+.crumbs > :last-child { color: #fff; }
+.crumb-home { display: inline-flex; align-items: center; gap: .4rem; }
+.crumb-home svg { color: var(--yellow); }
+.crumbs .crumb-sep { opacity: .55; }
+@media (max-width: 640px) { .crumbs { font-size: .92rem; padding: .42rem .8rem; } }
