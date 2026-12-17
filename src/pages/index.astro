@@ -32,10 +32,7 @@ const rychle = [
           <a href="/poptavka" class="btn btn--yellow">Poptávka <Icon name="arrow-right" size={18} /></a>
           <a href={firma.telefonHref} class="btn btn--ghost"><Icon name="phone" size={18} /> {firma.telefon}</a>
         </div>
-        <div class="quick" data-reveal style="--d:4">
-          <span class="quick__l">Rychlý výběr:</span>
-          {rychle.map((q) => <a href={q.h}><Icon name={q.i} size={16} />{q.t}</a>)}
-        </div>
+        <div data-reveal style="--d:4"><QuickContact inline /></div>
       </div>
       <div class="hero__stats" data-reveal style="--d:5">
         {cisla.map((c, i) => (
@@ -59,6 +56,10 @@ const rychle = [
       <div class="section-head">
         <div><p class="eyebrow" data-reveal>Co potřebujete?</p><h2 data-reveal style="--d:1">Vyberte, kam dál</h2></div>
         <p class="lead" data-reveal style="--d:2">Revize i školení najdete jako přehledný katalog. Klikněte na dlaždici a vyberte konkrétní službu.</p>
+      </div>
+      <div class="quick" data-reveal style="--d:3">
+        <span class="quick__l">Rychlý výběr:</span>
+        {rychle.map((q) => <a href={q.h}><Icon name={q.i} size={16} />{q.t}</a>)}
       </div>
       <div class="bento">
         <Tile href="/revize" nazev="Revize" text="Plošiny, nakládací jeřáby, stavební výtahy, kladkostroje a elektro." foto="revize-zdvihacich-zarizeni" ikona="plosina" meta={`${revize.length} druhů zařízení`} size="lg" d={0} />
@@ -135,10 +136,10 @@ const rychle = [
 
 <style>
 
-  .hero { position: relative; color: #fff; overflow: hidden; background: transparent; padding: 0 0 clamp(32px, 3.5vw, 48px); margin-top: -100px; padding-top: calc(100px + clamp(36px, 4.5vw, 72px)); }
+  .hero { position: relative; color: #fff; overflow: hidden; background: transparent; padding: 0 0 clamp(32px, 3.5vw, 48px); margin-top: -100px; padding-top: calc(100px + var(--hero-pad)); }
   .hero__in { position: relative; z-index: 1; }
   .hero__copy { max-width: 640px; }
-  .hero h1 { font-size: clamp(2rem, 4vw, 3.4rem); letter-spacing: -.04em; margin-bottom: .35em; }
+  .hero h1 { font-size: clamp(2rem, 3.8vw, 3.2rem); letter-spacing: -.04em; margin-bottom: .35em; }
   .hl { color: var(--yellow); background: none; }
   .hero .lead { color: rgba(255,255,255,.82); margin-bottom: 1.6rem; max-width: 56ch; }
   .hero .btn--ghost { color: #fff; }
@@ -180,7 +181,7 @@ const rychle = [
   @media (max-width: 900px) { .faq-wrap { grid-template-columns: 1fr; } }
   .faq-all { display: inline-flex; gap: .4rem; align-items: center; margin-top: 1.2rem; font: 700 .95rem/1 var(--font-head); color: var(--blue); }
   @keyframes floaty { 50% { transform: translateY(-8px); } }
-  .quick { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin-top: 1.6rem; }
+  .quick { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin: -.4rem 0 1.4rem; }
   .quick__l { font-size: .85rem; color: var(--muted-dark); margin-right: .3rem; }
   .quick a { display: inline-flex; gap: .4rem; align-items: center; padding: .5em .85em; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); font: 600 .86rem/1 var(--font-head); color: #dbe6f7; transition: background .25s, border-color .25s, color .25s, transform .25s var(--ease); }
   .quick a :global(svg) { color: var(--blue-2); }

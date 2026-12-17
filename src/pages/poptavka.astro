@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import QuickContact from '../components/QuickContact.astro';
 import { firma, revize, revizeKategorie, skoleni, skoleniKategorie, clenPro } from '../data/site';
 const WEB3 = 'a6655ebc-4e0a-4e82-a96c-0a6bb2c7967d';
 const stromy = [
@@ -13,19 +14,19 @@ const volby = [
   { v: 'oboji', ikona: 'layers', t: 'Revize i školení', p: 'Spojíme to do jedné návštěvy' },
   { v: 'poradit', ikona: 'message-circle-question', t: 'Nevím, poraďte mi', p: 'Popíšete situaci, my navrhneme řešení' },
 ];
-const lenka = clenPro('podpora');
 ---
 <Base title="Poptávka" description="Poskládejte si poptávku revizí a školení jako v e‑shopu. Nabídku a termín pošleme do druhého pracovního dne.">
   <section class="pq-hero">
-    <div class="container">
+    <div class="container pq-hero__in">
       <nav class="crumbs" aria-label="Drobečková navigace"><a href="/" class="crumb-home"><Icon name="house" size={17} />Úvod</a><Icon name="chevron-right" size={14} class="crumb-sep" /><span>Poptávka</span></nav>
+      <p class="eyebrow">Poptávka</p>
       <h1>Vaše poptávka</h1>
       <p class="lead">Vyberte, co potřebujete, jako v e‑shopu. Služby nabízíme firmám a organizacím. Nic neplatíte, nabídku a termín pošleme do druhého pracovního dne.</p>
       <ol class="pq-steps" aria-label="Kroky">
-        <li data-stepnav="1" class="is-on"><span>1</span>Co chcete</li>
-        <li data-stepnav="2"><span>2</span>Výběr položek</li>
-        <li data-stepnav="3"><span>3</span>Kontakt a místo</li>
-        <li data-stepnav="4"><span>4</span>Odeslání</li>
+        <li data-stepnav="1" class="is-on"><span><b>1</b><Icon name="check" size={16} stroke={3} /></span>Co chcete</li>
+        <li data-stepnav="2"><span><b>2</b><Icon name="check" size={16} stroke={3} /></span>Výběr položek</li>
+        <li data-stepnav="3"><span><b>3</b><Icon name="check" size={16} stroke={3} /></span>Kontakt a místo</li>
+        <li data-stepnav="4"><span><b>4</b><Icon name="check" size={16} stroke={3} /></span>Odeslání</li>
       </ol>
     </div>
   </section>
@@ -45,6 +46,8 @@ const lenka = clenPro('podpora');
               </button>
             ))}
           </div>
+          <div class="pq-or"><span>nebo to vezměte zkratkou</span></div>
+          <QuickContact compact />
         </div>
 
         <!-- KROK 2 -->
@@ -92,7 +95,7 @@ const lenka = clenPro('podpora');
             <div class="field"><label for="f-firma">Firma <span class="req">*</span></label><input class="input" id="f-firma" name="firma" required autocomplete="organization" placeholder="Název firmy" /></div>
             <div class="field"><label for="f-email">E‑mail <span class="req">*</span></label><input class="input" id="f-email" name="email" type="email" required autocomplete="email" placeholder="vas@email.cz" /></div>
             <div class="field"><label for="f-tel">Telefon <span class="req">*</span></label><input class="input" id="f-tel" name="telefon" type="tel" required autocomplete="tel" placeholder="+420 …" /></div>
-            <div class="field"><label for="f-misto">Místo (adresa provozu nebo stavby) <span class="req">*</span></label><input class="input" id="f-misto" name="misto" required placeholder="Ulice, město" /></div>
+            <div class="field"><label for="f-misto">Místo (adresa provozu nebo stavby)</label><input class="input" id="f-misto" name="misto" placeholder="Ulice, město, nebo jen město" /></div>
             <div class="field"><label for="f-termin">Preferovaný termín</label><input class="input" id="f-termin" name="termin" placeholder="Např. do konce března, ideálně úterý" /></div>
             <div class="field"><label for="f-ico">IČO</label><input class="input" id="f-ico" name="ico" inputmode="numeric" placeholder="12345678" /></div>
             <div class="field"><label for="f-fakt">Fakturační adresa, pokud se liší</label><input class="input" id="f-fakt" name="fakturace" placeholder="Ulice, město" /></div>
@@ -123,17 +126,14 @@ const lenka = clenPro('podpora');
       </div>
 
       <aside class="pq__side">
-        <div class="pq-cart">
+        <div class="pq-cart" data-cart-box hidden>
           <div class="pq-cart__head"><Icon name="clipboard-list" size={20} /><strong>Moje poptávka</strong><span class="cartbtn__n" data-cart-count hidden>0</span></div>
           <ul class="pq-cart__list" data-cart-list></ul>
-          <p class="pq-cart__empty" data-cart-empty>Zatím prázdná. Vyberte revize nebo školení.</p>
+          <p class="pq-cart__empty" data-cart-empty hidden></p>
           <button type="button" class="btn btn--yellow pq-cart__go" data-next="3" hidden>Pokračovat <Icon name="arrow-right" size={18} /></button>
           <button type="button" class="pq-cart__clear" data-clear hidden><Icon name="trash-2" size={14} /> Vyprázdnit</button>
         </div>
-        <div class="pq-who">
-          <div class="pq-who__av" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="74" r="38" fill="#3aa2ff"/><path d="M28 200c0-46 32-74 72-74s72 28 72 74z" fill="#1b84e0"/></svg></div>
-          <div><small>Poptávku vyřizuje</small><strong>{lenka.jmeno}, {lenka.role.toLowerCase()}</strong><a href={firma.telefonHref}><Icon name="phone" size={14} /> {firma.telefon}</a></div>
-        </div>
+        <div class="pq-side-qc"><QuickContact compact /></div>
         <ol class="pq-next">
           <li><Icon name="file-text" size={18} /><span><strong>Nabídka do 2 pracovních dnů</strong>Cena a návrh termínu e‑mailem.</span></li>
           <li><Icon name="calendar-check" size={18} /><span><strong>Domluvíme termín</strong>Přijedeme k vám, kdekoli v ČR a SR.</span></li>
@@ -196,7 +196,7 @@ const lenka = clenPro('podpora');
     rows.forEach((r) => { const f = items.find((x: any) => x.id === r.dataset.row); r.querySelector('input')!.value = String(f ? f.pocet : 0); r.classList.toggle('is-in', !!f); });
     const list = root.querySelector('[data-cart-list]')!;
     list.innerHTML = items.map((x: any) => `<li><span class="pq-cart__t">${x.typ === 'revize' ? 'Revize' : 'Školení'}</span><strong>${esc(x.nazev)}</strong><span class="pq-cart__q">${x.pocet} ${esc(x.jednotka)}</span><button type="button" data-rm="${esc(x.id)}" aria-label="Odebrat">×</button></li>`).join('');
-    (root.querySelector('[data-cart-empty]') as HTMLElement).hidden = items.length > 0;
+    (root.querySelector('[data-cart-box]') as HTMLElement).hidden = !items.length;
     (root.querySelector('.pq-cart__go') as HTMLElement).hidden = !items.length || step !== 2;
     (root.querySelector('[data-clear]') as HTMLElement).hidden = !items.length;
   };
@@ -246,7 +246,7 @@ const lenka = clenPro('podpora');
     const items = cart.get();
     root.querySelector('[data-souhrn]')!.innerHTML = `
       <div class="pq-sum__box"><h3>Položky</h3>${items.length ? `<ul>${items.map((x: any) => `<li><span>${x.typ === 'revize' ? 'Revize' : 'Školení'}</span>${esc(x.nazev)}<b>${x.pocet} ${esc(x.jednotka)}</b></li>`).join('')}</ul>` : '<p>Bez vybraných položek.</p>'}${d.jine ? `<p class="pq-sum__jine">${esc(d.jine)}</p>` : ''}</div>
-      <div class="pq-sum__box"><h3>Kontakt</h3><p><strong>${esc(d.jmeno)}</strong>, ${esc(d.firma)}${d.ico ? `, IČO ${esc(d.ico)}` : ''}<br>${esc(d.email)} · ${esc(d.telefon)}<br>Místo: ${esc(d.misto)}${d.termin ? `<br>Termín: ${esc(d.termin)}` : ''}${d.zprava ? `<br>Poznámka: ${esc(d.zprava)}` : ''}${d.hlidat ? '<br>Hlídat termíny: ano' : ''}</p></div>`;
+      <div class="pq-sum__box"><h3>Kontakt</h3><p><strong>${esc(d.jmeno)}</strong>, ${esc(d.firma)}${d.ico ? `, IČO ${esc(d.ico)}` : ''}<br>${esc(d.email)} · ${esc(d.telefon)}<br>Místo: ${esc(d.misto || 'neuvedeno')}${d.termin ? `<br>Termín: ${esc(d.termin)}` : ''}${d.zprava ? `<br>Poznámka: ${esc(d.zprava)}` : ''}${d.hlidat ? '<br>Hlídat termíny: ano' : ''}</p></div>`;
   };
 
   // Krok 4: odeslání (backend → Web3Forms → e‑mail)
@@ -283,10 +283,13 @@ const lenka = clenPro('podpora');
 </script>
 
 <style>
-  .pq-hero { background: var(--ink); color: #fff; padding: calc(100px + clamp(26px, 3.4vw, 48px)) 0 clamp(24px, 3vw, 40px); margin-top: -100px; position: relative; overflow: hidden; scroll-margin-top: 100px; }
+  .pq-hero { background: var(--ink); color: #fff; padding: calc(100px + var(--hero-pad)) 0 clamp(24px, 3vw, 40px); margin-top: -100px; position: relative; overflow: hidden; scroll-margin-top: 100px; }
+  .pq-hero__in { position: relative; }
+  .pq-hero .crumbs { position: absolute; top: calc(-1 * var(--hero-pad) + 10px); margin: 0; }
+  .pq-hero h1 { font-size: clamp(2rem, 3.8vw, 3.2rem); letter-spacing: -.04em; }
   .pq-hero::after { content: ''; position: absolute; width: 900px; height: 900px; right: -300px; top: -520px; background: radial-gradient(circle, rgba(27,132,224,.35), transparent 60%); pointer-events: none; }
   .pq-hero .container { position: relative; z-index: 1; }
-  .pq-hero h1 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); margin-bottom: .3em; }
+  .pq-hero h1 { margin-bottom: .3em; }
   .pq-hero .lead { color: var(--muted-dark); margin-bottom: 1.6rem; }
   .pq-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .pq-steps li { display: flex; align-items: center; gap: .6rem; padding: .75rem .9rem; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--line-dark); font: 700 .92rem/1.2 var(--font-head); color: var(--muted-dark); transition: background .3s, color .3s, border-color .3s; }
@@ -296,6 +299,15 @@ const lenka = clenPro('podpora');
   .pq-steps li.is-done { color: #fff; cursor: pointer; }
   .pq-steps li.is-done:hover { border-color: rgba(255,255,255,.35); }
   .pq-steps li.is-done span { background: var(--ok); color: #fff; }
+  .pq-steps span :global(svg) { display: none; }
+  .pq-steps li.is-done span b { display: none; }
+  .pq-steps li.is-done span :global(svg) { display: block; }
+  .pq-steps li.is-done { background: rgba(46,180,110,.12); border-color: rgba(46,180,110,.55); }
+  .pq-steps span b { font-weight: inherit; }
+  .pq-or { display: flex; align-items: center; gap: 1rem; margin: 1.6rem 0 1rem; color: var(--muted); font: 700 .85rem/1 var(--font-head); text-transform: uppercase; letter-spacing: .08em; }
+  .pq-or::before, .pq-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .pq-side-qc .qc__call { padding: 12px 16px; font-size: 1.15rem; }
+  .is-step1 .pq-side-qc { display: none; }
   @media (max-width: 760px) { .pq-steps { grid-template-columns: repeat(4, auto); } .pq-steps li { font-size: 0; gap: 0; padding: .5rem; justify-content: center; } .pq-steps li.is-on { font-size: .82rem; gap: .5rem; padding: .5rem .8rem; } }
 
   .pq-sec { padding-top: clamp(24px, 3vw, 44px); }

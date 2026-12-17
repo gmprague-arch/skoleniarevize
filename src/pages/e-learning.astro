@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
+import LoginCard from '../components/LoginCard.astro';
 import { skoleni } from '../data/site';
 const online = skoleni.filter((s) => s.online);
 const vyhody = [
@@ -25,28 +26,10 @@ const vyhody = [
         <h2>Co bude online jako první</h2>
         <ul class="el__list">{online.map((s) => <li><span class="icon-badge"><Icon name={s.ikona} size={22} /></span><span><strong>{s.nazev}</strong><small>{s.ikona === 'vzv' ? 'Teoretická část, praxe u vás' : 'Celé školení včetně testu'}</small></span></li>)}</ul>
       </div>
-      <div class="form-card" data-reveal style="--d:1">
-        <span class="tag tag--yellow"><Icon name="sparkles" size={14} /> Předregistrace</span>
-        <h3 class="el__h">Dám vám vědět, až spustíme</h3>
-        <p class="el__p">Nechte kontakt a jako první dostanete přístup a zaváděcí nabídku.</p>
-        <form class="el__form" data-elearn>
-          <div class="field"><label for="el-f">Firma</label><input class="input" id="el-f" name="firma" autocomplete="organization" /></div>
-          <div class="field"><label for="el-e">E‑mail <span class="req">*</span></label><input class="input" id="el-e" name="email" type="email" required autocomplete="email" /></div>
-          <div class="field"><label for="el-p">Přibližný počet zaměstnanců</label><input class="input" id="el-p" name="pocet" type="number" min="1" /></div>
-          <button class="btn btn--yellow" type="submit">Chci vědět o spuštění <Icon name="arrow-right" size={18} /></button>
-          <p class="el__ok" hidden role="status"><Icon name="check" size={18} /> Díky! Registrace se spustí s platformou v lednu 2027. Zatím nám prosím napište na info@skoleniarevize.cz.</p>
-        </form>
-      </div>
+      <div data-reveal style="--d:1"><LoginCard title="Přihlášení do e‑learningu" sub="Pro zaměstnance i firmy" /></div>
     </div>
   </section>
 </Base>
-<script>
-  // Maketa: registrace zatím nikam neodesílá (platforma se spouští 2027).
-  document.querySelector<HTMLFormElement>('[data-elearn]')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    (e.currentTarget as HTMLFormElement).querySelector<HTMLElement>('.el__ok')!.hidden = false;
-  });
-</script>
 <style>
   .el { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
   @media (max-width: 900px) { .el { grid-template-columns: 1fr; } }

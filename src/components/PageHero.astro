@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
-interface Props { title: string; lead?: string; crumbs?: { href: string; label: string }[]; icon?: string; eyebrow?: string; foto?: string; wide?: boolean }
-const { title, lead, crumbs = [], icon, eyebrow, foto, wide = false } = Astro.props;
+interface Props { title: string; lead?: string; crumbs?: { href: string; label: string }[]; icon?: string; eyebrow?: string; foto?: string; wide?: boolean; hl?: string }
+const { title, lead, crumbs = [], icon, eyebrow, foto, wide = false, hl } = Astro.props;
 import { existsSync } from 'node:fs';
 const hasBig = !!foto && existsSync(`public/img/foto/${foto}-2400.webp`);
 ---
@@ -17,7 +17,7 @@ const hasBig = !!foto && existsSync(`public/img/foto/${foto}-2400.webp`);
       {icon && <span class="phero__icon" data-reveal="zoom"><Icon name={icon} size={34} stroke={1.5} /></span>}
       <div>
         {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
-        <h1 data-reveal style="--d:1">{title}</h1>
+        <h1 data-reveal style="--d:1">{title}{hl && <> <span class="grad">{hl}</span></>}</h1>
         {lead && <p class="lead" data-reveal style="--d:2">{lead}</p>}
         <slot />
       </div>
@@ -25,13 +25,15 @@ const hasBig = !!foto && existsSync(`public/img/foto/${foto}-2400.webp`);
   </div>
 </section>
 <style>
-  .phero { position: relative; background: transparent; color: #fff; padding: calc(100px + clamp(28px, 3.5vw, 52px)) 0 clamp(36px, 4vw, 60px); margin-top: -100px; overflow: hidden; }
+  .phero { position: relative; background: transparent; color: #fff; padding: calc(100px + var(--hero-pad)) 0 clamp(28px, 3vw, 44px); margin-top: -100px; overflow: hidden; }
+  .crumbs { position: absolute; top: calc(-1 * var(--hero-pad) + 10px); margin: 0; }
   .phero::after { content: ''; position: absolute; width: 900px; height: 900px; right: -300px; top: -500px; background: radial-gradient(circle, rgba(27,132,224,.35), transparent 60%); pointer-events: none; }
   .phero__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(180deg, #000, transparent 90%); }
   .phero__in { position: relative; z-index: 1; }
   .phero--foto .phero__grid { display: none; }
   .phero--foto::after { display: none; }
-  .phero--foto { padding-top: calc(100px + clamp(40px, 5vw, 80px)); padding-bottom: clamp(48px, 5.5vw, 90px); min-height: clamp(380px, 38vw, 560px); }
+  .phero--foto { padding-bottom: clamp(36px, 4vw, 64px); }
+  @media (min-width: 1000px) { .phero--foto { min-height: calc(72px + var(--hero-h)); } }
   .phero--foto .phero__in > * { max-width: 640px; }
   @media (min-width: 1000px) {
     .phero--wide { min-height: clamp(440px, 44vw, 640px); }
@@ -41,7 +43,7 @@ const hasBig = !!foto && existsSync(`public/img/foto/${foto}-2400.webp`);
     .phero--wide :global(.hfoto img) { opacity: .92; }
     .phero--wide .phero__in { text-shadow: 0 2px 18px rgba(8,14,28,.75); }
   }
-  .phero h1 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); max-width: 22ch; margin-bottom: .35em; }
+  .phero h1 { font-size: clamp(2rem, 3.8vw, 3.2rem); letter-spacing: -.04em; max-width: 20ch; margin-bottom: .35em; }
   .phero .lead { color: var(--muted-dark); margin: 0; }
   .phero__row { display: flex; gap: 1.6rem; align-items: flex-start; }
   .phero__icon { width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; flex: none; background: linear-gradient(135deg, var(--blue), #135fb0); box-shadow: 0 20px 40px -14px rgba(27,132,224,.7); margin-top: .4rem; }

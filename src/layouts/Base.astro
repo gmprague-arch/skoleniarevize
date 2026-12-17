@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import CookieBar from '../components/CookieBar.astro';
 import Footer from '../components/Footer.astro';
 interface Props { title: string; description?: string; dark?: boolean }
 const { title, description = 'Revize zdvihacích a elektrických zařízení, pracovních plošin a stavebních výtahů. Školení VZV, plošin, práce ve výškách, BOZP a řidičů referentů po celé ČR a SR.', dark = true } = Astro.props;
@@ -27,6 +28,7 @@ const fullTitle = title === 'home' ? 'Školení a revize | REVIZE KUBÍČEK s.r.
   <Header dark={true} />
   <main id="obsah"><slot /></main>
   <Footer />
+  <CookieBar />
   <button type="button" class="totop" data-totop aria-label="Zpět nahoru"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
   <script>
     import '../scripts/ui.ts';
