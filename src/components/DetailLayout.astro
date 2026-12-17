@@ -28,6 +28,7 @@ const { facts, addId, addNazev, addTyp } = Astro.props;
   @media (min-width: 1800px) { .detail__in { grid-template-columns: minmax(0, 1fr) 400px; } }
   @media (max-width: 980px) { .detail__in { grid-template-columns: 1fr; } .detail__side { order: -1; } }
   .detail__side { position: sticky; top: 120px; }
+  @media (max-width: 980px) { .detail__side { position: static; } }
   .side h3 { font-size: 1.05rem; margin-bottom: 1rem; }
   .side dl { margin: 0 0 1.4rem; display: grid; gap: 1rem; }
   .fact dt { display: flex; gap: .5rem; align-items: center; font: 700 .78rem/1 var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; }
