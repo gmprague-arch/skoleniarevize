@@ -5,15 +5,15 @@ import LiftScene from './LiftScene.astro';
 import HookScene from './HookScene.astro';
 import OrderScene from './OrderScene.astro';
 import TeamScene from './TeamScene.astro';
-interface Props { href: string; nazev: string; text?: string; foto?: string; img?: string; ikona: string; tag?: string; meta?: string; d?: number; size?: 'lg' | 'md' | 'sm'; tone?: 'blue' | 'yellow' | 'ink'; scene?: 'lift' | 'hook' | 'order' | 'team' }
-const { href, nazev, text, foto, img, ikona, tag, meta, d = 0, size = 'md', tone = 'blue', scene } = Astro.props;
+interface Props { href: string; nazev: string; text?: string; foto?: string; img?: string; ikona: string; tag?: string; meta?: string; d?: number; size?: 'lg' | 'md' | 'sm'; tone?: 'blue' | 'yellow' | 'ink'; scene?: 'lift' | 'hook' | 'order' | 'team'; ipos?: string; glass?: boolean }
+const { href, nazev, text, foto, img, ikona, tag, meta, d = 0, size = 'md', tone = 'blue', scene, ipos, glass = false } = Astro.props;
 import { existsSync } from 'node:fs';
 const hasMid = !!foto && existsSync(`public/img/foto/${foto}-1600.webp`);
 ---
-<a href={href} class:list={['tile', `tile--${size}`, `tile--${tone}`, { 'tile--ill': !foto && !img, 'tile--doc': img }]} data-reveal style={`--d:${d}`} data-shine>
+<a href={href} class:list={['tile', `tile--${size}`, `tile--${tone}`, { 'tile--ill': !foto && !img, 'tile--doc': img, 'tile--glass': glass }]} data-reveal style={`--d:${d}`} data-shine>
   <div class="tile__media" aria-hidden="true">
     {img ? <img src={img} alt="" loading="lazy" decoding="async" class="tile__doc" /> : foto
-      ? <img src={`/img/foto/${foto}-960.webp`} srcset={hasMid ? `/img/foto/${foto}-960.webp 960w, /img/foto/${foto}-1600.webp 1600w` : undefined} sizes="(max-width: 760px) 100vw, 50vw" alt="" loading="lazy" decoding="async" />
+      ? <img src={`/img/foto/${foto}-960.webp`} srcset={hasMid ? `/img/foto/${foto}-960.webp 960w, /img/foto/${foto}-1600.webp 1600w` : undefined} sizes="(max-width: 760px) 100vw, 50vw" alt="" loading="lazy" decoding="async" style={ipos ? `object-position:${ipos}` : undefined} />
       : <div class="tile__ill"><span class="tile__grid"></span>{scene === 'lift' ? <LiftScene /> : scene === 'order' ? <OrderScene /> : scene === 'team' ? <TeamScene /> : <span class="tile__big"><Icon name={ikona} size={150} stroke={1} /></span>}</div>}
     {scene === 'hook' && <HookScene />}
   </div>
@@ -32,6 +32,11 @@ const hasMid = !!foto && existsSync(`public/img/foto/${foto}-1600.webp`);
 </a>
 <style is:global>
   .tile { position: relative; display: block; border-radius: 26px; overflow: hidden; color: #fff; background: var(--ink); isolation: isolate; min-height: 300px; box-shadow: 0 1px 2px rgba(10,17,32,.06), 0 20px 40px -24px rgba(10,17,32,.45); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  /* Jemný skleněný okraj kolem fotek (18. 12.) */
+  .tile--glass::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 70px 6px rgba(10,17,32,.42);
+    background: linear-gradient(155deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 32%); }
+  .tile--glass { box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 24px 50px -26px rgba(0,0,0,.55), 0 0 40px -10px rgba(120,170,255,.12); }
   .tile--lg { min-height: clamp(340px, 34vw, 460px); }
   .tile--sm { min-height: 240px; }
   .tile:hover { transform: translateY(-6px); box-shadow: 0 2px 4px rgba(10,17,32,.06), 0 40px 70px -30px rgba(10,17,32,.6); }

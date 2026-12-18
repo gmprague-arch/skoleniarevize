@@ -14,7 +14,7 @@ import { skoleni, skoleniKategorie, clenPro } from '../../data/site';
   <section class="section">
     <div class="container">
       <div class="tiles tiles--2">
-        {skoleniKategorie.map((k, i) => <Tile href={`/skoleni/${k.slug}`} nazev={k.nazev} text={k.kratce} foto={k.foto} ikona={k.ikona} meta={`${skoleni.filter((s) => s.kat === k.slug).length} školení`} size="lg" d={i} />)}
+        {skoleniKategorie.map((k, i) => <Tile href={`/skoleni/${k.slug}`} nazev={k.nazev} text={k.kratce} foto={k.foto} ipos={k.ipos} ikona={k.ikona} meta={`${skoleni.filter((s) => s.kat === k.slug).length} školení`} size="lg" d={i} />)}
       </div>
     </div>
   </section>
