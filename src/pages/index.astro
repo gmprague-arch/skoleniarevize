@@ -29,10 +29,10 @@ const rychle = [
 ---
 <Base title="home">
   <section class="hero">
-    <div class="hero__bg hfoto" id="uvod-foto" aria-hidden="true" style="--fx:0%"><img src="/img/foto/skoleni-hydraulicke-ruky-1600.webp" srcset="/img/foto/skoleni-hydraulicke-ruky-960.webp 960w, /img/foto/skoleni-hydraulicke-ruky-1600.webp 1600w, /img/foto/skoleni-hydraulicke-ruky-2400.webp 2400w" sizes="100vw" alt="" fetchpriority="high" /></div>
+    <div class="hero__bg hfoto" id="uvod-foto" aria-hidden="true" style="--fx:0%"><img src="/img/foto/uvod-hlavni-fotka-1600.webp" srcset="/img/foto/uvod-hlavni-fotka-960.webp 960w, /img/foto/uvod-hlavni-fotka-1600.webp 1600w, /img/foto/uvod-hlavni-fotka-2400.webp 2400w" sizes="100vw" alt="" fetchpriority="high" /></div>
     <script is:inline>
       /* TEST: po každém načtení jiná z 5 fotek (18. 12.) */
-      (function(){var F=[['skoleni-hydraulicke-ruky','--fx:0%'],['uvod-hlavni-fotka-den','--fit:contain;--fs:.8'],['skoleni-obsluhy-vzv','--fx:10%'],['revize-mostove-a-vezove-jeraby','--fx:5%'],['skoleni-obsluhy-pracovnich-plosin','--fit:contain;--fy:5%']];
+      (function(){var F=[['uvod-hlavni-fotka','--fx:0%'],['uvod-hlavni-fotka-den','--fit:contain;--fs:.8'],['skoleni-obsluhy-vzv','--fx:10%'],['revize-mostove-a-vezove-jeraby','--fx:5%'],['skoleni-obsluhy-pracovnich-plosin','--fit:contain;--fy:5%']];
       var k='uvod-foto-i',i;try{i=(+(sessionStorage.getItem(k)||-1)+1)%F.length;sessionStorage.setItem(k,i)}catch(e){i=Math.floor(Math.random()*F.length)}
       var f=F[i],d=document.getElementById('uvod-foto');if(!d)return;var im=d.querySelector('img'),b=im.getAttribute('src').replace(/[^\/]*$/,'');
       d.setAttribute('style',f[1]);im.src=b+f[0]+'-1600.webp';im.srcset=b+f[0]+'-960.webp 960w, '+b+f[0]+'-1600.webp 1600w'+(i<2?', '+b+f[0]+'-2400.webp 2400w':'');})();
