@@ -35,7 +35,7 @@ const sousedi = r ? polozky.filter((x) => x.slug !== r.slug) : [];
   </Base>
 ) : (
   <Base title={`Revize: ${r.nazev}`} description={r.perex}>
-    <PageHero title={r.nazev} lead={r.perex} icon={r.foto ? undefined : r.ikona} eyebrow={k.slug === 'kontroly' ? k.nazev : `Revize · ${k.nazev}`} foto={r.foto} crumbs={[{ href: '/revize', label: 'Revize' }, { href: `/revize/${k.slug}`, label: k.nazev }, { href: `/revize/${r.slug}`, label: r.nazev }]}>
+    <PageHero title={r.nazev} lead={r.perex} icon={r.foto ? undefined : r.ikona} eyebrow={k.slug === 'kontroly' ? k.nazev : `Revize · ${k.nazev}`} foto={r.foto} fpos={r.fpos} crumbs={[{ href: '/revize', label: 'Revize' }, { href: `/revize/${k.slug}`, label: k.nazev }, { href: `/revize/${r.slug}`, label: r.nazev }]}>
       <div class="btns hero-btns" data-reveal style="--d:3">
         <AddToCart id={`revize:${r.slug}`} nazev={r.nazev} typ="revize" />
         <a href={`/revize/${k.slug}`} class="btn btn--ghost" style="color:#fff">Další zařízení <Icon name="arrow-right" size={18} /></a>
