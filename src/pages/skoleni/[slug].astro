@@ -35,7 +35,7 @@ const sousedi = s ? polozky.filter((x) => x.slug !== s.slug) : [];
   </Base>
 ) : (
   <Base title={s.nazev} description={s.perex}>
-    <PageHero title={s.nazev} lead={s.perex} icon={s.foto ? undefined : s.ikona} eyebrow={`Školení · ${k.nazev}`} foto={s.foto} crumbs={[{ href: '/skoleni', label: 'Školení' }, { href: `/skoleni/${k.slug}`, label: k.nazev }, { href: `/skoleni/${s.slug}`, label: s.nazev }]}>
+    <PageHero title={s.nazev} lead={s.perex} icon={s.foto ? undefined : s.ikona} eyebrow={`Školení · ${k.nazev}`} foto={s.foto} fpos={s.fpos} crumbs={[{ href: '/skoleni', label: 'Školení' }, { href: `/skoleni/${k.slug}`, label: k.nazev }, { href: `/skoleni/${s.slug}`, label: s.nazev }]}>
       <div class="btns hero-btns" data-reveal style="--d:3">
         <AddToCart id={`skoleni:${s.slug}`} nazev={s.nazev} typ="skoleni" />
         {s.online && <span class="tag tag--dark"><Icon name="laptop" size={14} /> Teorie i online od ledna 2027</span>}

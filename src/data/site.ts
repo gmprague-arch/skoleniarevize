@@ -35,7 +35,7 @@ export type Ikona = 'vzv' | 'plosina' | 'vysky' | 'jerab' | 'bozp' | 'pozar' | '
 export interface Kategorie { slug: string; ikona: Ikona; nazev: string; kratce: string; perex: string; foto?: string; jednotka: string }
 
 export interface Skoleni {
-  slug: string; kat: 'obsluha-techniky' | 'bezpecnost-prace'; foto?: string; ikona: Ikona; nazev: string; kratce: string; perex: string;
+  slug: string; kat: 'obsluha-techniky' | 'bezpecnost-prace'; foto?: string; fpos?: string; ikona: Ikona; nazev: string; kratce: string; perex: string;
   proKoho: string[]; obsah: string[]; prubeh: string[];
   forma: string; doklad: string; periodicita: string; predpisy: string[]; online: boolean;
 }
@@ -53,7 +53,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['Zákoník práce č. 262/2006 Sb., § 103', 'NV č. 378/2001 Sb.', 'ČSN 26 8805'], online: true,
   },
   {
-    slug: 'obsluha-pracovnich-plosin', kat: 'obsluha-techniky', foto: 'skoleni-obsluhy-pracovnich-plosin', ikona: 'plosina', nazev: 'Obsluha pracovních plošin',
+    slug: 'obsluha-pracovnich-plosin', fpos: '--fy:10%', kat: 'obsluha-techniky', foto: 'skoleni-obsluhy-pracovnich-plosin', ikona: 'plosina', nazev: 'Obsluha pracovních plošin',
     kratce: 'Praktické zaškolení obsluhy nůžkových, kloubových a teleskopických plošin.',
     perex: 'Plošiny revidujeme každý den, takže víme, kde obsluha nejčastěji chybuje. Na školení se naučí plošinu zkontrolovat, bezpečně ustavit a v krizi i nouzově spustit.',
     proKoho: ['Nová obsluha pojízdných zdvihacích pracovních plošin', 'Stávající obsluha na opakovacím školení', 'Stavebnictví, údržba, energetika, půjčovny techniky'],
@@ -75,7 +75,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['NV č. 193/2022 Sb.', 'NV č. 378/2001 Sb.', 'Návod výrobce jeřábu'], online: false,
   },
   {
-    slug: 'obsluha-stavebnich-vytahu', foto: 'skoleni-obsluha-stavebnich-vytahu', kat: 'obsluha-techniky', ikona: 'vytah', nazev: 'Obsluha stavebních výtahů',
+    slug: 'obsluha-stavebnich-vytahu', fpos: '--fy:-20%;--fs:1.3', foto: 'skoleni-obsluha-stavebnich-vytahu', kat: 'obsluha-techniky', ikona: 'vytah', nazev: 'Obsluha stavebních výtahů',
     kratce: 'Zaškolení obsluhy stavebních výtahů pro osoby a náklad přímo na stavbě.',
     perex: 'Obsluhu stavebního výtahu zaškolíme na stavbě, kde výtah právě stojí. Kontrola před směnou, nakládání, nouzové situace.',
     proKoho: ['Obsluha stavebních výtahů', 'Stavbyvedoucí a mistři', 'Montážní firmy'],
@@ -97,7 +97,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['NV č. 193/2022 Sb.', 'ČSN EN 528', 'Návod výrobce'], online: false,
   },
   {
-    slug: 'prace-ve-vyskach', kat: 'bezpecnost-prace', foto: 'skoleni-prace-ve-vyskach', ikona: 'vysky', nazev: 'Práce ve výškách',
+    slug: 'prace-ve-vyskach', fpos: '--fx:10%;--fy:10%', kat: 'bezpecnost-prace', foto: 'skoleni-prace-ve-vyskach', ikona: 'vysky', nazev: 'Práce ve výškách',
     kratce: 'Bezpečná práce ve výškách a nad volnou hloubkou, kotvení a osobní zajištění.',
     perex: 'Pro všechny, kdo pracují na střechách, lešeních, konstrukcích nebo z plošin. Školení stavíme na rizicích vašeho konkrétního pracoviště.',
     proKoho: ['Montéři, údržbáři, pokrývači, stavebníci', 'Obsluha plošin a lešení', 'Vedoucí pracovníci, kteří práci ve výšce organizují'],
@@ -108,7 +108,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['NV č. 362/2005 Sb.', 'Zákoník práce č. 262/2006 Sb., § 103'], online: true,
   },
   {
-    slug: 'jerabnici-a-vazaci', foto: 'skoleni-jerabniku-a-vazacu', kat: 'obsluha-techniky', ikona: 'jerab', nazev: 'Jeřábníci a vazači břemen',
+    slug: 'jerabnici-a-vazaci', fpos: '--fy:8%', foto: 'skoleni-jerabniku-a-vazacu', kat: 'obsluha-techniky', ikona: 'jerab', nazev: 'Jeřábníci a vazači břemen',
     kratce: 'Teorie i praxe podle typu jeřábu, vázacích prostředků a vašeho pracoviště.',
     perex: 'Školíme nové i stávající jeřábníky a vazače. Praxi děláme na jeřábu a s vázacími prostředky, které u vás opravdu používáte.',
     proKoho: ['Noví jeřábníci a vazači břemen', 'Stávající obsluha na opakovacím školení', 'Výroba, sklady a stavby s jeřáby a kladkostroji'],
@@ -119,7 +119,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['NV č. 193/2022 Sb.', 'ČSN ISO 12480‑1', 'NV č. 378/2001 Sb.'], online: false,
   },
   {
-    slug: 'bozp', foto: 'skoleni-bozp', kat: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Školení BOZP',
+    slug: 'bozp', fpos: '--fx:30%', foto: 'skoleni-bozp', kat: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Školení BOZP',
     kratce: 'Vstupní a periodické školení bezpečnosti práce na míru vašim pozicím.',
     perex: 'Žádné uspávání předpisy. Školení BOZP přizpůsobíme pracovním pozicím a rizikům vašeho provozu, od kanceláře po výrobu a sklad.',
     proKoho: ['Noví zaměstnanci při nástupu', 'Stávající zaměstnanci v pravidelných intervalech', 'Vedoucí pracovníci'],
@@ -130,7 +130,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['Zákoník práce č. 262/2006 Sb., § 103 odst. 2', 'Zákon č. 309/2006 Sb.'], online: true,
   },
   {
-    slug: 'ridici-referenti', foto: 'skoleni-ridici-referenti', kat: 'bezpecnost-prace', ikona: 'auto', nazev: 'Řidiči referentských vozidel',
+    slug: 'ridici-referenti', fpos: '--fx:10%', foto: 'skoleni-ridici-referenti', kat: 'bezpecnost-prace', ikona: 'auto', nazev: 'Řidiči referentských vozidel',
     kratce: 'Pro zaměstnance, kteří řídí služební nebo vlastní auto při práci.',
     perex: 'Školení pro všechny, kdo za volantem plní pracovní úkoly. Povinnost vyplývá ze zákoníku práce a pojišťovny se na ni při nehodě ptají.',
     proKoho: ['Zaměstnanci se služebními vozidly', 'Zaměstnanci, kteří na pracovní cesty jezdí vlastním autem', 'Firmy s vozovým parkem'],
@@ -141,7 +141,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['Zákoník práce č. 262/2006 Sb., § 103', 'Zákon č. 361/2000 Sb. o silničním provozu'], online: true,
   },
   {
-    slug: 'prvni-pomoc', foto: 'skoleni-prvni-pomoc', kat: 'bezpecnost-prace', ikona: 'bozp', nazev: 'První pomoc na pracovišti',
+    slug: 'prvni-pomoc', fpos: '--fx:-10%;--fy:10%;--fs:1.2', foto: 'skoleni-prvni-pomoc', kat: 'bezpecnost-prace', ikona: 'bozp', nazev: 'První pomoc na pracovišti',
     kratce: 'Praktický kurz první pomoci pro zaměstnance přímo u vás ve firmě.',
     perex: 'Krátký praktický kurz, po kterém vaši lidé vědí, co dělat při úrazu na pracovišti. Hodně praxe, málo teorie.',
     proKoho: ['Všichni zaměstnanci', 'Vedoucí směn a mistři', 'Provozy s vyšším rizikem úrazu'],
@@ -152,7 +152,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['Zákoník práce č. 262/2006 Sb., § 102 a 103'], online: false,
   },
   {
-    slug: 'motorove-pily', foto: 'skoleni-motorove-pily', kat: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Motorové pily a křovinořezy',
+    slug: 'motorove-pily', fpos: '--fit:contain;--ox:100%', foto: 'skoleni-motorove-pily', kat: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Motorové pily a křovinořezy',
     kratce: 'Školení obsluhy motorových pil a křovinořezů pro údržbu a stavby.',
     perex: 'Pro údržbáře, zahradníky a stavebníky, kteří pracují s motorovou pilou nebo křovinořezem. Bezpečná obsluha, údržba a ochranné pomůcky.',
     proKoho: ['Údržba areálů a zeleně', 'Stavební a montážní firmy', 'Obce a technické služby'],

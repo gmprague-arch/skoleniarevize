@@ -262,3 +262,8 @@ select.input { background-color: rgba(8,14,28,.7); }
 @media (max-width: 999px) {
   .hfoto { opacity: .38; -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.6) 18%, #000 40%, #000 60%, rgba(0,0,0,.4) 82%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.6) 18%, #000 40%, #000 60%, rgba(0,0,0,.4) 82%, transparent 100%); }
 }
+
+/* Posun a zvětšení fotky v záhlaví po stránkách (--fx, --fy, --fs) */
+@media (min-width: 1000px) {
+  .hfoto img { transform-origin: 50% 0; transform: translate(var(--fx, 0%), var(--fy, 0%)) scale(var(--fs, 1)); object-fit: var(--fit, cover); object-position: var(--ox, 60%) 50%; }
+}
