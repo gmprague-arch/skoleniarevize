@@ -108,7 +108,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['NV č. 362/2005 Sb.', 'Zákoník práce č. 262/2006 Sb., § 103'], online: true,
   },
   {
-    slug: 'jerabnici-a-vazaci', fpos: '--fit:contain;--ox:100%;--fy:4%', foto: 'skoleni-jerabniku-a-vazacu', kat: 'obsluha-techniky', ikona: 'jerab', nazev: 'Jeřábníci a vazači břemen',
+    slug: 'jerabnici-a-vazaci', foto: 'skoleni-jerabniku-a-vazacu', kat: 'obsluha-techniky', ikona: 'jerab', nazev: 'Jeřábníci a vazači břemen',
     kratce: 'Teorie i praxe podle typu jeřábu, vázacích prostředků a vašeho pracoviště.',
     perex: 'Školíme nové i stávající jeřábníky a vazače. Praxi děláme na jeřábu a s vázacími prostředky, které u vás opravdu používáte.',
     proKoho: ['Noví jeřábníci a vazači břemen', 'Stávající obsluha na opakovacím školení', 'Výroba, sklady a stavby s jeřáby a kladkostroji'],
@@ -152,7 +152,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['Zákoník práce č. 262/2006 Sb., § 102 a 103'], online: false,
   },
   {
-    slug: 'motorove-pily', fpos: '--fit:contain;--fs:.9;--fx:-25%', foto: 'skoleni-motorove-pily', kat: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Motorové pily a křovinořezy',
+    slug: 'motorove-pily', foto: 'skoleni-motorove-pily', kat: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Motorové pily a křovinořezy',
     kratce: 'Školení obsluhy motorových pil a křovinořezů pro údržbu a stavby.',
     perex: 'Pro údržbáře, zahradníky a stavebníky, kteří pracují s motorovou pilou nebo křovinořezem. Bezpečná obsluha, údržba a ochranné pomůcky.',
     proKoho: ['Údržba areálů a zeleně', 'Stavební a montážní firmy', 'Obce a technické služby'],
