@@ -118,6 +118,10 @@ const rychle = [
             <li data-reveal style={`--d:${i + 2}`}><span class="trust__ico"><Icon name={d.i} size={22} /></span><div><h3>{d.t}</h3><p>{d.p}</p></div></li>
           ))}
         </ul>
+        <div class="trust__docs">
+          <figure data-reveal style="--d:6"><img src="/img/foto/ukazka-plastovy-prukaz-960.webp" srcset="/img/foto/ukazka-plastovy-prukaz-480.webp 480w, /img/foto/ukazka-plastovy-prukaz-960.webp 960w" sizes="(max-width: 900px) 90vw, 420px" alt="Ukázka plastového průkazu po školení" loading="lazy" decoding="async" width="960" height="720" /><figcaption><b>Plastový průkaz</b> po každém školení obsluhy</figcaption></figure>
+          <figure data-reveal style="--d:7"><img src="/img/foto/ukazka-revizni-protokol-960.webp" srcset="/img/foto/ukazka-revizni-protokol-480.webp 480w, /img/foto/ukazka-revizni-protokol-960.webp 960w" sizes="(max-width: 900px) 90vw, 420px" alt="Ukázka revizní zprávy" loading="lazy" decoding="async" width="960" height="720" /><figcaption><b>Přehledná revizní zpráva</b> předaná hned na místě</figcaption></figure>
+        </div>
         <div class="trust__certs" data-reveal style="--d:6">
           {osvedceni.slice(0, 4).map((o) => <a href={`/osvedceni/${o.slug}`}><Icon name="badge-check" size={16} /><span><b>{o.typ}</b>{o.nazev}</span></a>)}
           <a href="/osvedceni" class="trust__all">Všechna osvědčení <Icon name="arrow-right" size={16} /></a>
@@ -285,4 +289,10 @@ const rychle = [
   .inspect__go { flex: none; display: inline-flex; align-items: center; gap: .4rem; color: var(--yellow); font-weight: 600; white-space: nowrap; }
   @media (max-width: 900px) { .trust { grid-template-columns: 1fr; } .trust__who { position: static; display: grid; grid-template-columns: 130px 1fr; } .trust__ph { aspect-ratio: auto; } .trust__list { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .inspect { flex-wrap: wrap; } .inspect__go { width: 100%; } .trust__who { grid-template-columns: 1fr; } .trust__ph { aspect-ratio: 4/3; } }
+  .trust__docs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 1.4rem; }
+  .trust__docs figure { margin: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--glass); }
+  .trust__docs img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; }
+  .trust__docs figcaption { padding: .7rem 1rem; font-size: .88rem; color: var(--muted); }
+  .trust__docs b { color: #fff; }
+  @media (max-width: 560px) { .trust__docs { grid-template-columns: 1fr; } }
 </style>
