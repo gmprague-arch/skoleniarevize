@@ -6,7 +6,7 @@ import { legislativa } from '../data/site';
 const skupiny = [...new Set(legislativa.map((l) => l.skupina))];
 ---
 <Base title="Legislativa a normy" description="Přehled zákonů, nařízení vlády a technických norem, podle kterých provádíme revize a školení.">
-  <PageHero title="Legislativa a normy" eyebrow="Předpisy" lead="Školím a reviduji podle aktuálních předpisů. Přehled stav k prosinci 2026, včetně nové právní úpravy vyhrazených technických zařízení z roku 2022." crumbs={[{ href: '/legislativa', label: 'Legislativa' }]} />
+  <PageHero foto="zahlavi-legislativa" title="Legislativa a normy" eyebrow="Předpisy" lead="Školím a reviduji podle aktuálních předpisů. Přehled stav k prosinci 2026, včetně nové právní úpravy vyhrazených technických zařízení z roku 2022." crumbs={[{ href: '/legislativa', label: 'Legislativa' }]} />
   <section class="section">
     <div class="container lg">
       {skupiny.map((g, gi) => (
