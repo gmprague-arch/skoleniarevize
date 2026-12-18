@@ -32,7 +32,7 @@ export const mestaSK = ['Bratislava', 'Trenčín', 'Nitra', 'Žilina', 'Trnava',
 
 export type Ikona = 'vzv' | 'plosina' | 'vysky' | 'jerab' | 'bozp' | 'pozar' | 'auto' | 'vytah' | 'zakladac' | 'elektro' | string;
 
-export interface Kategorie { slug: string; fpos?: string; ikona: Ikona; nazev: string; kratce: string; perex: string; foto?: string; jednotka: string }
+export interface Kategorie { slug: string; fpos?: string; ipos?: string; ikona: Ikona; nazev: string; kratce: string; perex: string; foto?: string; jednotka: string }
 
 export interface Skoleni {
   slug: string; kat: 'obsluha-techniky' | 'bezpecnost-prace'; foto?: string; fpos?: string; ikona: Ikona; nazev: string; kratce: string; perex: string;
@@ -171,7 +171,7 @@ export const skoleniKategorie: Kategorie[] = [
     perex: 'Školíme obsluhu přímo na technice, se kterou vaši lidé opravdu pracují. Teorie, praxe, ověření znalostí a doklad pro každého účastníka.',
   },
   {
-    slug: 'bezpecnost-prace', fpos: '--fit:contain;--fs:.85', ikona: 'bozp', nazev: 'Bezpečnost práce', foto: 'skoleni-bezpecnost-prace', jednotka: 'os.',
+    slug: 'bezpecnost-prace', fpos: '--fit:contain;--fs:.85;--fx:-20%', ipos: '100% 50%', ikona: 'bozp', nazev: 'Bezpečnost práce', foto: 'skoleni-bezpecnost-prace', jednotka: 'os.',
     kratce: 'Práce ve výškách, BOZP, řidiči referenti, první pomoc, motorové pily.',
     perex: 'Školení BOZP, práce ve výškách, řidičů referentů, první pomoci a obsluhy motorových pil na míru vašemu provozu. Klidně všechno při jedné návštěvě.',
   },
