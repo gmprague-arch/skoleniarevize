@@ -496,8 +496,8 @@ export const fotky = [
 export interface Clen { jmeno: string; role: string; oblast: 'vedeni' | 'revize' | 'skoleni' | 'podpora'; popis: string; tel?: boolean; doplnit?: boolean; foto?: string }
 export const tym: Clen[] = [
   { jmeno: 'Robert Kubíček', role: 'Jednatel, revizní technik a školitel', oblast: 'skoleni', popis: 'V oboru od roku 2008. Revize zdvihacích a elektrických zařízení, školení obsluhy techniky a BOZP.', tel: true, foto: 'robert-kubicek-docasne' },
-  { jmeno: 'Martin', role: 'Revizní technik', oblast: 'revize', popis: 'Revize a zkoušky plošin, jeřábů a stavebních výtahů po celé ČR a SR.' },
-  { jmeno: 'Kuba', role: 'Revizní technik', oblast: 'revize', popis: 'Revize a zkoušky zdvihacích zařízení a elektro v terénu.' },
-  { jmeno: 'Lenka', role: 'Účetní', oblast: 'podpora', popis: 'Nabídky, faktury a termíny. Ozve se vám po odeslání poptávky.' },
+  { jmeno: 'Martin', role: 'Revizní technik', oblast: 'revize', foto: 'martin-docasne', popis: 'Revize a zkoušky plošin, jeřábů a stavebních výtahů po celé ČR a SR.' },
+  { jmeno: 'Kuba', role: 'Revizní technik', oblast: 'revize', foto: 'kuba-docasne', popis: 'Revize a zkoušky zdvihacích zařízení a elektro v terénu.' },
+  { jmeno: 'Lenka', role: 'Účetní', oblast: 'podpora', foto: 'lenka-docasne', popis: 'Nabídky, faktury a termíny. Ozve se vám po odeslání poptávky.' },
 ];
 export const clenPro = (oblast: Clen['oblast']) => tym.find((c) => c.oblast === oblast)!;
