@@ -76,7 +76,7 @@ const N = otazky.length;
           {q.typ === 'fields' && (
             <div class="dq-fields">{q.pole!.map((p) => <label class="field"><span>{p}</span><input class="input" data-field={p} placeholder="Stačí odhad nebo pár slov" /></label>)}</div>
           )}
-          {q.jine && <label class="field dq-jine"><span>{q.jineL ?? 'Jinak, napíšu sám'}</span><input class="input" data-jine placeholder="Nepovinné" /></label>}
+          {(q.jine || q.typ === 'one' || q.typ === 'many') && <label class="field dq-jine"><span>{q.jineL ?? 'Nic z toho nesedí? Napište, jak to chcete'}</span><input class="input" data-jine placeholder="Napište vlastními slovy" /></label>}
           <button type="button" class="dq-nevim" data-nevim aria-pressed="false"><Icon name="circle-help" size={18} /> Nevím, doplním později</button>
           <div class="dq-nav">
             <button type="button" class="dq-back" data-back><Icon name="arrow-left" size={18} /> Zpět</button>
