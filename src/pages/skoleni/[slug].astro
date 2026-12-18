@@ -20,7 +20,7 @@ const sousedi = s ? polozky.filter((x) => x.slug !== s.slug) : [];
 ---
 {kat ? (
   <Base title={`Školení: ${k.nazev}`} description={k.perex}>
-    <PageHero title={k.nazev} lead={k.perex} eyebrow="Školení" foto={k.foto} crumbs={[{ href: '/skoleni', label: 'Školení' }, { href: `/skoleni/${k.slug}`, label: k.nazev }]}>
+    <PageHero title={k.nazev} lead={k.perex} eyebrow="Školení" foto={k.foto} fpos={k.fpos} crumbs={[{ href: '/skoleni', label: 'Školení' }, { href: `/skoleni/${k.slug}`, label: k.nazev }]}>
       <div class="btns hero-btns" data-reveal style="--d:3"><a href="#nabidka" class="btn btn--yellow">Vybrat školení <Icon name="arrow-down" size={18} /></a></div>
     </PageHero>
     <section class="section" id="nabidka">

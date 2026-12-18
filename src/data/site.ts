@@ -32,7 +32,7 @@ export const mestaSK = ['Bratislava', 'Trenčín', 'Nitra', 'Žilina', 'Trnava',
 
 export type Ikona = 'vzv' | 'plosina' | 'vysky' | 'jerab' | 'bozp' | 'pozar' | 'auto' | 'vytah' | 'zakladac' | 'elektro' | string;
 
-export interface Kategorie { slug: string; ikona: Ikona; nazev: string; kratce: string; perex: string; foto?: string; jednotka: string }
+export interface Kategorie { slug: string; fpos?: string; ikona: Ikona; nazev: string; kratce: string; perex: string; foto?: string; jednotka: string }
 
 export interface Skoleni {
   slug: string; kat: 'obsluha-techniky' | 'bezpecnost-prace'; foto?: string; fpos?: string; ikona: Ikona; nazev: string; kratce: string; perex: string;
@@ -75,7 +75,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['NV č. 193/2022 Sb.', 'NV č. 378/2001 Sb.', 'Návod výrobce jeřábu'], online: false,
   },
   {
-    slug: 'obsluha-stavebnich-vytahu', fpos: '--fx:-15%;--fy:-15%;--fs:1.3', foto: 'skoleni-obsluha-stavebnich-vytahu', kat: 'obsluha-techniky', ikona: 'vytah', nazev: 'Obsluha stavebních výtahů',
+    slug: 'obsluha-stavebnich-vytahu', fpos: '--fx:-15%;--fy:-30%;--fs:1.4', foto: 'skoleni-obsluha-stavebnich-vytahu', kat: 'obsluha-techniky', ikona: 'vytah', nazev: 'Obsluha stavebních výtahů',
     kratce: 'Zaškolení obsluhy stavebních výtahů pro osoby a náklad přímo na stavbě.',
     perex: 'Obsluhu stavebního výtahu zaškolíme na stavbě, kde výtah právě stojí. Kontrola před směnou, nakládání, nouzové situace.',
     proKoho: ['Obsluha stavebních výtahů', 'Stavbyvedoucí a mistři', 'Montážní firmy'],
@@ -86,7 +86,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['NV č. 193/2022 Sb.', 'NV č. 378/2001 Sb.', 'Návod výrobce'], online: false,
   },
   {
-    slug: 'obsluha-zakladacu', foto: 'skoleni-obsluha-zakladacu', kat: 'obsluha-techniky', ikona: 'zakladac', nazev: 'Obsluha regálových zakladačů',
+    slug: 'obsluha-zakladacu', fpos: '--fit:contain;--fx:-15%', foto: 'skoleni-obsluha-zakladacu', kat: 'obsluha-techniky', ikona: 'zakladac', nazev: 'Obsluha regálových zakladačů',
     kratce: 'Zaškolení obsluhy zakladačů ve výškových skladech. Rozsah upřesníme.',
     perex: 'Školení obsluhy regálových zakladačů připravíme podle typu stroje a provozu skladu. Rozsah a doklad upřesníme v nabídce.',
     proKoho: ['Obsluha zakladačů s kabinou', 'Skladníci ve výškových skladech', 'Vedoucí skladu'],
@@ -152,7 +152,7 @@ export const skoleni: Skoleni[] = [
     predpisy: ['Zákoník práce č. 262/2006 Sb., § 102 a 103'], online: false,
   },
   {
-    slug: 'motorove-pily', fpos: '--fit:contain;--ox:100%;--fs:.9;--org:100% 50%;--fx:-10%', foto: 'skoleni-motorove-pily', kat: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Motorové pily a křovinořezy',
+    slug: 'motorove-pily', fpos: '--fit:contain;--fs:.9;--fx:-25%', foto: 'skoleni-motorove-pily', kat: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Motorové pily a křovinořezy',
     kratce: 'Školení obsluhy motorových pil a křovinořezů pro údržbu a stavby.',
     perex: 'Pro údržbáře, zahradníky a stavebníky, kteří pracují s motorovou pilou nebo křovinořezem. Bezpečná obsluha, údržba a ochranné pomůcky.',
     proKoho: ['Údržba areálů a zeleně', 'Stavební a montážní firmy', 'Obce a technické služby'],
@@ -166,12 +166,12 @@ export const skoleni: Skoleni[] = [
 
 export const skoleniKategorie: Kategorie[] = [
   {
-    slug: 'obsluha-techniky', ikona: 'vzv', nazev: 'Obsluha techniky', foto: 'skoleni-obsluha-techniky', jednotka: 'os.',
+    slug: 'obsluha-techniky', fpos: '--fx:20%', ikona: 'vzv', nazev: 'Obsluha techniky', foto: 'skoleni-obsluha-techniky', jednotka: 'os.',
     kratce: 'Plošiny, VZV, jeřáby a vazači, hydraulické ruky, stavební výtahy, zakladače.',
     perex: 'Školíme obsluhu přímo na technice, se kterou vaši lidé opravdu pracují. Teorie, praxe, ověření znalostí a doklad pro každého účastníka.',
   },
   {
-    slug: 'bezpecnost-prace', ikona: 'bozp', nazev: 'Bezpečnost práce', foto: 'skoleni-bezpecnost-prace', jednotka: 'os.',
+    slug: 'bezpecnost-prace', fpos: '--fit:contain;--fs:.85', ikona: 'bozp', nazev: 'Bezpečnost práce', foto: 'skoleni-bezpecnost-prace', jednotka: 'os.',
     kratce: 'Práce ve výškách, BOZP, řidiči referenti, první pomoc, motorové pily.',
     perex: 'Školení BOZP, práce ve výškách, řidičů referentů, první pomoci a obsluhy motorových pil na míru vašemu provozu. Klidně všechno při jedné návštěvě.',
   },
