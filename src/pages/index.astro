@@ -3,7 +3,14 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import QuickContact from '../components/QuickContact.astro';
 import Tile from '../components/Tile.astro';
-import { firma, cisla, faq, fotky, osvedceni, revize, skoleni } from '../data/site';
+import { firma, cisla, faq, fotky, osvedceni, revize, skoleni, tym } from '../data/site';
+const robert = tym[0];
+const duvody = [
+  { i: 'shield-check', t: 'Státní oprávnění TIČR i TI SR', p: 'Revizní zprávy podepisuje technik s platným osvědčením. Všechna osvědčení si můžete prohlédnout.' },
+  { i: 'layers', t: 'Zdvihací i elektro část najednou', p: 'Díky oprávnění na obojí zrevidujeme celý stroj při jedné návštěvě.' },
+  { i: 'receipt', t: 'Faktura až po provedení práce', p: 'Nic neplatíte předem. Nabídka i konzultace jsou zdarma.' },
+  { i: 'bell-ring', t: 'Další termín pohlídáme', p: 'Před koncem platnosti revize nebo školení se vám ozveme sami.' },
+];
 const kroky = [
   { ikona: 'mouse-pointer-click', t: 'Vyberte službu', p: 'Projděte revize a školení jako katalog. U každé položky zadáte počet strojů nebo lidí.' },
   { ikona: 'clipboard-list', t: 'Přidejte do poptávky', p: 'Všechno se sbírá do jedné poptávky. Revize i školení můžete spojit do jedné návštěvy.' },
@@ -88,6 +95,41 @@ const rychle = [
           </li>
         ))}
       </ol>
+    </div>
+  </section>
+
+
+  <section class="section trust-sec">
+    <div class="container trust">
+      <aside class="trust__who" data-reveal>
+        <div class="trust__ph">{robert.foto && <img src={`/img/foto/${robert.foto}-960.webp`} alt={robert.jmeno} loading="lazy" decoding="async" />}</div>
+        <div class="trust__who-txt">
+          <p class="trust__role">{robert.role}</p>
+          <h3>{robert.jmeno}</h3>
+          <p>V oboru od roku 2008. Jednáte přímo s člověkem, který revizi nebo školení dělá.</p>
+          <a href={firma.telefonHref} class="btn btn--yellow"><Icon name="phone" size={18} /> {firma.telefon}</a>
+        </div>
+      </aside>
+      <div class="trust__main">
+        <p class="eyebrow" data-reveal>Proč my</p>
+        <h2 data-reveal style="--d:1">Revize s podpisem, <span class="grad">za kterým si stojíme.</span></h2>
+        <ul class="trust__list">
+          {duvody.map((d, i) => (
+            <li data-reveal style={`--d:${i + 2}`}><span class="trust__ico"><Icon name={d.i} size={22} /></span><div><h3>{d.t}</h3><p>{d.p}</p></div></li>
+          ))}
+        </ul>
+        <div class="trust__certs" data-reveal style="--d:6">
+          {osvedceni.slice(0, 4).map((o) => <a href={`/osvedceni/${o.slug}`}><Icon name="badge-check" size={16} /><span><b>{o.typ}</b>{o.nazev}</span></a>)}
+          <a href="/osvedceni" class="trust__all">Všechna osvědčení <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <a href="/revize/pomoc-pred-kontrolou" class="inspect" data-reveal>
+        <span class="inspect__ico"><Icon name="clipboard-check" size={26} /></span>
+        <span class="inspect__txt"><b>Čeká vás kontrola z inspekce práce?</b> Projdeme s vámi revize, školení a dokumentaci dřív, než přijde kontrola.</span>
+        <span class="inspect__go">Jak pomůžeme <Icon name="arrow-right" size={18} /></span>
+      </a>
     </div>
   </section>
 
@@ -214,4 +256,33 @@ const rychle = [
   .faq-plus::after { rotate: 90deg; }
   .faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--blue); }
   .faq-item[open] .faq-plus::before, .faq-item[open] .faq-plus::after { background: var(--glass); }
+
+  .trust { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: clamp(24px, 3.5vw, 56px); align-items: start; }
+  .trust__who { background: var(--glass); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; position: sticky; top: 110px; }
+  .trust__ph { aspect-ratio: 4/3.4; background: radial-gradient(90% 80% at 50% 0%, #1d3a66, #0d1a33); }
+  .trust__ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+  .trust__who-txt { padding: 1.1rem 1.3rem 1.4rem; }
+  .trust__who-txt h3 { font-size: 1.3rem; margin: .1rem 0 .4rem; }
+  .trust__who-txt p { color: var(--muted); font-size: .93rem; margin: 0 0 1rem; }
+  .trust__role { color: var(--yellow) !important; font-size: .78rem !important; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; margin: 0 !important; }
+  .trust__main h2 { margin-bottom: 1.2rem; }
+  .trust__list { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .trust__list li { display: flex; gap: .9rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 18px; background: var(--glass); }
+  .trust__list h3 { font-size: 1.02rem; margin: 0 0 .25rem; }
+  .trust__list p { color: var(--muted); font-size: .9rem; margin: 0; }
+  .trust__ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(58,162,255,.14); color: #6cb8ff; }
+  .trust__certs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .trust__certs a { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .8rem; border-radius: 12px; border: 1px solid var(--line); font-size: .82rem; color: inherit; text-decoration: none; transition: border-color .3s; }
+  .trust__certs a:hover { border-color: var(--yellow); }
+  .trust__certs svg { color: var(--yellow); flex: none; }
+  .trust__certs b { display: block; font-size: .72rem; color: var(--muted); font-weight: 600; }
+  .trust__all { color: var(--yellow) !important; font-weight: 600; }
+  .inspect { margin-top: clamp(20px, 2.5vw, 32px); display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.4rem; border-radius: 20px; background: linear-gradient(100deg, rgba(255,204,0,.14), rgba(58,162,255,.08)); border: 1px solid rgba(255,204,0,.35); color: inherit; text-decoration: none; transition: transform .3s var(--ease), border-color .3s; }
+  .inspect:hover { transform: translateY(-2px); border-color: var(--yellow); }
+  .inspect__ico { flex: none; width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; background: var(--yellow); color: #0b1424; }
+  .inspect__txt { flex: 1; color: var(--muted); }
+  .inspect__txt b { color: #fff; display: block; font-size: 1.08rem; }
+  .inspect__go { flex: none; display: inline-flex; align-items: center; gap: .4rem; color: var(--yellow); font-weight: 600; white-space: nowrap; }
+  @media (max-width: 900px) { .trust { grid-template-columns: 1fr; } .trust__who { position: static; display: grid; grid-template-columns: 130px 1fr; } .trust__ph { aspect-ratio: auto; } .trust__list { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .inspect { flex-wrap: wrap; } .inspect__go { width: 100%; } .trust__who { grid-template-columns: 1fr; } .trust__ph { aspect-ratio: 4/3; } }
 </style>
