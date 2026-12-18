@@ -1,0 +1,280 @@
+---
+// Neveřejný dotazník pro Roberta Kubíčka. Jedna otázka po druhé, vždy jde odpovědět „Nevím“ nebo přeskočit.
+// Stránka není v menu ani v odkazech, má noindex. Odpovědi chodí přes Web3Forms.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { firma } from '../data/site';
+
+const WEB3FORMS_KEY = 'a6655ebc-4e0a-4e82-a96c-0a6bb2c7967d';
+const MAIL_TO = 'gmprague@gmail.com';
+
+type Q = { id: string; sekce: string; t: string; proc: string; typ: 'one' | 'many' | 'text' | 'fields'; moznosti?: string[]; pole?: string[]; ph?: string; jine?: boolean };
+const otazky: Q[] = [
+  // Poptávky a kontakty
+  { id: 'vyrizuje', sekce: 'Poptávky a kontakty', t: 'Kdo bude vyřizovat poptávky z webu?', proc: 'Podle toho napíšeme, kdo se zákazníkovi ozve.', typ: 'one', moznosti: ['Jen já', 'Lenka', 'Střídáme se podle toho, kdo má čas'], jine: true },
+  { id: 'nabidka', sekce: 'Poptávky a kontakty', t: 'Na webu slibujeme nabídku do druhého pracovního dne. Stihnete to?', proc: 'Rychlost odpovědi je pro zákazníky hodně důležitá. Ale slibovat chceme jen to, co platí.', typ: 'one', moznosti: ['Ano, to stihneme', 'Raději do 3 pracovních dnů', 'Raději bez lhůty'] },
+  { id: 'zdarma', sekce: 'Poptávky a kontakty', t: 'Můžeme napsat, že nabídka a první rada po telefonu jsou zdarma?', proc: 'Lidé pak snáz zavolají nebo pošlou poptávku.', typ: 'one', moznosti: ['Ano', 'Ne'] },
+  { id: 'fakturace-veta', sekce: 'Poptávky a kontakty', t: 'Na webu píšeme: „Fakturujeme vždy po provedení práce.“ Platí to?', proc: 'Je to v Častých dotazech a v poptávce.', typ: 'one', moznosti: ['Ano, platí', 'Chci to napsat jinak'], jine: true },
+  // Tým na webu
+  { id: 'jmena', sekce: 'Tým na webu', t: 'Jak uvádět Martina, Kubu a Lenku?', proc: 'Celá jména budí víc důvěry, ale je to na vás a na nich.', typ: 'one', moznosti: ['Celé jméno i příjmení', 'Jen křestní jméno', 'Raději je neuvádět'] },
+  { id: 'karta', sekce: 'Tým na webu', t: 'Co ukázat u každého člověka z týmu?', proc: 'Navrhujeme jen jméno, krátkou roli a fotku. Klikněte na vše, co chcete.', typ: 'many', moznosti: ['Jméno', 'Krátká role', 'Fotka', 'Telefon', 'E‑mail', 'Pár vět o práci'] },
+  { id: 'email-tym', sekce: 'Tým na webu', t: 'Stačí na webu jeden společný e‑mail info@ pro všechny?', proc: 'Jeden e‑mail je jednodušší, nic se neztratí.', typ: 'one', moznosti: ['Ano, jeden společný', 'Každý chce svůj'], jine: true },
+  { id: 'tel-tym', sekce: 'Tým na webu', t: 'Jaké telefony dát na web?', proc: 'Teď je všude jen váš telefon.', typ: 'one', moznosti: ['Jen můj', 'I telefony kolegů'], jine: true },
+  { id: 'veta', sekce: 'Tým na webu', t: 'Jedna věta od vás pod vaši fotku na úvodní stránce.', proc: 'Vlastní slova majitele působí víc než jakýkoli reklamní text. Klidně obyčejně, jak to říkáte zákazníkům.', typ: 'text', ph: 'Např. Revizi udělám pořádně a vysvětlím, co je potřeba.' },
+  // Důvěra
+  { id: 'pojisteni', sekce: 'Na co se zákazníci ptají', t: 'Máte pojištění odpovědnosti za škodu?', proc: 'Firmy to často chtějí vidět. Stačí napsat, jestli ano a do jaké výše.', typ: 'one', moznosti: ['Ano', 'Ne', 'Nechci to na webu uvádět'], jine: true },
+  { id: 'obory', sekce: 'Na co se zákazníci ptají', t: 'Pro jaké obory pracujete nejčastěji?', proc: 'Bez jmen firem. Jen ukážeme, že obor znáte. Klikněte na všechny, které platí.', typ: 'many', moznosti: ['Stavebnictví', 'Sklady a logistika', 'Energetika', 'Výroba a průmysl', 'Obce a města', 'Půjčovny techniky', 'Doprava'], jine: true },
+  { id: 'neprosel', sekce: 'Na co se zákazníci ptají', t: 'Co když stroj revizí neprojde?', proc: 'Na tohle se zákazníci bojí zeptat. Odpověď dáme do Častých dotazů.', typ: 'one', moznosti: ['Řeknu, co opravit, a po opravě přijedu znovu', 'Doporučím servis', 'Opravy taky zajistíme'], jine: true },
+  { id: 'google', sekce: 'Na co se zákazníci ptají', t: 'Máte firemní profil na Google Mapách?', proc: 'Hodnocení na Googlu je mimo web, a přitom lidem hodně pomáhá se rozhodnout.', typ: 'one', moznosti: ['Ano, mám', 'Nemám, založte ho', 'Nechci'] },
+  { id: 'svaz', sekce: 'Na co se zákazníci ptají', t: 'Jste členem nějakého svazu, komory nebo sdružení techniků?', proc: 'Pokud ano, dáme na web logo nebo zmínku.', typ: 'text', ph: 'Např. žádné, nebo název' },
+  // E-learning
+  { id: 'el-web', sekce: 'E‑learning', t: 'Jak ukázat e‑learning, dokud není spuštěný?', proc: 'Teď je na webu tlačítko a přihlášení, které zatím nefunguje.', typ: 'one', moznosti: ['Nechat tlačítko s přihlášením', 'Přidat větu „spouštíme v …“', 'Do spuštění úplně skrýt'], jine: true },
+  { id: 'jine', sekce: 'Na závěr', t: 'Chcete nám ještě něco říct?', proc: 'Cokoli k webu. Nebo nic, to je taky v pořádku.', typ: 'text', ph: '' },
+];
+const N = otazky.length;
+---
+<Base title="Pár posledních otázek k webu" description="Neveřejný dotazník k novému webu.">
+  <section class="section section--paper dq-sec">
+    <div class="container dq" data-dq data-key={WEB3FORMS_KEY} data-mail={MAIL_TO}>
+      <div class="dq-top" data-top hidden>
+        <div class="dq-bar"><span data-bar></span></div>
+        <p class="dq-count"><span data-sekce></span><span>Otázka <b data-num>1</b> z {N}</span></p>
+      </div>
+
+      <!-- Úvod -->
+      <div class="dq-card dq-intro" data-screen="intro">
+        <span class="dq-hi" aria-hidden="true">👋</span>
+        <h1>Dobrý den, Roberte</h1>
+        <p class="dq-lead">Web je skoro hotový. Máme ještě pár posledních otázek, hlavně ke kontaktům a týmu. Pomůžou nám, aby na webu bylo všechno přesně podle vás.</p>
+        <ul class="dq-points">
+          <li><Icon name="message-circle" size={20} /> Vždy jen jedna otázka a pár možností.</li>
+          <li><Icon name="circle-help" size={20} /> Když nevíte, klikněte na „Nevím, doplním později“. To je úplně v pořádku.</li>
+          <li><Icon name="skip-forward" size={20} /> Každou otázku můžete přeskočit.</li>
+          <li><Icon name="save" size={20} /> Vše se samo ukládá. Můžete přestat a vrátit se později.</li>
+        </ul>
+        <p class="dq-time"><Icon name="clock" size={16} /> Zabere to asi 5 minut.</p>
+        <div class="dq-actions">
+          <button type="button" class="btn btn--yellow" data-start>Začít <Icon name="arrow-right" size={18} /></button>
+          <button type="button" class="btn btn--ghost" data-continue hidden>Pokračovat, kde jsem skončil <Icon name="arrow-right" size={18} /></button>
+        </div>
+      </div>
+
+      <!-- Otázky -->
+      {otazky.map((q, i) => (
+        <div class="dq-card dq-q" data-screen={String(i)} data-q={q.id} data-typ={q.typ} hidden>
+          <p class="dq-sekce">{q.sekce}</p>
+          <h2>{q.t}</h2>
+          <p class="dq-proc"><Icon name="info" size={16} /> {q.proc}</p>
+          {(q.typ === 'one' || q.typ === 'many') && (
+            <div class:list={['dq-opts', 'dq-opts--many']}>
+              {q.moznosti!.map((m) => <button type="button" class="dq-opt" data-opt={m} aria-pressed="false"><span class="dq-opt__box"><Icon name="check" size={14} stroke={3} /></span>{m}</button>)}
+            </div>
+          )}
+          {(q.typ === 'many' || q.typ === 'one') && <p class="dq-hint">Můžete vybrat i víc možností najednou.</p>}
+          {q.typ === 'text' && <textarea class="input dq-text" rows="4" placeholder={q.ph} data-text></textarea>}
+          {q.typ === 'fields' && (
+            <div class="dq-fields">{q.pole!.map((p) => <label class="field"><span>{p}</span><input class="input" data-field={p} placeholder="Stačí odhad nebo pár slov" /></label>)}</div>
+          )}
+          {q.jine && <label class="field dq-jine"><span>Jinak, napíšu sám</span><input class="input" data-jine placeholder="Nepovinné" /></label>}
+          <button type="button" class="dq-nevim" data-nevim aria-pressed="false"><Icon name="circle-help" size={18} /> Nevím, doplním později</button>
+          <div class="dq-nav">
+            <button type="button" class="dq-back" data-back><Icon name="arrow-left" size={18} /> Zpět</button>
+            <div class="dq-nav__r">
+              <button type="button" class="dq-skip" data-skip>Přeskočit</button>
+              <button type="button" class="btn" data-next>{i === N - 1 ? 'Hotovo' : 'Další'} <Icon name="arrow-right" size={18} /></button>
+            </div>
+          </div>
+        </div>
+      ))}
+
+      <!-- Shrnutí -->
+      <div class="dq-card" data-screen="end" hidden>
+        <span class="dq-hi" aria-hidden="true">🙌</span>
+        <h2>Děkujeme, to je všechno</h2>
+        <p class="dq-lead">Tady je přehled vašich odpovědí. Kliknutím na otázku ji můžete změnit. Pak stačí odeslat.</p>
+        <ol class="dq-sum" data-sum></ol>
+        <label class="field"><span>Telefon, kdybychom se chtěli na něco doptat (nepovinné)</span><input class="input" data-tel placeholder="+420 …" /></label>
+        <p class="dq-err" data-err hidden></p>
+        <div class="dq-actions">
+          <button type="button" class="btn btn--yellow" data-send>Odeslat odpovědi <Icon name="send" size={18} /></button>
+          <button type="button" class="dq-back" data-back><Icon name="arrow-left" size={18} /> Zpět</button>
+        </div>
+      </div>
+
+      <div class="dq-card dq-done" data-screen="done" hidden>
+        <span class="dq-done__ico"><Icon name="check" size={40} stroke={2.6} /></span>
+        <h2>Odesláno. Moc děkujeme!</h2>
+        <p class="dq-lead">Odpovědi máme. Co jste nevěděl nebo přeskočil, doladíme spolu v klidu po telefonu.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-dq]')!;
+  const STORE = 'dotaznik-rk-kolo2';
+  const screens = [...root.querySelectorAll<HTMLElement>('[data-screen]')];
+  const qs = screens.filter((s) => s.dataset.q);
+  const N = qs.length;
+  type A = { vyber?: string[]; text?: string; pole?: Record<string, string>; jine?: string; nevim?: boolean };
+  let ans: Record<string, A> = {};
+  let pos: string = 'intro';
+  try { const s = JSON.parse(localStorage.getItem(STORE) || '{}'); ans = s.ans || {}; pos = s.pos || 'intro'; } catch {}
+  const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ ans, pos })); } catch {} };
+
+  const show = (id: string) => {
+    pos = id; save();
+    screens.forEach((s) => (s.hidden = s.dataset.screen !== id));
+    const i = Number(id);
+    const top = root.querySelector<HTMLElement>('[data-top]')!;
+    top.hidden = isNaN(i);
+    if (!isNaN(i)) {
+      (root.querySelector('[data-num]') as HTMLElement).textContent = String(i + 1);
+      (root.querySelector('[data-bar]') as HTMLElement).style.width = `${((i + 1) / N) * 100}%`;
+      (root.querySelector('[data-sekce]') as HTMLElement).textContent = qs[i].querySelector('.dq-sekce')!.textContent!;
+    }
+    if (id === 'end') renderSum();
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  // Načíst uložené odpovědi do formuláře
+  qs.forEach((s) => {
+    const a = ans[s.dataset.q!]; if (!a) return;
+    s.querySelectorAll<HTMLElement>('[data-opt]').forEach((b) => b.setAttribute('aria-pressed', String(!!a.vyber?.includes(b.dataset.opt!))));
+    const t = s.querySelector<HTMLTextAreaElement>('[data-text]'); if (t && a.text) t.value = a.text;
+    s.querySelectorAll<HTMLInputElement>('[data-field]').forEach((f) => (f.value = a.pole?.[f.dataset.field!] || ''));
+    const j = s.querySelector<HTMLInputElement>('[data-jine]'); if (j && a.jine) j.value = a.jine;
+    s.querySelector('[data-nevim]')!.setAttribute('aria-pressed', String(!!a.nevim));
+  });
+
+  const read = (s: HTMLElement): A => {
+    const a: A = {};
+    const v = [...s.querySelectorAll<HTMLElement>('[data-opt][aria-pressed="true"]')].map((b) => b.dataset.opt!); if (v.length) a.vyber = v;
+    const t = s.querySelector<HTMLTextAreaElement>('[data-text]')?.value.trim(); if (t) a.text = t;
+    const f: Record<string, string> = {}; s.querySelectorAll<HTMLInputElement>('[data-field]').forEach((x) => { if (x.value.trim()) f[x.dataset.field!] = x.value.trim(); }); if (Object.keys(f).length) a.pole = f;
+    const j = s.querySelector<HTMLInputElement>('[data-jine]')?.value.trim(); if (j) a.jine = j;
+    if (s.querySelector('[data-nevim]')!.getAttribute('aria-pressed') === 'true') a.nevim = true;
+    return a;
+  };
+  const store = (s: HTMLElement) => { const a = read(s); if (Object.keys(a).length) ans[s.dataset.q!] = a; else delete ans[s.dataset.q!]; save(); };
+  const idx = (s: HTMLElement) => qs.indexOf(s);
+  const next = (s: HTMLElement) => show(idx(s) + 1 < N ? String(idx(s) + 1) : 'end');
+
+  qs.forEach((s) => {
+    const one = false; // Robert si přál volit víc odpovědí najednou
+    s.querySelectorAll<HTMLElement>('[data-opt]').forEach((b) => b.addEventListener('click', () => {
+      if (one) s.querySelectorAll('[data-opt]').forEach((x) => x !== b && x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      s.querySelector('[data-nevim]')!.setAttribute('aria-pressed', 'false');
+      store(s);
+      if (one && b.getAttribute('aria-pressed') === 'true' && !s.querySelector('[data-jine]')) setTimeout(() => next(s), 350);
+    }));
+    s.querySelector('[data-nevim]')!.addEventListener('click', (e) => {
+      const b = e.currentTarget as HTMLElement; const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      if (on) s.querySelectorAll('[data-opt]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      store(s); if (on) setTimeout(() => next(s), 350);
+    });
+    s.querySelectorAll('input, textarea').forEach((el) => el.addEventListener('input', () => store(s)));
+    s.querySelector('[data-next]')!.addEventListener('click', () => { store(s); next(s); });
+    s.querySelector('[data-skip]')!.addEventListener('click', () => next(s));
+    s.querySelector('[data-back]')!.addEventListener('click', () => show(idx(s) > 0 ? String(idx(s) - 1) : 'intro'));
+  });
+  root.querySelector('[data-start]')!.addEventListener('click', () => show('0'));
+  const cont = root.querySelector<HTMLElement>('[data-continue]')!;
+  if (pos !== 'intro' && pos !== 'done') { cont.hidden = false; cont.addEventListener('click', () => show(pos)); (root.querySelector('[data-start]') as HTMLElement).innerHTML = 'Začít znovu od první otázky'; }
+  root.querySelector('[data-screen="end"] [data-back]')!.addEventListener('click', () => show(String(N - 1)));
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const fmt = (a?: A) => {
+    if (!a) return '';
+    const p: string[] = [];
+    if (a.vyber) p.push(a.vyber.join(', '));
+    if (a.pole) p.push(Object.entries(a.pole).map(([k, v]) => `${k}: ${v}`).join('; '));
+    if (a.text) p.push(a.text);
+    if (a.jine) p.push(`Jinak: ${a.jine}`);
+    if (a.nevim) p.push('Nevím, doplním později');
+    return p.join(' · ');
+  };
+  const renderSum = () => {
+    root.querySelector('[data-sum]')!.innerHTML = qs.map((s, i) => {
+      const v = fmt(ans[s.dataset.q!]);
+      return `<li><button type="button" data-goto="${i}"><span class="dq-sum__q">${esc(s.querySelector('h2')!.textContent!)}</span><span class="dq-sum__a${v ? '' : ' is-empty'}">${v ? esc(v) : 'Přeskočeno'}</span></button></li>`;
+    }).join('');
+  };
+  root.querySelector('[data-sum]')!.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-goto]'); if (b) show(b.dataset.goto!); });
+
+  root.querySelector('[data-send]')!.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement; btn.disabled = true; btn.classList.add('is-loading');
+    const tel = (root.querySelector('[data-tel]') as HTMLInputElement).value.trim();
+    const body: Record<string, string> = { access_key: root.dataset.key!, subject: 'Dotazník k webu (2. část) – odpovědi od Roberta', from_name: 'Dotazník Školení a revize' };
+    if (tel) body['Telefon'] = tel;
+    qs.forEach((s, i) => { body[`${String(i + 1).padStart(2, '0')}. ${s.querySelector('h2')!.textContent}`] = fmt(ans[s.dataset.q!]) || 'Přeskočeno'; });
+    let ok = false;
+    try { const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }); ok = r.ok && (await r.json()).success; } catch {}
+    btn.disabled = false; btn.classList.remove('is-loading');
+    if (ok) { show('done'); return; }
+    const txt = Object.entries(body).filter(([k]) => !['access_key', 'subject', 'from_name'].includes(k)).map(([k, v]) => `${k}\n${v}\n`).join('\n');
+    const err = root.querySelector<HTMLElement>('[data-err]')!;
+    err.innerHTML = `Odeslání se tentokrát nepovedlo, odpovědi jsou ale uložené. Zkuste to prosím za chvíli znovu, nebo je <a href="mailto:${root.dataset.mail}?subject=${encodeURIComponent('Dotazník k webu')}&body=${encodeURIComponent(txt)}">pošlete e‑mailem</a>.`;
+    err.hidden = false;
+  });
+
+  // Úvodní obrazovka (bez přepsání uložené pozice)
+  screens.forEach((s) => (s.hidden = s.dataset.screen !== 'intro'));
+</script>
+
+<style>
+  .dq-sec { min-height: 70vh; scroll-margin-top: 100px; }
+  .dq { max-width: 760px; scroll-margin-top: 110px; }
+  .dq-top { margin-bottom: 16px; }
+  .dq-bar { height: 8px; border-radius: 99px; background: #dde5ef; overflow: hidden; }
+  .dq-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--blue), var(--blue-2)); border-radius: inherit; transition: width .5s var(--ease); }
+  .dq-count { display: flex; justify-content: space-between; margin: .6rem 0 0; font: 600 .9rem/1.2 var(--font-head); color: var(--muted); }
+  .dq-card { background: var(--glass); border: 1px solid var(--line); border-radius: 28px; padding: clamp(24px, 4vw, 48px); box-shadow: var(--shadow); animation: faqIn .45s var(--ease); }
+  .dq-card[hidden] { display: none; }
+  .dq-hi { font-size: 2.6rem; display: block; margin-bottom: .6rem; }
+  .dq-intro h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .dq-lead { font-size: 1.15rem; color: var(--muted); }
+  .dq-points { list-style: none; padding: 0; margin: 1.6rem 0; display: grid; gap: .9rem; }
+  .dq-points li { display: flex; gap: .8rem; align-items: flex-start; font-size: 1.05rem; }
+  .dq-points :global(svg) { color: var(--blue); flex: none; margin-top: .15rem; }
+  .dq-time { display: flex; gap: .45rem; align-items: center; color: var(--muted); }
+  .dq-actions { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin-top: 1.4rem; }
+  .dq-actions [hidden] { display: none; }
+  .dq-sekce { font: 700 .78rem/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: .8rem; }
+  .dq-q h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin-bottom: .5rem; }
+  .dq-proc { display: flex; gap: .5rem; align-items: flex-start; color: var(--muted); font-size: 1rem; margin-bottom: 1.6rem; }
+  .dq-proc :global(svg) { color: var(--blue); flex: none; margin-top: .25rem; }
+  .dq-opts { display: grid; gap: 10px; }
+  .dq-opts--many { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 600px) { .dq-opts--many { grid-template-columns: 1fr; } }
+  .dq-opt { display: flex; align-items: center; gap: .9rem; text-align: left; padding: 16px 18px; border-radius: 16px; border: 2px solid var(--line); background: var(--glass); font: 650 1.05rem/1.3 var(--font-head); color: var(--text, #e8eef7); cursor: pointer; transition: border-color .2s, background .2s, transform .2s var(--ease); }
+  .dq-opt:hover { border-color: rgba(27,132,224,.5); transform: translateY(-1px); }
+  .dq-opt__box { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 2px solid #c5d0de; display: grid; place-items: center; color: transparent; transition: all .2s; }
+  .dq-opts--many .dq-opt__box { border-radius: 8px; }
+  .dq-opt[aria-pressed="true"] { border-color: var(--blue); background: rgba(27,132,224,.18); }
+  .dq-opt[aria-pressed="true"] .dq-opt__box { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .dq-hint { margin: .7rem 0 0; color: var(--muted); font-size: .9rem; }
+  .dq-text { font-size: 1.05rem; }
+  .dq-fields { display: grid; gap: 14px; }
+  .dq-fields .field span, .dq-jine span, .dq-card > .field span { font: 650 .95rem/1.2 var(--font-head); }
+  .dq-jine { margin-top: 14px; }
+  .dq-nevim { display: inline-flex; gap: .5rem; align-items: center; margin-top: 18px; padding: .8em 1.1em; border-radius: 999px; border: 1.5px dashed #b9c6d6; background: none; color: var(--muted); font: 650 .98rem/1 var(--font-head); cursor: pointer; transition: all .2s; }
+  .dq-nevim:hover { border-color: var(--blue); color: var(--blue); }
+  .dq-nevim[aria-pressed="true"] { border-style: solid; border-color: #e0a400; background: rgba(255,198,26,.14); color: var(--yellow); }
+  .dq-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .dq-nav__r { display: flex; gap: .8rem; align-items: center; }
+  .dq-back, .dq-skip { display: inline-flex; gap: .4rem; align-items: center; border: 0; background: none; color: var(--muted); font: 650 .98rem/1 var(--font-head); cursor: pointer; padding: .6em .2em; }
+  .dq-back:hover, .dq-skip:hover { color: #fff; }
+  .dq-sum { list-style: none; padding: 0; margin: 1.4rem 0; display: grid; gap: 8px; }
+  .dq-sum :global(button) { width: 100%; text-align: left; display: grid; gap: .25rem; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); cursor: pointer; font: inherit; color: inherit; }
+  .dq-sum :global(button:hover) { border-color: var(--blue); }
+  .dq-sum :global(.dq-sum__q) { font: 700 .92rem/1.3 var(--font-head); }
+  .dq-sum :global(.dq-sum__a) { color: var(--blue); font-size: .92rem; }
+  .dq-sum :global(.dq-sum__a.is-empty) { color: var(--muted); font-style: italic; }
+  .dq-err { margin: 1rem 0 0; padding: .9rem 1.1rem; border-radius: 12px; background: rgba(224,138,0,.16); color: #ffc070; }
+  .dq-err :global(a) { text-decoration: underline; font-weight: 700; }
+  .dq-done { text-align: center; }
+  .dq-done__ico { width: 88px; height: 88px; margin: 0 auto 1.2rem; border-radius: 50%; display: grid; place-items: center; background: #e3f6ec; color: var(--ok); animation: pop .6s var(--ease); }
+</style>

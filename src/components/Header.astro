@@ -45,7 +45,7 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
     </nav>
     <div class="site-header__cta">
       <a href="/klientska-zona" class={`btn-portal ${active('/klientska-zona')}`} title="Klientská zóna"><span class="btn-portal__ico"><Icon name="user-round" size={17} /></span><span class="btn-portal__txt">Klientská zóna</span></a>
-      <a href={firma.telefonHref} class="callbtn" aria-label={`Zavolat ${firma.telefon}`}><Icon name="phone" size={18} /></a>
+      <a href={firma.telefonHref} class="callbtn" title={`Zavolat ${firma.telefon}`} aria-label={`Zavolat ${firma.telefon}`}><Icon name="phone" size={18} /></a>
       <a href="/poptavka" class="cartbtn cartbtn--m" data-cart-link aria-label="Moje poptávka"><Icon name="clipboard-list" size={19} /><span class="cartbtn__txt">Poptávka</span><span class="cartbtn__n" data-cart-count hidden>0</span></a>
       <button class="burger" data-menu-toggle aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
     </div>
@@ -166,7 +166,8 @@ const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'is-acti
   .nav > a.nav-pq:hover, .on-dark .nav > a.nav-pq.is-active { background: var(--yellow); color: var(--ink); transform: translateY(-1px); box-shadow: 0 12px 28px -10px rgba(255,198,26,.7); }
   .nav > a.nav-pq .cartbtn__n { min-width: 20px; height: 20px; font-size: .72rem; }
   .nav-pq.bump { animation: bump .6s var(--ease); }
-  .cartbtn--m, .callbtn { display: none; }
+  .cartbtn--m { display: none; }
+  .callbtn { display: grid; }
   .callbtn { width: 44px; height: 44px; border-radius: 12px; place-items: center; background: rgba(127,140,160,.14); color: var(--yellow); }
   .site-header__cta { margin-left: .4rem; }
   @media (max-width: 1240px) { .cartbtn--m { display: inline-flex; } .callbtn { display: grid; } .site-header__cta { margin-left: auto; } }
