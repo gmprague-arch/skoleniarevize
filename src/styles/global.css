@@ -243,3 +243,22 @@ select.input { background-color: rgba(8,14,28,.7); }
 
 /* Menší mezera hned pod záhlavím stránky */
 .phero + .section, .pq-hero + .section { padding-top: clamp(20px, 2.4vw, 36px); }
+
+/* 18. 12.: bez drobečkové navigace, nadpisy výš, měkké dlouhé stínování fotek v záhlaví (fotky čisté, přechody jen v kódu) */
+.crumbs { display: none !important; }
+:root { --hero-pad: clamp(28px, 3vw, 52px); --hero-h: clamp(420px, 36vw, 660px); }
+@media (min-width: 1000px) {
+  .hfoto { top: 0; right: 0; bottom: auto; height: calc(var(--hero-h) + 72px); width: 82%; max-width: none; aspect-ratio: auto;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.25) 12%, rgba(0,0,0,.7) 26%, #000 40%, #000 62%, rgba(0,0,0,.6) 80%, rgba(0,0,0,.2) 92%, transparent 100%), linear-gradient(90deg, transparent 0, rgba(0,0,0,.08) 14%, rgba(0,0,0,.3) 30%, rgba(0,0,0,.65) 48%, rgba(0,0,0,.9) 62%, #000 74%);
+    mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.25) 12%, rgba(0,0,0,.7) 26%, #000 40%, #000 62%, rgba(0,0,0,.6) 80%, rgba(0,0,0,.2) 92%, transparent 100%), linear-gradient(90deg, transparent 0, rgba(0,0,0,.08) 14%, rgba(0,0,0,.3) 30%, rgba(0,0,0,.65) 48%, rgba(0,0,0,.9) 62%, #000 74%);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .hfoto img { object-position: 60% 50%; opacity: .92; }
+}
+@media (min-width: 1500px) {
+  .hfoto { right: max(0px, calc((100vw - var(--container)) / 2 - 260px)); width: calc(var(--container) * .8 + 260px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.25) 12%, rgba(0,0,0,.7) 26%, #000 40%, #000 62%, rgba(0,0,0,.6) 80%, rgba(0,0,0,.2) 92%, transparent 100%), linear-gradient(90deg, transparent 0, rgba(0,0,0,.08) 14%, rgba(0,0,0,.3) 30%, rgba(0,0,0,.65) 46%, rgba(0,0,0,.9) 58%, #000 68%, #000 76%, rgba(0,0,0,.55) 88%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.25) 12%, rgba(0,0,0,.7) 26%, #000 40%, #000 62%, rgba(0,0,0,.6) 80%, rgba(0,0,0,.2) 92%, transparent 100%), linear-gradient(90deg, transparent 0, rgba(0,0,0,.08) 14%, rgba(0,0,0,.3) 30%, rgba(0,0,0,.65) 46%, rgba(0,0,0,.9) 58%, #000 68%, #000 76%, rgba(0,0,0,.55) 88%, transparent 100%); }
+}
+@media (max-width: 999px) {
+  .hfoto { opacity: .38; -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.6) 18%, #000 40%, #000 60%, rgba(0,0,0,.4) 82%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.6) 18%, #000 40%, #000 60%, rgba(0,0,0,.4) 82%, transparent 100%); }
+}

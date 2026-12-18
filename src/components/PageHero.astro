@@ -10,10 +10,6 @@ const hasMid = !!foto && existsSync(`public/img/foto/${foto}-1600.webp`);
   {foto && <div class="phero__foto hfoto" aria-hidden="true"><img src={`/img/foto/${foto}-960.webp`} srcset={hasBig ? `/img/foto/${foto}-960.webp 960w, /img/foto/${foto}-1600.webp 1600w, /img/foto/${foto}-2400.webp 2400w` : hasMid ? `/img/foto/${foto}-960.webp 960w, /img/foto/${foto}-1600.webp 1600w` : undefined} sizes="100vw" alt="" fetchpriority="high" /></div>}
   <div class="phero__grid" aria-hidden="true"></div>
   <div class="container phero__in">
-    <nav class="crumbs" aria-label="Drobečková navigace" data-reveal="fade">
-      <a href="/" class="crumb-home"><Icon name="house" size={17} />Úvod</a>
-      {crumbs.map((c) => <><Icon name="chevron-right" size={14} class="crumb-sep" /><a href={c.href}>{c.label}</a></>)}
-    </nav>
     <div class="phero__row">
       {icon && <span class="phero__icon" data-reveal="zoom"><Icon name={icon} size={34} stroke={1.5} /></span>}
       <div>
