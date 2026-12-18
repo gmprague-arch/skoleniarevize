@@ -35,11 +35,13 @@ const rychle = [
         <p class="eyebrow" data-reveal>Revize a školení · Česko a Slovensko</p>
         <h1 data-reveal style="--d:1">Revize a školení <span class="hl">objednáte jako v e‑shopu.</span></h1>
         <p class="lead" data-reveal style="--d:2">Vyberte, co potřebujete, přidejte do poptávky a odešlete. Cenu a termín máte do druhého pracovního dne.</p>
+<div class="hero__act">
         <div class="btns" data-reveal style="--d:3">
           <a href="/poptavka" class="btn btn--yellow">Poptávka <Icon name="arrow-right" size={18} /></a>
           <a href={firma.telefonHref} class="btn btn--ghost"><Icon name="phone" size={18} /> {firma.telefon}</a>
         </div>
         <div data-reveal style="--d:4"><QuickContact inline /></div>
+        </div>
       </div>
       <div class="hero__stats" data-reveal style="--d:5">
         {cisla.map((c, i) => (
@@ -295,4 +297,14 @@ const rychle = [
   .trust__docs figcaption { padding: .7rem 1rem; font-size: .88rem; color: var(--muted); }
   .trust__docs b { color: #fff; }
   @media (max-width: 560px) { .trust__docs { grid-template-columns: 1fr; } }
+  .hero__act { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .hero__act .btns { margin: 0; }
+  @media (min-width: 1200px) {
+    .hero .hero__copy { max-width: 1080px; }
+    .hero__copy > h1, .hero__copy > .lead { max-width: 640px; }
+    .hero__act { flex-direction: row; align-items: flex-end; gap: 18px; }
+    .hero__act .btns { flex-wrap: nowrap; padding-bottom: 14px; }
+    .hero__act > div:last-child { flex: 1; max-width: 640px; }
+    .hero__act .qc--inline { max-width: none; }
+  }
 </style>
