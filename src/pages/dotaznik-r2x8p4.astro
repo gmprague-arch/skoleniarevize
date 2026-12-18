@@ -8,25 +8,26 @@ import { firma } from '../data/site';
 const WEB3FORMS_KEY = 'a6655ebc-4e0a-4e82-a96c-0a6bb2c7967d';
 const MAIL_TO = 'gmprague@gmail.com';
 
-type Q = { id: string; sekce: string; t: string; proc: string; typ: 'one' | 'many' | 'text' | 'fields'; moznosti?: string[]; pole?: string[]; ph?: string; jine?: boolean; jineL?: string };
+type Q = { id: string; sekce: string; t: string; proc: string; typ: 'one' | 'many' | 'text' | 'fields'; moznosti?: string[]; pole?: string[]; ph?: string; jine?: boolean; jineL?: string; jen?: boolean };
 const otazky: Q[] = [
   // Poptávky a kontakty
-  { id: 'vyrizuje', sekce: 'Poptávky a kontakty', t: 'Kdo bude vyřizovat poptávky z webu?', proc: 'Mirek navrhuje psát na web, že se zákazníkovi ozve někdo z vašeho týmu. Firma tak působí důvěryhodněji. Vyřizovat to můžete dál hlavně vy.', typ: 'one', moznosti: ['Souhlasím, na webu bude „ozve se vám někdo z týmu“', 'Vyřizuju to já, Robert', 'Vyřizuje to Lenka', 'Střídáme se podle toho, kdo má čas'], jine: true },
+  { id: 'vyrizuje', sekce: 'Poptávky a kontakty', t: 'Kdo bude vyřizovat poptávky z webu?', proc: 'Na webu bude napsané, že se zákazníkovi ozve někdo z týmu. Potřebujeme jen vědět, kdo to bude opravdu vyřizovat.', typ: 'one', moznosti: ['Vyřizuju já', 'Lenka', 'Střídáme se'], jine: true },
   { id: 'nabidka', sekce: 'Poptávky a kontakty', t: 'Na webu slibujeme nabídku do druhého pracovního dne. Stihnete to?', proc: 'Rychlost odpovědi je pro zákazníky hodně důležitá. Ale slibovat chceme jen to, co platí.', typ: 'one', moznosti: ['Ano, to stihneme', 'Raději do 3 pracovních dnů', 'Raději bez lhůty'] },
   { id: 'platba', sekce: 'Poptávky a kontakty', t: 'Jak chcete mít nastavené placení?', proc: 'Teď na webu píšeme: „Fakturujeme vždy po provedení práce.“ Je to důležité, ať se pak se zákazníky nedohadujete. Klikněte na vše, co platí.', typ: 'many', moznosti: ['Faktura vždy až po provedení práce', 'Splatnost 14 dní', 'Splatnost 30 dní', 'Nový zákazník platí předem', 'U větší zakázky chci zálohu předem', 'Soukromá osoba platí hned na místě', 'Školení se platí předem', 'Podmínky na web nepsat, domluvíme je v nabídce'], jine: true },
   // Tým na webu
   { id: 'jmena', sekce: 'Tým na webu', t: 'Jak uvádět Martina, Kubu a Lenku?', proc: 'Celá jména budí víc důvěry, ale je to na vás a na nich.', typ: 'one', moznosti: ['Celé jméno i příjmení', 'Jen křestní jméno', 'Raději je neuvádět'] },
   { id: 'karta', sekce: 'Tým na webu', t: 'Co ukázat u každého člověka z týmu?', proc: 'Navrhujeme jen jméno, krátkou roli a fotku. Klikněte na vše, co chcete.', typ: 'many', moznosti: ['Jméno', 'Krátká role', 'Fotka', 'Telefon', 'E‑mail', 'Pár vět o práci'] },
-  { id: 'email-tym', sekce: 'Tým na webu', t: 'Stačí na webu jeden společný e‑mail info@ pro všechny?', proc: 'Mirek doporučuje jeden společný, nic se neztratí. Vlastní schránky působí osobněji, ale každý by do té své musel chodit a odpovídat.', typ: 'one', moznosti: ['Ano, stačí jeden společný', 'Společný na webu, ale každému založte i vlastní', 'Každý bude mít na webu svůj a bude odpovídat'], jine: true },
+  { id: 'email-tym', sekce: 'Tým na webu', t: 'Stačí na webu jeden společný e‑mail info@ pro všechny?', proc: 'Doporučujeme jeden společný, nic se neztratí. Vlastní schránky působí osobněji, ale každý by do té své musel chodit a odpovídat.', typ: 'one', moznosti: ['Ano, stačí jeden společný', 'Společný na webu, ale každému založte i vlastní', 'Každý bude mít na webu svůj a bude odpovídat'], jine: true },
   { id: 'tel-tym', sekce: 'Tým na webu', t: 'Může být na celém webu jen jeden telefon, a to váš?', proc: 'Takhle je to na webu teď. Jedno číslo je pro zákazníky nejjednodušší a další můžeme kdykoli přidat.', typ: 'one', moznosti: ['Ano, jen můj', 'Jeden telefon, ale jiné číslo (napíšu níže)', 'Přidejte i telefony kolegů (napíšu níže)'], jine: true },
   // Na co se zákazníci ptají
-  { id: 'pojisteni', sekce: 'Na co se zákazníci ptají', t: 'Máte pojištění odpovědnosti za škodu?', proc: 'Firmy to často chtějí vidět. Stačí napsat, jestli ano a do jaké výše.', typ: 'one', moznosti: ['Ano', 'Ne', 'Nechci to na webu uvádět'], jine: true },
+  { id: 'pojisteni', sekce: 'Na co se zákazníci ptají', t: 'Máte pojištění odpovědnosti za škodu?', proc: 'Pro důvěryhodnost firmy je to hodně důležité. Když se u stroje něco stane, jde o velké peníze a firmy chtějí vědět, že jste pojištění. Pokud pojištění máte, rádi to na webu ukážeme.', typ: 'one', moznosti: ['Ano, máme a můžete to dát na web', 'Ano, máme, ale na web to nedávejte', 'Ne, nemáme', 'Chci to s vámi nejdřív probrat'], jine: true, jineL: 'Do jaké výše, u koho, nebo cokoli k tomu' },
   { id: 'obory', sekce: 'Na co se zákazníci ptají', t: 'Pro jaké obory pracujete nejčastěji?', proc: 'Podle toho upravíme web pro vyhledávače a později zacílíme reklamu na správné firmy. Jména firem nepotřebujeme. Jen klikejte na vše, co platí.', typ: 'many', moznosti: ['Stavební firmy', 'Sklady a logistika', 'Výrobní a průmyslové firmy', 'Strojírenství a kovovýroba', 'Hutě a slévárny', 'Energetika', 'Doly a lomy', 'Chemický průmysl', 'Automobilový průmysl', 'Potravinářství', 'Dřevovýroba a pily', 'Lesnictví', 'Zemědělství', 'Doprava a spedice', 'Autoservisy', 'Půjčovny techniky', 'Obce, města a technické služby', 'Školy a školky', 'Nemocnice a sociální služby', 'Obchody a supermarkety', 'Kanceláře a správa budov', 'Bytová družstva a SVJ', 'Hotely a restaurace', 'Živnostníci a řemeslníci'], jine: true },
   { id: 'neprosel', sekce: 'Na co se zákazníci ptají', t: 'Co když stroj revizí neprojde?', proc: 'Na tohle se zákazníci bojí zeptat. Odpověď dáme do Častých dotazů.', typ: 'one', moznosti: ['Řeknu, co opravit, a po opravě přijedu znovu', 'Doporučím servis', 'Opravy taky zajistíme'], jine: true },
-  { id: 'google', sekce: 'Na co se zákazníci ptají', t: 'Souhlasíte, že firmě založíme profil na Google Mapách?', proc: 'Zatím se jen ptáme dopředu. Lidé vás pak najdou na mapě, uvidí telefon a hodnocení. Pomáhá to i reklamě a tomu, aby vás Google ukazoval výš.', typ: 'one', moznosti: ['Ano, souhlasím', 'Profil už máme', 'Nejdřív mi k tomu zavolejte', 'Ne, nechci'] },
-  { id: 'svaz', sekce: 'Na co se zákazníci ptají', t: 'Jste členem nějakého svazu, komory nebo sdružení techniků?', proc: 'Pokud ano, dáme na web logo nebo zmínku.', typ: 'one', moznosti: ['Ne', 'Ano, název napíšu níže'], jine: true },
+  { id: 'google', sekce: 'Na co se zákazníci ptají', t: 'Souhlasíte, že firmě do budoucna založíme profil na Google Mapách?', proc: 'Vytvořili bychom ho až později, teď se jen ptáme. Lidé vás pak najdou na mapě, uvidí telefon a hodnocení. Pomáhá to i reklamě a tomu, aby vás Google ukazoval výš.', typ: 'one', jen: true, moznosti: ['Ano, souhlasím, do budoucna ho vytvořte', 'Probereme to později', 'Ne, nechci být na Google Mapách (třeba kvůli soukromí)'] },
+  { id: 'svaz', sekce: 'Na co se zákazníci ptají', t: 'Jste členem svazu nebo komory, nebo jste zapsaný v nějakém registru?', proc: 'Je to kvůli důvěryhodnosti. Zákazník si vás může ověřit a vidí, že jste opravdový odborník. Pokud vás někde vedou pod číslem nebo záznamem, napište nám název a číslo. Dáme to na web.', typ: 'one', jen: true, moznosti: ['Ano, název a číslo napíšu níže', 'Ano, pošlu vám to později', 'Ne, nejsem'], jine: true, jineL: 'Název svazu, komory nebo registru a vaše číslo' },
+  { id: 'justice', sekce: 'Na co se zákazníci ptají', t: 'Můžeme dát do kontaktů odkaz na váš zápis na justice.cz?', proc: 'Je to veřejný obchodní rejstřík. Zákazník si jedním kliknutím ověří, že firma opravdu existuje. Je to rychlé a důvěryhodné.', typ: 'one', jen: true, moznosti: ['Ano, dejte ho tam', 'Ne, nechci'] },
   // E-learning
-  { id: 'el-web', sekce: 'E‑learning', t: 'Jak ukázat e‑learning, dokud není spuštěný?', proc: 'Doporučujeme ho do spuštění na webu neukazovat. Lidi rozptyluje a zbytečně klikají na něco, co zatím nenabízíme. Připravený zůstane, jen nebude vidět.', typ: 'one', moznosti: ['Souhlasím, do spuštění ho skryjte', 'Ukázat ho s větou „Připravujeme“', 'Nechat ho tak, jak je teď'] },
+  { id: 'el-web', sekce: 'E‑learning', t: 'Můžeme e‑learning na webu skrýt, dokud není spuštěný?', proc: 'Doporučujeme to. Lidi rozptyluje a zbytečně klikají na něco, co zatím nenabízíme. Připravený zůstane, jen nebude vidět.', typ: 'one', jen: true, moznosti: ['Ano, skryjte ho', 'Ne, nechte ho na webu'] },
   // Vzhled
   { id: 'uvod-foto', sekce: 'Vzhled webu', t: 'Která fotka se vám nejvíc líbí na úvodní stránku?', proc: 'Na úvodní stránce se teď po každém načtení střídá 5 fotek. Obnovte úvodní stránku několikrát (F5) a vyberte tu nejlepší.', typ: 'one', moznosti: ['Hydraulická ruka u nákladního auta', 'Kloubová plošina s pracovníkem v koši', 'Vysokozdvižný vozík (VZV) ve skladu', 'Mostový jeřáb v hale', 'Dva technici u koše plošiny', 'Nechat je střídat'], jine: true, jineL: 'Mám jiný nápad na fotku (napište, co na ní má být, a připravíme ji)' },
   { id: 'jine', sekce: 'Na závěr', t: 'Chcete nám ještě něco říct?', proc: 'Cokoli k webu. Nebo nic, to je taky v pořádku.', typ: 'text', ph: '' },
@@ -61,7 +62,7 @@ const N = otazky.length;
 
       <!-- Otázky -->
       {otazky.map((q, i) => (
-        <div class="dq-card dq-q" data-screen={String(i)} data-q={q.id} data-typ={q.typ} hidden>
+        <div class="dq-card dq-q" data-screen={String(i)} data-q={q.id} data-typ={q.typ} data-jen={q.jen ? '' : undefined} hidden>
           <p class="dq-sekce">{q.sekce}</p>
           <h2>{q.t}</h2>
           <p class="dq-proc"><Icon name="info" size={16} /> {q.proc}</p>
@@ -70,7 +71,7 @@ const N = otazky.length;
               {q.moznosti!.map((m) => <button type="button" class="dq-opt" data-opt={m} aria-pressed="false"><span class="dq-opt__box"><Icon name="check" size={14} stroke={3} /></span>{m}</button>)}
             </div>
           )}
-          {(q.typ === 'many' || q.typ === 'one') && <p class="dq-hint">Můžete vybrat i víc možností najednou.</p>}
+          {(q.typ === 'many' || q.typ === 'one') && <p class="dq-hint">{q.jen ? 'Vyberte jednu možnost.' : 'Můžete zaškrtnout i víc možností najednou.'}</p>}
           {q.typ === 'text' && <textarea class="input dq-text" rows="4" placeholder={q.ph} data-text></textarea>}
           {q.typ === 'fields' && (
             <div class="dq-fields">{q.pole!.map((p) => <label class="field"><span>{p}</span><input class="input" data-field={p} placeholder="Stačí odhad nebo pár slov" /></label>)}</div>
@@ -112,7 +113,7 @@ const N = otazky.length;
 
 <script>
   const root = document.querySelector<HTMLElement>('[data-dq]')!;
-  const STORE = 'dotaznik-rk-kolo2';
+  const STORE = 'dotaznik-rk-kolo2-v3';
   const screens = [...root.querySelectorAll<HTMLElement>('[data-screen]')];
   const qs = screens.filter((s) => s.dataset.q);
   const N = qs.length;
@@ -161,13 +162,13 @@ const N = otazky.length;
   const next = (s: HTMLElement) => show(idx(s) + 1 < N ? String(idx(s) + 1) : 'end');
 
   qs.forEach((s) => {
-    const one = false; // Robert si přál volit víc odpovědí najednou
+    const one = s.hasAttribute('data-jen'); // jinak lze volit víc odpovědí najednou
     s.querySelectorAll<HTMLElement>('[data-opt]').forEach((b) => b.addEventListener('click', () => {
       if (one) s.querySelectorAll('[data-opt]').forEach((x) => x !== b && x.setAttribute('aria-pressed', 'false'));
       b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
       s.querySelector('[data-nevim]')!.setAttribute('aria-pressed', 'false');
       store(s);
-      if (one && b.getAttribute('aria-pressed') === 'true' && !s.querySelector('[data-jine]')) setTimeout(() => next(s), 350);
+      
     }));
     s.querySelector('[data-nevim]')!.addEventListener('click', (e) => {
       const b = e.currentTarget as HTMLElement; const on = b.getAttribute('aria-pressed') !== 'true';
@@ -189,7 +190,7 @@ const N = otazky.length;
   const fmt = (a?: A) => {
     if (!a) return '';
     const p: string[] = [];
-    if (a.vyber) p.push(a.vyber.join(', '));
+    if (a.vyber) p.push(a.vyber.join(' | '));
     if (a.pole) p.push(Object.entries(a.pole).map(([k, v]) => `${k}: ${v}`).join('; '));
     if (a.text) p.push(a.text);
     if (a.jine) p.push(`Jinak: ${a.jine}`);
@@ -207,9 +208,24 @@ const N = otazky.length;
   root.querySelector('[data-send]')!.addEventListener('click', async (e) => {
     const btn = e.currentTarget as HTMLButtonElement; btn.disabled = true; btn.classList.add('is-loading');
     const tel = (root.querySelector('[data-tel]') as HTMLInputElement).value.trim();
-    const body: Record<string, string> = { access_key: root.dataset.key!, subject: 'Dotazník k webu (2. část) – odpovědi od Roberta', from_name: 'Dotazník Školení a revize' };
+    const body: Record<string, string> = { access_key: root.dataset.key!, subject: 'Dotazník č. 2 od Roberta: odpovědi k webu', from_name: 'Dotazník Školení a revize' };
+    const nevi: number[] = [], skip: number[] = [];
+    qs.forEach((s, i) => { const a = ans[s.dataset.q!]; if (!a || !fmt(a)) skip.push(i + 1); else if (a.nevim) nevi.push(i + 1); });
+    body['Souhrn'] = `Zodpovězeno ${N - skip.length - nevi.length} z ${N}`;
+    body['Neví, doplní později (čísla otázek)'] = nevi.join(', ') || 'žádné';
+    body['Přeskočené (čísla otázek)'] = skip.join(', ') || 'žádné';
     if (tel) body['Telefon'] = tel;
-    qs.forEach((s, i) => { body[`${String(i + 1).padStart(2, '0')}. ${s.querySelector('h2')!.textContent}`] = fmt(ans[s.dataset.q!]) || 'Přeskočeno'; });
+    const fmtMail = (a?: A) => {
+      if (!a || !fmt(a)) return 'PŘESKOČENO';
+      if (a.nevim) return 'NEVÍ, DOPLNÍ POZDĚJI';
+      const p: string[] = [];
+      (a.vyber || []).forEach((v) => p.push(`[X] ${v}`));
+      if (a.pole) Object.entries(a.pole).forEach(([k, v]) => p.push(`NAPSAL (${k}): ${v}`));
+      if (a.text) p.push(`NAPSAL: ${a.text}`);
+      if (a.jine) p.push(`NAPSAL: ${a.jine}`);
+      return p.join(' | ');
+    };
+    qs.forEach((s, i) => { body[`${String(i + 1).padStart(2, '0')} [${s.dataset.q}] ${s.querySelector('h2')!.textContent}`] = fmtMail(ans[s.dataset.q!]); });
     let ok = false;
     try { const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }); ok = r.ok && (await r.json()).success; } catch {}
     btn.disabled = false; btn.classList.remove('is-loading');
