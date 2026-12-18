@@ -1,13 +1,13 @@
 ---
 import Icon from './Icon.astro';
-interface Props { title: string; lead?: string; crumbs?: { href: string; label: string }[]; icon?: string; eyebrow?: string; foto?: string; wide?: boolean; hl?: string }
-const { title, lead, crumbs = [], icon, eyebrow, foto, wide = false, hl } = Astro.props;
+interface Props { title: string; lead?: string; crumbs?: { href: string; label: string }[]; icon?: string; eyebrow?: string; foto?: string; wide?: boolean; hl?: string; fpos?: string }
+const { title, lead, crumbs = [], icon, eyebrow, foto, wide = false, hl, fpos } = Astro.props;
 import { existsSync } from 'node:fs';
 const hasBig = !!foto && existsSync(`public/img/foto/${foto}-2400.webp`);
 const hasMid = !!foto && existsSync(`public/img/foto/${foto}-1600.webp`);
 ---
 <section class:list={['phero', { 'phero--foto': foto, 'phero--wide': foto && wide }]}>
-  {foto && <div class="phero__foto hfoto" aria-hidden="true"><img src={`/img/foto/${foto}-960.webp`} srcset={hasBig ? `/img/foto/${foto}-960.webp 960w, /img/foto/${foto}-1600.webp 1600w, /img/foto/${foto}-2400.webp 2400w` : hasMid ? `/img/foto/${foto}-960.webp 960w, /img/foto/${foto}-1600.webp 1600w` : undefined} sizes="100vw" alt="" fetchpriority="high" /></div>}
+  {foto && <div class="phero__foto hfoto" aria-hidden="true" style={fpos}><img src={`/img/foto/${foto}-960.webp`} srcset={hasBig ? `/img/foto/${foto}-960.webp 960w, /img/foto/${foto}-1600.webp 1600w, /img/foto/${foto}-2400.webp 2400w` : hasMid ? `/img/foto/${foto}-960.webp 960w, /img/foto/${foto}-1600.webp 1600w` : undefined} sizes="100vw" alt="" fetchpriority="high" /></div>}
   <div class="phero__grid" aria-hidden="true"></div>
   <div class="container phero__in">
     <div class="phero__row">
