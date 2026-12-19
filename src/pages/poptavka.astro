@@ -90,17 +90,22 @@ const volby = [
         <!-- KROK 3 -->
         <form class="pq-panel" data-step="3" hidden novalidate>
           <h2>Kontakt a místo</h2>
+          <div class="pq-poradit" data-poradit hidden>
+            <p class="pq-poradit__lead"><Icon name="message-circle-question" size={20} /> Rádi poradíme. Stačí nechat e‑mail nebo telefon, ostatní je nepovinné.</p>
+            <div class="field full"><label for="f-popis">S čím potřebujete poradit?</label><textarea class="input" id="f-popis" name="popis" rows="3" placeholder="Např. máme nové plošiny a nevíme, jaké revize a školení potřebujeme…"></textarea></div>
+          </div>
           <div class="form-grid">
-            <div class="field"><label for="f-jmeno">Kontaktní osoba <span class="req">*</span></label><input class="input" id="f-jmeno" name="jmeno" required autocomplete="name" placeholder="Jan Novák" /></div>
-            <div class="field"><label for="f-firma">Firma <span class="req">*</span></label><input class="input" id="f-firma" name="firma" required autocomplete="organization" placeholder="Název firmy" /></div>
-            <div class="field"><label for="f-email">E‑mail <span class="req">*</span></label><input class="input" id="f-email" name="email" type="email" required autocomplete="email" placeholder="vas@email.cz" /></div>
-            <div class="field"><label for="f-tel">Telefon <span class="req">*</span></label><input class="input" id="f-tel" name="telefon" type="tel" required autocomplete="tel" placeholder="+420 …" /></div>
+            <div class="field"><label for="f-jmeno">Kontaktní osoba <span class="req" data-req>*</span></label><input class="input" id="f-jmeno" name="jmeno" required autocomplete="name" placeholder="Jan Novák" /></div>
+            <div class="field"><label for="f-firma">Firma <span class="req" data-req>*</span></label><input class="input" id="f-firma" name="firma" required autocomplete="organization" placeholder="Název firmy" /></div>
+            <div class="field"><label for="f-email">E‑mail <span class="req" data-req>*</span></label><input class="input" id="f-email" name="email" type="email" required autocomplete="email" placeholder="vas@email.cz" /></div>
+            <div class="field"><label for="f-tel">Telefon <span class="req" data-req>*</span></label><input class="input" id="f-tel" name="telefon" type="tel" required autocomplete="tel" placeholder="+420 …" /></div>
             <div class="field"><label for="f-misto">Místo (adresa provozu nebo stavby)</label><input class="input" id="f-misto" name="misto" placeholder="Ulice, město, nebo jen město" /></div>
             <div class="field"><label for="f-termin">Preferovaný termín</label><input class="input" id="f-termin" name="termin" placeholder="Např. do konce března, ideálně úterý" /></div>
             <div class="field"><label for="f-ico">IČO</label><input class="input" id="f-ico" name="ico" inputmode="numeric" placeholder="12345678" /></div>
             <div class="field"><label for="f-fakt">Fakturační adresa, pokud se liší</label><input class="input" id="f-fakt" name="fakturace" placeholder="Ulice, město" /></div>
             <div class="field full"><label for="f-zprava">Poznámka</label><textarea class="input" id="f-zprava" name="zprava" rows="3" placeholder="Typy a výrobní čísla strojů, vstupní nebo opakovací školení, cokoli dalšího"></textarea></div>
-            <label class="checkbox full"><input type="checkbox" name="hlidat" value="ano" /> Chci, abyste mi hlídali termíny dalších revizí a školení</label>
+            <label class="checkbox full"><input type="checkbox" name="hlidat" value="ano" /> Termíny revizí a školení za vás pohlídáme</label>
+            <div class="field full"><label for="f-konec">Kdy vám končí platnost revize nebo školení? <small class="pq-opt">nepovinné</small></label><input class="input" id="f-konec" name="konec_platnosti" placeholder="Např. 15. 3. 2027, nebo „plošina v březnu, školení v červnu“" /></div>
           </div>
           <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <p class="pq-err" hidden></p>
@@ -121,6 +126,7 @@ const volby = [
           <span class="pq-done__ico"><Icon name="check" size={42} stroke={2.4} /></span>
           <h2>Děkujeme, poptávka je odeslaná</h2>
           <p class="lead">Do druhého pracovního dne se vám ozveme s cenou a návrhem termínu. Spěcháte? Volejte <a href={firma.telefonHref}>{firma.telefon}</a>.</p>
+          <p class="pq-done__hlid" data-done-hlid hidden><Icon name="bell-ring" size={18} /> Termíny revizí a školení za vás pohlídáme. Zapíšeme si je a ozveme se vám dřív, než platnost skončí.</p>
           <a href="/" class="btn">Zpět na úvod <Icon name="arrow-right" size={18} /></a>
         </div>
       </div>
@@ -171,12 +177,20 @@ const volby = [
     root.querySelectorAll<HTMLElement>('[data-strom]').forEach((s) => (s.hidden = f !== 'vse' && s.dataset.strom !== f));
   };
 
+  // Režim „Nevím, poraďte mi“: bez výběru položek, stačí e‑mail nebo telefon
+  const setPoradit = (on: boolean) => {
+    root.classList.toggle('is-poradit', on);
+    (root.querySelector('[data-poradit]') as HTMLElement).hidden = !on;
+    ['f-jmeno', 'f-firma', 'f-email', 'f-tel'].forEach((id) => { const el = root.querySelector<HTMLInputElement>('#' + id)!; el.required = !on; el.classList.remove('is-bad'); });
+    root.querySelectorAll<HTMLElement>('[data-req]').forEach((x) => (x.hidden = on));
+  };
   // Krok 1
   root.querySelectorAll<HTMLButtonElement>('[data-volba]').forEach((b) => b.addEventListener('click', () => {
     volba = b.dataset.volba!;
+    setPoradit(volba === 'poradit');
+    if (volba === 'poradit') { go(3); setTimeout(() => (root.querySelector('#f-popis') as HTMLElement).focus(), 400); return; }
     filtr(volba === 'revize' || volba === 'skoleni' ? volba : 'vse');
     go(2);
-    if (volba === 'poradit') setTimeout(() => (root.querySelector('#pq-jine') as HTMLElement).focus(), 400);
   }));
   root.querySelectorAll<HTMLButtonElement>('[data-filtr]').forEach((b) => b.addEventListener('click', () => filtr(b.dataset.filtr!)));
 
@@ -209,7 +223,7 @@ const volby = [
       if (!cart.get().length && !jine) { alertBox('Vyberte aspoň jednu položku, nebo popište, co potřebujete.', 2); return; }
       go(Number(nx.dataset.next));
     }
-    if ((e.target as HTMLElement).closest('[data-back]')) go(step === 2 ? 1 : step - 1);
+    if ((e.target as HTMLElement).closest('[data-back]')) go(step === 2 || (step === 3 && volba === 'poradit') ? 1 : step - 1);
   });
   document.addEventListener('cart:change', () => { sync(); });
 
@@ -228,6 +242,14 @@ const volby = [
       const bad = !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));
       el.classList.toggle('is-bad', bad); if (bad && ok) { el.focus(); ok = false; }
     });
+    if (volba === 'poradit') {
+      const em = form.querySelector<HTMLInputElement>('#f-email')!, tel = form.querySelector<HTMLInputElement>('#f-tel')!;
+      const emOk = /^\S+@\S+\.\S+$/.test(em.value.trim()), telOk = tel.value.replace(/\D/g, '').length >= 9;
+      const emBad = !!em.value.trim() && !emOk;
+      ok = (emOk || telOk) && !emBad;
+      em.classList.toggle('is-bad', emBad || (!emOk && !telOk)); tel.classList.toggle('is-bad', !emOk && !telOk);
+      if (!ok) { alertBox(emBad ? 'E‑mail nevypadá správně, zkontrolujte ho prosím.' : 'Napište prosím e‑mail nebo telefon, ať se vám můžeme ozvat.', 3); (emBad ? em : em).focus(); return; }
+    }
     if (!ok) { alertBox('Vyplňte prosím povinná pole označená hvězdičkou.', 3); return; }
     (form.querySelector('.pq-err') as HTMLElement).hidden = true;
     go(4);
@@ -239,14 +261,15 @@ const volby = [
     const typy = new Set(items.map((x: any) => x.typ));
     const polozky = items.map((x: any) => `${x.typ === 'revize' ? 'Revize' : 'Školení'}: ${x.nazev} – ${x.pocet} ${x.jednotka}`).join('\n');
     const jine = (root.querySelector('#pq-jine') as HTMLTextAreaElement).value.trim();
-    return { ...f, typ: typy.size === 1 ? [...typy][0] : 'kombinace', volba, sluzba: items.map((x: any) => x.nazev).join(', ') || 'Poradit', zarizeni: polozky || jine, pocet: String(items.reduce((a: number, x: any) => a + x.pocet, 0)), polozky, jine };
+    const por = volba === 'poradit';
+    return { ...f, typ: por ? 'poradit' : typy.size === 1 ? [...typy][0] : 'kombinace', volba, sluzba: por ? 'Poradit' : items.map((x: any) => x.nazev).join(', ') || 'Poradit', zarizeni: por ? (f.popis || '') : polozky || jine, pocet: por ? '' : String(items.reduce((a: number, x: any) => a + x.pocet, 0)), polozky: por ? '' : polozky, jine: por ? '' : jine };
   };
   const renderSum = () => {
     const d = data();
     const items = cart.get();
     root.querySelector('[data-souhrn]')!.innerHTML = `
-      <div class="pq-sum__box"><h3>Položky</h3>${items.length ? `<ul>${items.map((x: any) => `<li><span>${x.typ === 'revize' ? 'Revize' : 'Školení'}</span>${esc(x.nazev)}<b>${x.pocet} ${esc(x.jednotka)}</b></li>`).join('')}</ul>` : '<p>Bez vybraných položek.</p>'}${d.jine ? `<p class="pq-sum__jine">${esc(d.jine)}</p>` : ''}</div>
-      <div class="pq-sum__box"><h3>Kontakt</h3><p><strong>${esc(d.jmeno)}</strong>, ${esc(d.firma)}${d.ico ? `, IČO ${esc(d.ico)}` : ''}<br>${esc(d.email)} · ${esc(d.telefon)}<br>Místo: ${esc(d.misto || 'neuvedeno')}${d.termin ? `<br>Termín: ${esc(d.termin)}` : ''}${d.zprava ? `<br>Poznámka: ${esc(d.zprava)}` : ''}${d.hlidat ? '<br>Hlídat termíny: ano' : ''}</p></div>`;
+      ${volba === 'poradit' ? `<div class="pq-sum__box"><h3>Chcete poradit</h3><p>${esc(d.popis || 'Bez popisu, ozveme se a domluvíme se.')}</p></div>` : `<div class="pq-sum__box"><h3>Položky</h3>${items.length ? `<ul>${items.map((x: any) => `<li><span>${x.typ === 'revize' ? 'Revize' : 'Školení'}</span>${esc(x.nazev)}<b>${x.pocet} ${esc(x.jednotka)}</b></li>`).join('')}</ul>` : '<p>Bez vybraných položek.</p>'}${d.jine ? `<p class="pq-sum__jine">${esc(d.jine)}</p>` : ''}</div>`}
+      <div class="pq-sum__box"><h3>Kontakt</h3><p><strong>${esc(d.jmeno || 'bez jména')}</strong>${d.firma ? `, ${esc(d.firma)}` : ''}${d.ico ? `, IČO ${esc(d.ico)}` : ''}<br>${[d.email, d.telefon].filter(Boolean).map(esc).join(' · ')}<br>Místo: ${esc(d.misto || 'neuvedeno')}${d.termin ? `<br>Termín: ${esc(d.termin)}` : ''}${d.zprava ? `<br>Poznámka: ${esc(d.zprava)}` : ''}${d.hlidat ? '<br>Hlídat termíny: ano' : ''}${d.konec_platnosti ? `<br>Konec platnosti: ${esc(d.konec_platnosti)}` : ''}</p></div>`;
   };
 
   // Krok 4: odeslání (backend → Web3Forms → e‑mail)
@@ -260,13 +283,13 @@ const volby = [
     }
     if (!ok) {
       try {
-        const body = { access_key: root.dataset.web3, subject: `Poptávka z testovacího webu: ${d.firma}`, from_name: 'Web Školení a revize (test)', replyto: d.email, 'Kontakt': d.jmeno, 'Firma': d.firma, 'IČO': d.ico || '', 'E-mail': d.email, 'Telefon': d.telefon, 'Místo': d.misto, 'Termín': d.termin || '', 'Fakturace': d.fakturace || '', 'Položky': d.polozky || '—', 'Jiné': d.jine || '', 'Poznámka': d.zprava || '', 'Hlídat termíny': d.hlidat ? 'ano' : 'ne' };
+        const body = { access_key: root.dataset.web3, subject: `${d.volba === 'poradit' ? 'Poradit' : 'Poptávka'} z testovacího webu: ${d.firma || d.jmeno || d.email || d.telefon}`, from_name: 'Web Školení a revize (test)', replyto: d.email || undefined, 'Kontakt': d.jmeno, 'Firma': d.firma, 'IČO': d.ico || '', 'E-mail': d.email, 'Telefon': d.telefon, 'Místo': d.misto, 'Termín': d.termin || '', 'Fakturace': d.fakturace || '', 'Položky': d.polozky || '—', 'Jiné': d.jine || '', 'Poznámka': d.zprava || '', 'Hlídat termíny': d.hlidat ? 'ano' : 'ne', 'Konec platnosti': d.konec_platnosti || '', 'Typ': d.volba === 'poradit' ? 'Nevím, poraďte mi' : d.typ, 'S čím poradit': d.popis || '' };
         const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body) });
         ok = r.ok && (await r.json()).success;
       } catch {}
     }
     btn.disabled = false; btn.classList.remove('is-loading');
-    if (ok) { cart.clear(); form.reset(); (root.querySelector('#pq-jine') as HTMLTextAreaElement).value = ''; go(5); return; }
+    if (ok) { (root.querySelector('[data-done-hlid]') as HTMLElement).hidden = !d.hlidat; cart.clear(); form.reset(); (root.querySelector('#pq-jine') as HTMLTextAreaElement).value = ''; go(5); return; }
     const txt = `Poptávka\n\n${d.polozky}\n${d.jine}\n\nKontakt: ${d.jmeno}, ${d.firma}\n${d.email}, ${d.telefon}\nMísto: ${d.misto}\nTermín: ${d.termin || ''}\nPoznámka: ${d.zprava || ''}`;
     alertBox(`Odeslání se nepodařilo. <a href="mailto:${root.dataset.email}?subject=${encodeURIComponent('Poptávka: ' + d.firma)}&body=${encodeURIComponent(txt)}">Odeslat poptávku e‑mailem</a> nebo volejte ${'+420 602 713 877'}.`, 4);
   });
@@ -283,6 +306,10 @@ const volby = [
 </script>
 
 <style>
+  .pq-poradit { margin-bottom: 18px; }
+  .pq-poradit__lead { display: flex; gap: 10px; align-items: center; margin: 0 0 14px; padding: 12px 16px; border-radius: 14px; background: rgba(27,132,224,.12); border: 1px solid rgba(27,132,224,.35); }
+  .pq-opt { font-weight: 500; color: var(--muted); }
+  .pq-done__hlid { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 0 auto 1.4rem; max-width: 56ch; padding: 12px 16px; border-radius: 14px; background: rgba(255,198,26,.12); border: 1px solid rgba(255,198,26,.4); }
   .pq-hero { background: var(--ink); color: #fff; padding: calc(100px + var(--hero-pad)) 0 clamp(24px, 3vw, 40px); margin-top: -100px; position: relative; overflow: hidden; scroll-margin-top: 100px; }
   .pq-hero__in { position: relative; z-index: 1; }
   .pq-hero .crumbs { position: absolute; top: calc(-1 * var(--hero-pad) + 10px); margin: 0; }

@@ -9,7 +9,7 @@ const duvody = [
   { i: 'shield-check', t: 'Státní oprávnění TIČR i TI SR', p: 'Revizní zprávy podepisuje technik s platným osvědčením. Všechna osvědčení si můžete prohlédnout.' },
   { i: 'layers', t: 'Zdvihací i elektro část najednou', p: 'Díky oprávnění na obojí zrevidujeme celý stroj při jedné návštěvě.' },
   { i: 'receipt', t: 'Faktura až po provedení práce', p: 'Nic neplatíte předem. Nabídka i konzultace jsou zdarma.' },
-  { i: 'bell-ring', t: 'Další termín pohlídáme', p: 'Před koncem platnosti revize nebo školení se vám ozveme sami.' },
+  { i: 'bell-ring', t: 'Ozveme se dřív, než vám revize vyprší', p: 'Termíny revizí a školení si zapíšeme a před koncem platnosti se vám sami ozveme.' },
 ];
 const kroky = [
   { ikona: 'mouse-pointer-click', t: 'Vyberte službu', p: 'Projděte revize a školení jako katalog. U každé položky zadáte počet strojů nebo lidí.' },
@@ -107,6 +107,18 @@ const rychle = [
     </div>
   </section>
 
+  <section class="section hlid-sec">
+    <div class="container">
+      <div class="hlid" data-reveal>
+        <span class="hlid__ico" aria-hidden="true"><Icon name="bell-ring" size={34} /></span>
+        <div class="hlid__txt">
+          <h2>Nemusíte si hlídat termíny. My to uděláme.</h2>
+          <p>Při poptávce stačí zaškrtnout, že chcete termíny pohlídat. Zapíšeme si, kdy vám končí platnost revizí a školení, a s předstihem se vám ozveme s návrhem dalšího termínu.</p>
+        </div>
+        <a href="/poptavka" class="btn btn--yellow">Poptávka <Icon name="arrow-right" size={18} /></a>
+      </div>
+    </div>
+  </section>
 
   <section class="section trust-sec">
     <div class="container trust">
@@ -242,6 +254,14 @@ const rychle = [
   .quick a :global(svg) { color: var(--blue-2); }
   .quick a:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); transform: translateY(-2px); }
   .quick a:hover :global(svg) { color: var(--ink); }
+  .hlid-sec { padding-top: 0; }
+  .hlid { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px); padding: clamp(24px, 3vw, 40px); border-radius: 28px; background: linear-gradient(120deg, rgba(255,198,26,.14), rgba(27,132,224,.10)); border: 1px solid rgba(255,198,26,.35); }
+  .hlid__ico { flex: none; width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; background: var(--yellow); color: var(--ink); }
+  .hlid__txt { flex: 1; }
+  .hlid h2 { margin: 0 0 .35em; font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+  .hlid p { margin: 0; max-width: 62ch; }
+  .hlid .btn { flex: none; }
+  @media (max-width: 760px) { .hlid { flex-direction: column; align-items: flex-start; } }
   .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 22px); }
   @media (max-width: 1000px) { .bento { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 620px) { .bento { grid-template-columns: 1fr; } }
