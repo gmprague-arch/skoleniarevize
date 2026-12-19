@@ -457,7 +457,7 @@ export const faq = [
   { q: 'Zrevidujete elektro i strojní část najednou?', a: 'Ano. Máme osvědčení na revize zdvihacích i elektrických zařízení, takže obojí uděláme při jedné návštěvě a s jedním protokolem.' },
   { q: 'Děláte revize i na Slovensku?', a: 'Ano, máme slovenské osvědčení revizního technika zdvihacích zařízení. U strojů, které se přesouvají mezi ČR a SR, předem upřesníme, jaký doklad je pro kterou zemi potřeba.' },
   { q: 'Bude možné školení absolvovat online?', a: 'Od ledna 2027 spouštíme e‑learning. Teorii BOZP, řidičů referentů, VZV a práce ve výškách zvládnou zaměstnanci z počítače nebo z mobilu. Praktická část obsluhy techniky dál probíhá u vás.' },
-  { q: 'Můžete nám hlídat termíny?', a: 'Ano. Při poptávce zaškrtněte „Pohlídat termín“ a před vypršením revize nebo školení se vám sami ozveme.' },
+  { q: 'Můžete nám hlídat termíny?', a: 'Ano, termíny revizí a školení za vás pohlídáme. V poptávce zaškrtněte „Termíny revizí a školení za vás pohlídáme“ a případně napište, kdy vám končí platnost. Termín si zapíšeme a ozveme se vám dřív, než revize nebo školení vyprší.' },
 ];
 
 export const legislativa = [
