@@ -8,11 +8,11 @@ import { firma } from '../data/site';
 const WEB3FORMS_KEY = 'a6655ebc-4e0a-4e82-a96c-0a6bb2c7967d';
 const MAIL_TO = 'gmprague@gmail.com';
 
-type Q = { id: string; sekce: string; t: string; proc: string; typ: 'one' | 'many' | 'text' | 'fields'; moznosti?: string[]; pole?: string[]; ph?: string; jine?: boolean; jineL?: string; jen?: boolean };
+type Q = { id: string; sekce: string; t: string; proc: string; typ: 'one' | 'many' | 'text' | 'fields'; moznosti?: string[]; pole?: string[]; ph?: string; jine?: boolean; jineL?: string; jen?: boolean; uvod?: string };
 const otazky: Q[] = [
   // Poptávky a kontakty
   { id: 'vyrizuje', sekce: 'Poptávky a kontakty', t: 'Kdo bude vyřizovat poptávky z webu?', proc: 'Na webu bude napsané, že se zákazníkovi ozve někdo z týmu. Potřebujeme jen vědět, kdo to bude opravdu vyřizovat.', typ: 'one', moznosti: ['Vyřizuju já', 'Lenka', 'Střídáme se'], jine: true },
-  { id: 'nabidka', sekce: 'Poptávky a kontakty', t: 'Na webu slibujeme nabídku do druhého pracovního dne. Stihnete to?', proc: 'Rychlost odpovědi je pro zákazníky hodně důležitá. Ale slibovat chceme jen to, co platí.', typ: 'one', moznosti: ['Ano, to stihneme', 'Raději do 3 pracovních dnů', 'Raději bez lhůty'] },
+  { id: 'nabidka', sekce: 'Poptávky a kontakty', t: 'Web slibuje nabídku do 2 pracovních dnů. Jak rychle se zákazníkovi ozvete?', proc: 'Je důležité, aby to platilo. Zákazník, který čeká, často napíše jinam.', typ: 'one', jen: true, moznosti: ['Do 2 pracovních dnů', 'Do 3 pracovních dnů', 'Nejdřív zavolám, nabídku pošlu potom'] },
   { id: 'platba', sekce: 'Poptávky a kontakty', t: 'Jak chcete mít nastavené placení?', proc: 'Teď na webu píšeme: „Fakturujeme vždy po provedení práce.“ Je to důležité, ať se pak se zákazníky nedohadujete. Klikněte na vše, co platí.', typ: 'many', moznosti: ['Faktura vždy až po provedení práce', 'Splatnost 14 dní', 'Splatnost 30 dní', 'Nový zákazník platí předem', 'U větší zakázky chci zálohu předem', 'Soukromá osoba platí hned na místě', 'Školení se platí předem', 'Podmínky na web nepsat, domluvíme je v nabídce'], jine: true },
   // Tým na webu
   { id: 'jmena', sekce: 'Tým na webu', t: 'Jak uvádět Martina, Kubu a Lenku?', proc: 'Celá jména budí víc důvěry, ale je to na vás a na nich.', typ: 'one', moznosti: ['Celé jméno i příjmení', 'Jen křestní jméno', 'Raději je neuvádět'] },
@@ -30,6 +30,12 @@ const otazky: Q[] = [
   { id: 'el-web', sekce: 'E‑learning', t: 'Můžeme e‑learning na webu skrýt, dokud není spuštěný?', proc: 'Doporučujeme to. Lidi rozptyluje a zbytečně klikají na něco, co zatím nenabízíme. Připravený zůstane, jen nebude vidět.', typ: 'one', jen: true, moznosti: ['Ano, skryjte ho', 'Ne, nechte ho na webu'] },
   // Vzhled
   { id: 'uvod-foto', sekce: 'Vzhled webu', t: 'Která fotka se vám nejvíc líbí na úvodní stránku?', proc: 'Na úvodní stránce se teď po každém načtení střídá 5 fotek. Obnovte úvodní stránku několikrát (F5) a vyberte tu nejlepší.', typ: 'one', moznosti: ['Hydraulická ruka u nákladního auta', 'Kloubová plošina s pracovníkem v koši', 'Vysokozdvižný vozík (VZV) ve skladu', 'Mostový jeřáb v hale', 'Dva technici u koše plošiny', 'Nechat je střídat'], jine: true, jineL: 'Mám jiný nápad na fotku (napište, co na ní má být, a připravíme ji)' },
+  // Marketing (na konec, před závěrečnou otázku)
+  { id: 'm-sleva', sekce: 'Marketing (nepovinné)', uvod: 'Teď ještě pár otázek o propagaci: jak přilákat první klienty z nového webu. Nic z toho nemusíte, jsou to jen tipy. Stačí kliknout nebo napsat pár slov. U kterékoli otázky můžete dát „Nevím, doplním později“ nebo ji přeskočit.', t: 'Sleva pro nového klienta: chcete ji vyzkoušet?', proc: 'U první zakázky se často osvědčí malá sleva, aby si zákazník vyzkoušel váš servis. Navrhujeme ji nedávat na web, ale napsat ji jen do vašeho e‑mailu s nabídkou. Platí jen pro nového zákazníka a jen na první zakázku, nabídka platí 30 dnů. Stávajícím klientům se nenabízí, takže si na ni nezvyknou. Po první zakázce platí plná cena. Vyzkoušíme to zhruba měsíc a kdykoli se dá vypnout. Proč: první klient je nejtěžší. Když si službu vyzkouší a bude spokojený, bude se vracet.', typ: 'one', jen: true, moznosti: ['Ano, zkusím 10 %', 'Ano, zkusím 15 %', 'Zatím ne'] },
+  { id: 'm-nadpis', sekce: 'Marketing (nepovinné)', t: 'Nadpis na úvodní stránce: nechat „jako v e‑shopu“?', proc: 'Teď tam stojí „Revize a školení objednáte jako v e‑shopu“. Jenže v e‑shopu bývá u zboží cena, a tu na webu nechcete.', typ: 'one', jen: true, moznosti: ['Nechat „jako v e‑shopu“', 'Změnit na „jako v katalogu“', 'Zrušit a vymyslíme jiný nadpis'] },
+  { id: 'm-reference', sekce: 'Marketing (nepovinné)', t: 'Můžeme na webu ukázat, kde jste pracoval?', proc: 'Zákazníci se na webu nejvíc ptají: Můžu jim věřit? Pomůže, když ukážeme, kde jste pracoval, například elektrárny nebo stavby.', typ: 'one', jen: true, moznosti: ['Ano, můžete uvést názvy firem nebo staveb', 'Jen druhy míst (elektrárny, stavby, plavební komory)', 'Zatím jen obecně'] },
+  { id: 'm-lisite', sekce: 'Marketing (nepovinné)', t: 'Čím se lišíte od konkurence?', proc: 'Napište, co vy děláte a konkurence ne, nebo co děláte jinak. Klidně jednou větou, vlastními slovy.', typ: 'text', ph: 'Např. protokol předáme hned na místě…' },
+  { id: 'm-video', sekce: 'Marketing (nepovinné)', t: 'Video o firmě: je to něco pro vás?', proc: 'Video dokáže zvýšit důvěru, ale musí být profesionální a zaměřené na propagaci a důvěryhodnost. Chce to scénář, záběry a produkci. Zatím žádné nemáme, takže nic nemusíte. Je to jen možnost do budoucna.', typ: 'one', jen: true, moznosti: ['Zatím ne', 'Později, až bude čas a rozpočet', 'Chci a mám nápad (napíšu níže)'], jineL: 'Váš nápad na video (nepovinné)' },
   { id: 'jine', sekce: 'Na závěr', t: 'Chcete nám ještě něco říct?', proc: 'Cokoli k webu. Nebo nic, to je taky v pořádku.', typ: 'text', ph: '' },
 ];
 const N = otazky.length;
@@ -46,14 +52,14 @@ const N = otazky.length;
       <div class="dq-card dq-intro" data-screen="intro">
         <span class="dq-hi" aria-hidden="true">👋</span>
         <h1>Dobrý den, Roberte</h1>
-        <p class="dq-lead">Web je skoro hotový. Máme ještě pár posledních otázek, hlavně ke kontaktům a týmu. Pomůžou nám, aby na webu bylo všechno přesně podle vás.</p>
+        <p class="dq-lead">Web je skoro hotový. Máme ještě pár posledních otázek. Nejdřív k webu (kontakty, tým, důvěryhodnost), na konci pár krátkých k marketingu, tedy kam by propagace měla směřovat. Pomůžou nám, aby bylo všechno přesně podle vás.</p>
         <ul class="dq-points">
           <li><Icon name="message-circle" size={20} /> Skoro všude stačí jen klikat. Psát nemusíte nic.</li>
           <li><Icon name="circle-help" size={20} /> Když nevíte, klikněte na „Nevím, doplním později“. To je úplně v pořádku.</li>
           <li><Icon name="skip-forward" size={20} /> Každou otázku můžete přeskočit.</li>
           <li><Icon name="save" size={20} /> Vše se samo ukládá. Můžete přestat a vrátit se později.</li>
         </ul>
-        <p class="dq-time"><Icon name="clock" size={16} /> Zabere to asi 5 minut.</p>
+        <p class="dq-time"><Icon name="clock" size={16} /> Zabere to asi 7 minut.</p>
         <div class="dq-actions">
           <button type="button" class="btn btn--yellow" data-start>Začít <Icon name="arrow-right" size={18} /></button>
           <button type="button" class="btn btn--ghost" data-continue hidden>Pokračovat, kde jsem skončil <Icon name="arrow-right" size={18} /></button>
@@ -63,6 +69,7 @@ const N = otazky.length;
       <!-- Otázky -->
       {otazky.map((q, i) => (
         <div class="dq-card dq-q" data-screen={String(i)} data-q={q.id} data-typ={q.typ} data-jen={q.jen ? '' : undefined} hidden>
+          {q.uvod && <p class="dq-uvod"><Icon name="megaphone" size={18} /> {q.uvod}</p>}
           <p class="dq-sekce">{q.sekce}</p>
           <h2>{q.t}</h2>
           <p class="dq-proc"><Icon name="info" size={16} /> {q.proc}</p>
@@ -271,6 +278,8 @@ const N = otazky.length;
   .dq-opts--many .dq-opt__box { border-radius: 8px; }
   .dq-opt[aria-pressed="true"] { border-color: var(--blue); background: rgba(27,132,224,.18); }
   .dq-opt[aria-pressed="true"] .dq-opt__box { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .dq-uvod { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 18px; padding: 14px 16px; border-radius: 16px; background: rgba(255,214,0,.1); border: 1px solid rgba(255,214,0,.35); font-size: .98rem; line-height: 1.5; }
+  .dq-uvod :global(svg) { flex: none; margin-top: .15rem; color: var(--yellow); }
   .dq-hint { margin: .7rem 0 0; color: var(--muted); font-size: .9rem; }
   .dq-text { font-size: 1.05rem; }
   .dq-fields { display: grid; gap: 14px; }
