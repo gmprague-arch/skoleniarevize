@@ -21,19 +21,24 @@ const volby = [
     <div class="container pq-hero__in">
       <p class="eyebrow">Poptávka</p>
       <h1>Vaše poptávka</h1>
-      <p class="lead">Vyberte, co potřebujete, jako v e‑shopu. Služby nabízíme firmám a organizacím. Nic neplatíte, nabídku a termín pošleme do druhého pracovního dne.</p>
-      <ol class="pq-steps" aria-label="Kroky">
-        <li data-stepnav="1" class="is-on"><span><b>1</b><Icon name="check" size={16} stroke={3} /></span>Co chcete</li>
-        <li data-stepnav="2"><span><b>2</b><Icon name="check" size={16} stroke={3} /></span>Výběr položek</li>
-        <li data-stepnav="3"><span><b>3</b><Icon name="check" size={16} stroke={3} /></span>Kontakt a místo</li>
-        <li data-stepnav="4"><span><b>4</b><Icon name="check" size={16} stroke={3} /></span>Odeslání</li>
-      </ol>
+      <p class="lead">Vyberte revize nebo školení, napište počet zařízení či lidí a odešlete. Služby nabízíme firmám a organizacím. Poptávka je nezávazná a nic neplatíte.</p>
+      <ul class="pq-hero__pts">
+        <li><Icon name="file-text" size={18} /> Cenu a návrh termínu pošleme do druhého pracovního dne</li>
+        <li><Icon name="message-circle-question" size={18} /> Nevíte si rady? Vyberte „Nevím, poraďte mi“, stačí telefon</li>
+        <li><Icon name="shield-check" size={18} /> Údaje použijeme jen k vyřízení poptávky</li>
+      </ul>
     </div>
   </section>
 
   <section class="section section--paper pq-sec">
     <div class="container pq" data-pq data-web3={WEB3} data-email={firma.email}>
       <div class="pq__main">
+        <ol class="pq-steps" aria-label="Kroky">
+          <li data-stepnav="1" class="is-on"><span><b>1</b><Icon name="check" size={16} stroke={3} /></span>Co chcete</li>
+          <li data-stepnav="2"><span><b>2</b><Icon name="check" size={16} stroke={3} /></span>Výběr položek</li>
+          <li data-stepnav="3"><span><b>3</b><Icon name="check" size={16} stroke={3} /></span>Kontakt a místo</li>
+          <li data-stepnav="4"><span><b>4</b><Icon name="check" size={16} stroke={3} /></span>Odeslání</li>
+        </ol>
         <!-- KROK 1 -->
         <div class="pq-panel" data-step="1">
           <h2>S čím vám pomůžeme?</h2>
@@ -116,6 +121,7 @@ const volby = [
         <div class="pq-panel" data-step="4" hidden>
           <h2>Zkontrolujte a odešlete</h2>
           <div class="pq-sum" data-souhrn></div>
+          <p class="pq-safe"><Icon name="shield-check" size={18} /> Svěřte to nám. Ozveme se osobně, bez automatů a bez spamu. Údaje použijeme jen k vyřízení vaší poptávky.</p>
           <p class="pq-gdpr">Odesláním souhlasíte se zpracováním údajů pro vyřízení poptávky. Více v <a href="/ochrana-osobnich-udaju">zásadách ochrany osobních údajů</a>. Poptávka je nezávazná.</p>
           <p class="pq-err" hidden></p>
           <div class="pq-nav"><button type="button" class="btn btn--ghost" data-back><Icon name="arrow-left" size={18} /> Upravit</button><button type="button" class="btn btn--yellow" data-send>Odeslat poptávku <Icon name="send" size={18} /></button></div>
@@ -177,6 +183,15 @@ const volby = [
     root.querySelectorAll<HTMLElement>('[data-strom]').forEach((s) => (s.hidden = f !== 'vse' && s.dataset.strom !== f));
   };
 
+  // Kontrola e‑mailu a telefonu (CZ/SK)
+  const EMAIL_OK = (v: string) => /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(v.trim());
+  const TEL_OK = (v: string) => {
+    let d = v.replace(/[\s\-()./]/g, '');
+    if (d.startsWith('00')) d = '+' + d.slice(2);
+    if (/^\+42[01]/.test(d)) d = d.slice(4); else if (/^0\d{9}$/.test(d)) d = d.slice(1); // SK: 0905…
+    if (!/^\d{9}$/.test(d)) return false;
+    return /^[2-9]/.test(d); // CZ: 2xx–5xx pevné, 60x/7xx mobil; SK: 2–5 pevné, 9xx mobil
+  };
   // Režim „Nevím, poraďte mi“: bez výběru položek, stačí e‑mail nebo telefon
   const setPoradit = (on: boolean) => {
     root.classList.toggle('is-poradit', on);
@@ -220,7 +235,7 @@ const volby = [
     const nx = (e.target as HTMLElement).closest<HTMLElement>('[data-next]');
     if (nx) {
       const jine = (root.querySelector('#pq-jine') as HTMLTextAreaElement).value.trim();
-      if (!cart.get().length && !jine) { alertBox('Vyberte aspoň jednu položku, nebo popište, co potřebujete.', 2); return; }
+      if (!cart.get().length && !jine) { alertBox('Zatím nemáte vybranou žádnou položku. Přidejte aspoň jednu tlačítkem <b>+</b> u revize nebo školení, nebo do pole níže napište, co potřebujete. Nevíte? Vraťte se a zvolte „Nevím, poraďte mi“.', 2); const t = root.querySelector('#pq-jine') as HTMLElement; t.classList.add('is-bad'); setTimeout(() => t.classList.remove('is-bad'), 2500); return; }
       go(Number(nx.dataset.next));
     }
     if ((e.target as HTMLElement).closest('[data-back]')) go(step === 2 || (step === 3 && volba === 'poradit') ? 1 : step - 1);
@@ -230,7 +245,7 @@ const volby = [
   const alertBox = (msg: string, s: number) => {
     let el = panels.find((p) => Number(p.dataset.step) === s)!.querySelector<HTMLElement>('.pq-err');
     if (!el) { el = document.createElement('p'); el.className = 'pq-err'; panels.find((p) => Number(p.dataset.step) === s)!.querySelector('.pq-nav')!.before(el); }
-    el.innerHTML = msg; el.hidden = false;
+    el.innerHTML = msg; el.hidden = false; el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   // Krok 3: kontrola formuláře
@@ -239,16 +254,21 @@ const volby = [
     e.preventDefault();
     let ok = true;
     form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => {
-      const bad = !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));
+      const bad = !el.value.trim() || (el.type === 'email' && !EMAIL_OK(el.value)) || (el.type === 'tel' && !TEL_OK(el.value));
       el.classList.toggle('is-bad', bad); if (bad && ok) { el.focus(); ok = false; }
     });
+    const emI = form.querySelector<HTMLInputElement>('#f-email')!, telI = form.querySelector<HTMLInputElement>('#f-tel')!;
+    if (!ok && volba !== 'poradit') {
+      const msg = emI.value.trim() && !EMAIL_OK(emI.value) ? 'E‑mail nevypadá správně. Zkontrolujte zavináč a doménu, např. jan@firma.cz.' : telI.value.trim() && !TEL_OK(telI.value) ? 'Telefon nevypadá správně. Napište 9 číslic, např. 602 123 456, případně s předvolbou +420 nebo +421.' : 'Vyplňte prosím povinná pole označená hvězdičkou.';
+      alertBox(msg, 3); return;
+    }
     if (volba === 'poradit') {
       const em = form.querySelector<HTMLInputElement>('#f-email')!, tel = form.querySelector<HTMLInputElement>('#f-tel')!;
-      const emOk = /^\S+@\S+\.\S+$/.test(em.value.trim()), telOk = tel.value.replace(/\D/g, '').length >= 9;
-      const emBad = !!em.value.trim() && !emOk;
-      ok = (emOk || telOk) && !emBad;
-      em.classList.toggle('is-bad', emBad || (!emOk && !telOk)); tel.classList.toggle('is-bad', !emOk && !telOk);
-      if (!ok) { alertBox(emBad ? 'E‑mail nevypadá správně, zkontrolujte ho prosím.' : 'Napište prosím e‑mail nebo telefon, ať se vám můžeme ozvat.', 3); (emBad ? em : em).focus(); return; }
+      const emOk = EMAIL_OK(em.value), telOk = TEL_OK(tel.value);
+      const emBad = !!em.value.trim() && !emOk, telBad = !!tel.value.trim() && !telOk;
+      ok = (emOk || telOk) && !emBad && !telBad;
+      em.classList.toggle('is-bad', emBad || (!emOk && !telOk)); tel.classList.toggle('is-bad', telBad || (!emOk && !telOk));
+      if (!ok) { alertBox(emBad ? 'E‑mail nevypadá správně. Zkontrolujte zavináč a doménu, např. jan@firma.cz.' : telBad ? 'Telefon nevypadá správně. Napište 9 číslic, např. 602 123 456, případně s předvolbou +420 nebo +421.' : 'Napište prosím e‑mail nebo telefon, ať se vám můžeme ozvat.', 3); (emBad || !telBad ? em : tel).focus(); return; }
     }
     if (!ok) { alertBox('Vyplňte prosím povinná pole označená hvězdičkou.', 3); return; }
     (form.querySelector('.pq-err') as HTMLElement).hidden = true;
@@ -306,18 +326,25 @@ const volby = [
 </script>
 
 <style>
+  .pq-safe { display: flex; gap: 10px; align-items: center; margin: 14px 0 8px; color: #fff; font-weight: 600; }
+  .pq-safe :global(svg) { color: var(--yellow); flex: none; }
   .pq-poradit { margin-bottom: 18px; }
   .pq-poradit__lead { display: flex; gap: 10px; align-items: center; margin: 0 0 14px; padding: 12px 16px; border-radius: 14px; background: rgba(27,132,224,.12); border: 1px solid rgba(27,132,224,.35); }
   .pq-opt { font-weight: 500; color: var(--muted); }
   .pq-done__hlid { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 0 auto 1.4rem; max-width: 56ch; padding: 12px 16px; border-radius: 14px; background: rgba(255,198,26,.12); border: 1px solid rgba(255,198,26,.4); }
   .pq-hero { background: var(--ink); color: #fff; padding: calc(100px + var(--hero-pad)) 0 clamp(24px, 3vw, 40px); margin-top: -100px; position: relative; overflow: hidden; scroll-margin-top: 100px; }
   .pq-hero__in { position: relative; z-index: 1; }
+  .pq-hero__in > * { max-width: 640px; }
+  .pq-hero__pts { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  .pq-hero__pts li { display: flex; gap: .6rem; align-items: center; color: #fff; font-weight: 600; }
+  .pq-hero__pts :global(svg) { color: var(--yellow); flex: none; }
+  .pq__main > .pq-steps { margin-bottom: 18px; }
   .pq-hero .crumbs { position: absolute; top: calc(-1 * var(--hero-pad) + 10px); margin: 0; }
   .pq-hero h1 { font-size: clamp(2rem, 3.8vw, 3.2rem); letter-spacing: -.04em; }
   .pq-hero::after { content: ''; position: absolute; width: 900px; height: 900px; right: -300px; top: -520px; background: radial-gradient(circle, rgba(27,132,224,.35), transparent 60%); pointer-events: none; }
   .pq-hero .container { position: relative; z-index: 1; }
   .pq-hero h1 { margin-bottom: .3em; }
-  .pq-hero .lead { color: var(--muted-dark); margin-bottom: 1.6rem; }
+  .pq-hero .lead { color: var(--muted-dark); margin-bottom: 1.1rem; }
   .pq-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .pq-steps li { display: flex; align-items: center; gap: .6rem; padding: .75rem .9rem; border-radius: 14px; background: rgba(10,17,32,.78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line-dark); font: 700 .92rem/1.2 var(--font-head); color: var(--muted-dark); transition: background .3s, color .3s, border-color .3s; }
   .pq-steps span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); flex: none; font-size: .85rem; transition: background .3s, color .3s; }

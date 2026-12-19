@@ -61,7 +61,7 @@ const rychle = [
       <ul class="hero__why" data-reveal style="--d:6">
         <li><Icon name="calendar-check" size={18} /> Termín obvykle do týdne</li>
         <li><Icon name="printer" size={18} /> Protokol hned na místě</li>
-        <li><Icon name="id-card" size={18} /> Plastové průkazy po školení</li>
+        <li><Icon name="id-card" size={18} /> Průkaz pro každého proškoleného</li>
         <li><Icon name="bell-ring" size={18} /> Termíny pohlídáme</li>
       </ul>
     </div>
@@ -104,12 +104,7 @@ const rychle = [
           </li>
         ))}
       </ol>
-    </div>
-  </section>
-
-  <section class="section hlid-sec">
-    <div class="container">
-      <div class="hlid" data-reveal>
+      <div class="hlid hlid--in" data-reveal>
         <span class="hlid__ico" aria-hidden="true"><Icon name="bell-ring" size={34} /></span>
         <div class="hlid__txt">
           <h2>Nemusíte si hlídat termíny. My to uděláme.</h2>
@@ -120,6 +115,7 @@ const rychle = [
     </div>
   </section>
 
+
   <section class="section trust-sec">
     <div class="container trust">
       <aside class="trust__who" data-reveal>
@@ -127,7 +123,7 @@ const rychle = [
         <div class="trust__who-txt">
           <p class="trust__role">{robert.role}</p>
           <h3>{robert.jmeno}</h3>
-          <p>V oboru od roku 2008. Zákazníci se k nám vracejí kvůli pravidelnému servisu, přehledně zpracovaným dokladům a plastovým průkazům po školení.</p>
+          <p>V oboru od roku 2008. Zákazníci se k nám vracejí, protože se o termíny staráme za ně, doklady mají vždy v pořádku a každý proškolený dostane pevný průkaz do peněženky.</p>
           <a href={firma.telefonHref} class="btn btn--yellow"><Icon name="phone" size={18} /> {firma.telefon}</a>
         </div>
       </aside>
@@ -140,8 +136,8 @@ const rychle = [
           ))}
         </ul>
         <div class="trust__docs">
-          <figure data-reveal style="--d:6"><img src="/img/foto/ukazka-plastovy-prukaz-960.webp" srcset="/img/foto/ukazka-plastovy-prukaz-480.webp 480w, /img/foto/ukazka-plastovy-prukaz-960.webp 960w" sizes="(max-width: 900px) 90vw, 420px" alt="Ukázka plastového průkazu po školení" loading="lazy" decoding="async" width="960" height="720" /><figcaption><b>Plastový průkaz</b> po každém školení obsluhy</figcaption></figure>
-          <figure data-reveal style="--d:7"><img src="/img/foto/ukazka-revizni-protokol-960.webp" srcset="/img/foto/ukazka-revizni-protokol-480.webp 480w, /img/foto/ukazka-revizni-protokol-960.webp 960w" sizes="(max-width: 900px) 90vw, 420px" alt="Ukázka revizní zprávy" loading="lazy" decoding="async" width="960" height="720" /><figcaption><b>Přehledná revizní zpráva</b> předaná hned na místě</figcaption></figure>
+          <figure data-reveal style="--d:6"><img src="/img/foto/ukazka-plastovy-prukaz-960.webp" srcset="/img/foto/ukazka-plastovy-prukaz-480.webp 480w, /img/foto/ukazka-plastovy-prukaz-960.webp 960w" sizes="(max-width: 900px) 90vw, 420px" alt="Ukázka plastového průkazu po školení" loading="lazy" decoding="async" width="960" height="720" /><figcaption><b>Průkaz pro každého</b>, kdo absolvuje školení obsluhy</figcaption></figure>
+          <figure data-reveal style="--d:7"><img src="/img/foto/ukazka-revizni-protokol-960.webp" srcset="/img/foto/ukazka-revizni-protokol-480.webp 480w, /img/foto/ukazka-revizni-protokol-960.webp 960w" sizes="(max-width: 900px) 90vw, 420px" alt="Ukázka revizní zprávy" loading="lazy" decoding="async" width="960" height="720" /><figcaption><b>Revizní zprávu dostanete hned</b>, ještě než odjedeme</figcaption></figure>
         </div>
         <div class="trust__certs" data-reveal style="--d:6">
           {osvedceni.slice(0, 4).map((o) => <a href={`/osvedceni/${o.slug}`}><Icon name="badge-check" size={16} /><span><b>{o.typ}</b>{o.nazev}</span></a>)}
@@ -254,7 +250,7 @@ const rychle = [
   .quick a :global(svg) { color: var(--blue-2); }
   .quick a:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); transform: translateY(-2px); }
   .quick a:hover :global(svg) { color: var(--ink); }
-  .hlid-sec { padding-top: 0; }
+  .hlid--in { margin-top: clamp(28px, 3vw, 44px); }
   .hlid { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px); padding: clamp(24px, 3vw, 40px); border-radius: 28px; background: linear-gradient(120deg, rgba(255,198,26,.14), rgba(27,132,224,.10)); border: 1px solid rgba(255,198,26,.35); }
   .hlid__ico { flex: none; width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; background: var(--yellow); color: var(--ink); }
   .hlid__txt { flex: 1; }
