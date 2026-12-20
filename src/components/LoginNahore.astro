@@ -1,0 +1,23 @@
+---
+// Přihlašovací okno, které na počítači začíná ve výšce nadpisu v záhlaví (Klientská zóna i E‑learning, Mirkovo přání 20. 12.)
+import LoginCard from './LoginCard.astro';
+interface Props { title?: string; sub?: string }
+const { title, sub } = Astro.props;
+---
+<div data-reveal style="--d:1" class="login-nahore" data-login-nahore><LoginCard title={title} sub={sub} /></div>
+<script>
+  const card = document.querySelector<HTMLElement>('[data-login-nahore]');
+  const h1 = document.querySelector<HTMLElement>('h1');
+  const fit = () => {
+    if (!card || !h1) return;
+    card.style.marginTop = '0px';
+    if (!matchMedia('(min-width: 981px)').matches) return;
+    const d = h1.getBoundingClientRect().top - card.getBoundingClientRect().top;
+    card.style.marginTop = Math.min(0, Math.round(d)) + 'px';
+  };
+  fit(); addEventListener('resize', fit); addEventListener('load', fit);
+</script>
+<style>
+  .login-nahore { position: relative; z-index: 3; }
+  .login-nahore :global(.kz__card) { background: linear-gradient(160deg, rgba(22,34,58,.96), rgba(12,20,38,.96)); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+</style>

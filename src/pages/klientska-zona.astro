@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
-import LoginCard from '../components/LoginCard.astro';
+import LoginNahore from '../components/LoginNahore.astro';
 import { firma } from '../data/site';
 const ucastnik = [
   { i: 'graduation-cap', t: 'Absolvovaná školení', p: 'Přehled všech vašich školení s datem a výsledkem testu.' },
@@ -31,23 +31,10 @@ const firmaFce = [
           </div>
         </div>
       </div>
-      <div data-reveal style="--d:1" class="kz__login" data-kz-login><LoginCard /></div>
+      <LoginNahore title="Přihlášení do klientské zóny" />
     </div>
   </section>
 </Base>
-<script>
-  // Desktop: přihlášení začíná ve stejné výšce jako nadpis v záhlaví (Mirkovo přání 20. 12.)
-  const card = document.querySelector<HTMLElement>('[data-kz-login]');
-  const h1 = document.querySelector<HTMLElement>('h1');
-  const fit = () => {
-    if (!card || !h1) return;
-    card.style.marginTop = '0px';
-    if (!matchMedia('(min-width: 981px)').matches) return;
-    const d = h1.getBoundingClientRect().top - card.getBoundingClientRect().top;
-    card.style.marginTop = Math.min(0, Math.round(d)) + 'px';
-  };
-  fit(); addEventListener('resize', fit); addEventListener('load', fit);
-</script>
 <style>
   .kz-sec { padding-top: clamp(20px, 3vw, 40px); }
   .kz__in { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
@@ -61,7 +48,5 @@ const firmaFce = [
   .kz__list small { display: block; color: #c0ccdf; font-size: .86rem; line-height: 1.45; margin-top: .15rem; }
   .kz__ico { width: 36px; height: 36px; flex: none; border-radius: 10px; display: grid; place-items: center; background: rgba(58,162,255,.14); color: var(--blue-2); border: 1px solid rgba(58,162,255,.22); }
   .kz__in { align-items: start; }
-  .kz__login { position: relative; z-index: 3; }
-  .kz__login :global(.kz__card) { background: linear-gradient(160deg, rgba(22,34,58,.96), rgba(12,20,38,.96)); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 </style>
 
