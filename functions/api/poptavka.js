@@ -43,7 +43,7 @@ export async function onRequestPost({ request, env }) {
     const rows = Object.entries(data).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#5b6678;vertical-align:top">${esc(NAZVY[k] || k)}</td><td style="padding:4px 0;white-space:pre-line"><b>${esc(v)}</b></td></tr>`).join('');
     const kdo = data.firma || data.jmeno || data.email || data.telefon;
     const komu = (env.MAIL_TO || 'info@skoleniarevize.cz').split(',').map((a) => a.trim()).filter(Boolean);
-    const subject = `🚨 ${poradit ? 'PORADIT' : 'NOVÁ POPTÁVKA'}: volejte ${data.telefon || data.email} – ${kdo}`;
+    const subject = `🚨 ALARM – ${poradit ? 'PORADIT' : 'NOVÁ POPTÁVKA'}: volejte ${data.telefon || data.email} – ${kdo}`;
     const bcc = (env.MAIL_BCC || '').split(',').map((a) => a.trim()).filter(Boolean);
     const res = await send(env.RESEND_API_KEY, { from, to: komu, bcc: bcc.length ? bcc : undefined, reply_to: data.email || undefined, subject, html: alarm(data, rows, poradit) });
     odeslano = res.ok;
