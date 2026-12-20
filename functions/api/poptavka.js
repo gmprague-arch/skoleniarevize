@@ -40,12 +40,14 @@ export async function onRequestPost({ request, env }) {
   if (env.POPTAVKY) { await env.POPTAVKY.put('poptavka:' + id, JSON.stringify(zaznam)); ulozeno = true; }
   if (env.RESEND_API_KEY) {
     const from = env.MAIL_FROM || 'Web skoleniarevize.cz <web@skoleniarevize.cz>';
-    const rows = Object.entries(data).map(([k, v]) => `<tr><td style="padding:4px 14px 4px 0;color:#5b6678;vertical-align:top;font-family:Arial,Helvetica,sans-serif;font-size:15px">${esc(NAZVY[k] || k)}</td><td style="padding:4px 0;white-space:pre-line;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#0a1120"><b>${esc(v)}</b></td></tr>`).join('');
+    const rows = Object.entries(data).map(([k, v]) => `<tr><td width="170" style="padding:8px 14px 8px 0;border-bottom:1px solid #e3e8ef;color:#5b6678;vertical-align:top;font-family:Arial,Helvetica,sans-serif;font-size:14px">${esc(NAZVY[k] || k)}</td><td style="padding:8px 0;border-bottom:1px solid #e3e8ef;white-space:pre-line;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#0a1120">${esc(v)}</td></tr>`).join('');
     const kdo = data.firma || data.jmeno || data.email || data.telefon;
     const komu = (env.MAIL_TO || 'info@skoleniarevize.cz').split(',').map((a) => a.trim()).filter(Boolean);
-    const subject = `🚨 ALARM – ${poradit ? 'PORADIT' : 'NOVÁ POPTÁVKA'}: volejte ${data.telefon || data.email} – ${kdo}`;
+    const subject = `🚨 ${poradit ? 'Žádost o radu' : 'Poptávka'}: ${kdo}${data.sluzba ? ' – ' + data.sluzba : ''}`;
     const bcc = (env.MAIL_BCC || '').split(',').map((a) => a.trim()).filter(Boolean);
-    const res = await send(env.RESEND_API_KEY, { from, to: komu, bcc: bcc.length ? bcc : undefined, reply_to: data.email || undefined, subject, html: alarm(data, rows, poradit) });
+    const jmenoOd = (data.jmeno || data.firma || 'Zákazník').replace(/[<>"@,;]/g, '').slice(0, 60);
+    const adresaOd = (from.match(/<([^>]+)>/) || [, from])[1];
+    const res = await send(env.RESEND_API_KEY, { from: `${jmenoOd} (skoleniarevize.cz) <${adresaOd}>`, to: komu, bcc: bcc.length ? bcc : undefined, reply_to: data.email || undefined, subject, html: alarm(data, rows, poradit) });
     odeslano = res.ok;
 
     // Kopie zákazníkovi: jen když zadal e‑mail (s jen telefonem se nic neposílá)
@@ -64,25 +66,20 @@ export async function onRequestPost({ request, env }) {
   return json({ ok: true, id });
 }
 
-// E‑mail pro Roberta: červený pruh „alarm“, velká tlačítka Zavolat a Odpovědět, pod tím všechny údaje.
+// E‑mail pro Roberta: klidný bílý vzhled, tenká modrá linka, nenápadný odkaz Zavolat, pod tím přehled poptávky.
+// Robert odpovídá tlačítkem Odpovědět v Gmailu (reply_to = zákazník), poptávka tak zůstane v historii.
 // Pozor na Gmail: zahodí celý style, když v něm je zkratka `font:`. Proto jen tabulky, bgcolor a rozepsané vlastnosti.
 function alarm(d, rows, poradit) {
   const tel = (d.telefon || '').replace(/[^\d+]/g, '');
   const F = 'font-family:Arial,Helvetica,sans-serif;';
-  const btn = (href, text, bg) => `<td bgcolor="${bg}" style="background-color:${bg};border-radius:24px;padding:0"><a href="${href}" style="display:inline-block;padding:13px 22px;${F}font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none">${text}</a></td><td width="10" style="width:10px">&nbsp;</td>`;
-  const web = '<a href="https://www.skoleniarevize.cz" style="color:#ffffff;text-decoration:none">skoleniarevize.cz</a>';
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;margin:0 auto"><tr><td>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#d61f1f" style="background-color:#d61f1f;padding:18px 22px;border-radius:14px 14px 0 0;${F}color:#ffffff">
-    <div style="${F}font-size:22px;font-weight:bold;color:#ffffff">🚨 ${poradit ? 'Zákazník chce poradit' : 'Nová poptávka'}</div>
-    <div style="${F}font-size:14px;color:#ffffff;margin-top:4px">z webu ${web}</div>
-  </td></tr>
-  <tr><td bgcolor="#ffffff" style="background-color:#ffffff;border:2px solid #d61f1f;border-top:0;border-radius:0 0 14px 14px;padding:20px 22px;${F}color:#0a1120">
-    <p style="margin:0 0 6px;${F}font-size:16px;color:#0a1120"><b>Ozvěte se zákazníkovi co nejdřív.</b></p>
-    <p style="margin:0 0 16px;${F}font-size:20px;color:#0a1120"><b>${esc(d.firma || d.jmeno || '')}</b>${d.jmeno && d.firma ? ' · ' + esc(d.jmeno) : ''}</p>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>${tel ? btn('tel:' + tel, '📞 Zavolat ' + esc(d.telefon), '#d61f1f') : ''}${d.email ? btn('mailto:' + encodeURIComponent(d.email) + '?subject=' + encodeURIComponent('Vaše poptávka – Školení a revize'), '✉️ Odpovědět e‑mailem', '#1f6fd6') : ''}</tr></table>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;${F}font-size:15px;color:#0a1120">${rows}</table>
-  </td></tr></table>
-  <p style="margin:12px 0 0;text-align:center;${F}font-size:13px;color:#5b6678">Odesláno z formuláře na webu <a href="https://www.skoleniarevize.cz" style="color:#1f6fd6">skoleniarevize.cz</a> · Školení a revize, REVIZE KUBÍČEK s.r.o.</p>
+  const kdo = esc(d.firma || d.jmeno || d.email || d.telefon || '');
+  const kontakt = [tel ? `Zavolat: <a href="tel:${tel}" style="color:#1b84e0;text-decoration:none;font-weight:bold">${esc(d.telefon)}</a>` : '', d.email ? `E‑mail: <a href="mailto:${esc(d.email)}" style="color:#1b84e0;text-decoration:none">${esc(d.email)}</a>` : ''].filter(Boolean).join('&nbsp;&nbsp;·&nbsp;&nbsp;');
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;margin:0 auto"><tr><td bgcolor="#ffffff" style="background-color:#ffffff;border-top:3px solid #1b84e0;padding:22px 4px 8px;${F}color:#0a1120">
+    <div style="${F}font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#1b84e0;font-weight:bold">${poradit ? 'Žádost o radu' : 'Poptávka'} z webu skoleniarevize.cz</div>
+    <div style="${F}font-size:21px;font-weight:bold;color:#0a1120;margin-top:6px">${kdo}${d.jmeno && d.firma ? '<span style="font-weight:normal;color:#5b6678"> · ' + esc(d.jmeno) + '</span>' : ''}</div>
+    <div style="${F}font-size:15px;color:#0a1120;margin-top:8px">${kontakt}</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:18px;border-top:1px solid #e3e8ef;${F}font-size:15px;color:#0a1120">${rows}</table>
+    <p style="margin:18px 0 0;${F}font-size:13px;color:#5b6678">Na poptávku odpovíte tlačítkem Odpovědět, e‑mail půjde přímo zákazníkovi.</p>
   </td></tr></table>`;
 }
 
