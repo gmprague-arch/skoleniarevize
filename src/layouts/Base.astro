@@ -39,7 +39,7 @@ const fullTitle = title === 'home' ? 'Školení a revize | REVIZE KUBÍČEK s.r.
       const b = document.querySelector('.mcall'); const navs = document.querySelectorAll('.pq-nav');
       if (!b || !navs.length || !('IntersectionObserver' in window)) return;
       const vis = new Set();
-      const io = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); b.classList.toggle('is-up', vis.size > 0); }, { rootMargin: '0px 0px -0px 0px' });
+      const io = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); b.classList.toggle('is-up', vis.size > 0); document.querySelector('.totop')?.classList.toggle('is-up', vis.size > 0); }, { rootMargin: '0px 0px -0px 0px' });
       navs.forEach((n) => io.observe(n));
     })();
   </script>
@@ -78,10 +78,12 @@ const fullTitle = title === 'home' ? 'Školení a revize | REVIZE KUBÍČEK s.r.
   /* Tlačítko Zavolat: jen mobil, stále na očích */
   .mcall { display: none; }
   @media (max-width: 760px) {
-    .mcall { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 45; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: var(--yellow); color: var(--ink); font: 800 .95rem/1 var(--font-head); box-shadow: 0 14px 30px -10px rgba(0,0,0,.55), 0 0 0 1px rgba(10,17,32,.15); text-decoration: none; }
-    .mcall:active { transform: translateX(-50%) scale(.97); }
-    .mcall { transition: bottom .25s ease; }
-    .mcall.is-up { bottom: calc(96px + env(safe-area-inset-bottom)); }
+    .mcall { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 45; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: var(--yellow); color: var(--ink); font: 800 .95rem/1 var(--font-head); box-shadow: 0 14px 30px -10px rgba(0,0,0,.55), 0 0 0 1px rgba(10,17,32,.15); text-decoration: none; }
+    .mcall:active { transform: scale(.97); }
+    .totop { bottom: calc(78px + env(safe-area-inset-bottom)); right: 20px; }
+    .totop.is-up { opacity: 0; visibility: hidden; }
+    .mcall { transition: opacity .2s ease; }
+    .mcall.is-up { opacity: 0; pointer-events: none; }
     .footer { padding-bottom: 90px; }
   }
   .totop.is-on { opacity: 1; visibility: visible; transform: none; }

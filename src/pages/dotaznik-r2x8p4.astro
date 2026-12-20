@@ -130,6 +130,18 @@ const N = otazky.length;
   try { const s = JSON.parse(localStorage.getItem(STORE) || '{}'); ans = s.ans || {}; pos = s.pos || 'intro'; } catch {}
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ ans, pos })); } catch {} };
 
+  // Upozornění Mirkovi e‑mailem, když někdo dotazník otevře (jednou za návštěvu; ne lokálně a ne s ?bez-upozorneni)
+  try {
+    const host = location.hostname;
+    if (location.protocol.startsWith('http') && host !== 'localhost' && host !== '127.0.0.1' && !new URLSearchParams(location.search).has('bez-upozorneni') && !sessionStorage.getItem('dq-otevreno')) {
+      sessionStorage.setItem('dq-otevreno', '1');
+      const hotovo = Object.keys(ans).length;
+      const ua = navigator.userAgent;
+      const zarizeni = /iPhone|Android.*Mobile/.test(ua) ? 'mobil' : /iPad|Android/.test(ua) ? 'tablet' : 'počítač';
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ access_key: root.dataset.key, subject: '👀 Dotazník č. 2 právě někdo otevřel', from_name: 'Dotazník Školení a revize', 'Co se stalo': 'Někdo právě otevřel dotazník pro Roberta.', 'Kdy': new Date().toLocaleString('cs-CZ'), 'Zařízení': zarizeni, 'Už zodpovězeno': hotovo ? `${hotovo} z ${N} otázek (vrací se k rozpracovanému)` : 'zatím nic, otevírá poprvé' }) }).catch(() => {});
+    }
+  } catch {}
+
   const show = (id: string) => {
     pos = id; save();
     screens.forEach((s) => (s.hidden = s.dataset.screen !== id));
