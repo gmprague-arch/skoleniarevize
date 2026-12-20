@@ -39,7 +39,7 @@ export async function onRequestPost({ request, env }) {
 
   if (env.POPTAVKY) { await env.POPTAVKY.put('poptavka:' + id, JSON.stringify(zaznam)); ulozeno = true; }
   if (env.RESEND_API_KEY) {
-    const from = env.MAIL_FROM || 'web@skoleniarevize.cz';
+    const from = env.MAIL_FROM || 'Web skoleniarevize.cz <web@skoleniarevize.cz>';
     const rows = Object.entries(data).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#5b6678;vertical-align:top">${esc(NAZVY[k] || k)}</td><td style="padding:4px 0;white-space:pre-line"><b>${esc(v)}</b></td></tr>`).join('');
     const kdo = data.firma || data.jmeno || data.email || data.telefon;
     const komu = (env.MAIL_TO || 'info@skoleniarevize.cz').split(',').map((a) => a.trim()).filter(Boolean);
@@ -69,13 +69,14 @@ function alarm(d, rows, poradit) {
   const tel = (d.telefon || '').replace(/[^\d+]/g, '');
   const btn = (href, text, bg) => `<a href="${href}" style="display:inline-block;margin:0 8px 8px 0;padding:14px 22px;border-radius:999px;background:${bg};color:#fff;font:700 17px Arial,sans-serif;text-decoration:none">${text}</a>`;
   return `<div style="max-width:640px;margin:0 auto;font-family:Arial,sans-serif;color:#0a1120">
-  <div style="background:#d61f1f;color:#fff;padding:18px 22px;border-radius:14px 14px 0 0;font:800 22px Arial,sans-serif">🚨 ${poradit ? 'Zákazník chce poradit' : 'Nová poptávka z webu'}</div>
+  <div style="background:#d61f1f;color:#fff;padding:18px 22px;border-radius:14px 14px 0 0;font:800 22px Arial,sans-serif">🚨 ${poradit ? 'Zákazník chce poradit' : 'Nová poptávka'}<div style="font:600 14px Arial,sans-serif;opacity:.9;margin-top:4px">z webu skoleniarevize.cz</div></div>
   <div style="border:2px solid #d61f1f;border-top:0;border-radius:0 0 14px 14px;padding:20px 22px">
     <p style="margin:0 0 6px;font-size:16px"><b>Ozvěte se zákazníkovi co nejdřív.</b></p>
     <p style="margin:0 0 16px;font-size:20px"><b>${esc(d.firma || d.jmeno || '')}</b>${d.jmeno && d.firma ? ' · ' + esc(d.jmeno) : ''}</p>
     ${tel ? btn('tel:' + tel, '📞 Zavolat ' + esc(d.telefon), '#d61f1f') : ''}${d.email ? btn('mailto:' + encodeURIComponent(d.email) + '?subject=' + encodeURIComponent('Vaše poptávka – Školení a revize'), '✉️ Odpovědět e‑mailem', '#1f6fd6') : ''}
     <table style="margin-top:14px;font-size:15px">${rows}</table>
-  </div></div>`;
+  </div>
+  <p style="margin:12px 0 0;text-align:center;font-size:13px;color:#5b6678">Odesláno z formuláře na webu <a href="https://www.skoleniarevize.cz" style="color:#1f6fd6">skoleniarevize.cz</a> · Školení a revize, REVIZE KUBÍČEK s.r.o.</p></div>`;
 }
 
 function send(key, msg) {
