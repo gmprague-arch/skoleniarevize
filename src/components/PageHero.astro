@@ -30,7 +30,8 @@ const hasMid = !!foto && existsSync(`public/img/foto/${foto}-1600.webp`);
   .phero--foto .phero__grid { display: none; }
   .phero--foto::after { display: none; }
   .phero--foto { padding-bottom: clamp(36px, 4vw, 64px); }
-  @media (min-width: 1000px) { .phero--foto { min-height: calc(72px + var(--hero-h)); } }
+  /* 20. 12. (Mirek): obsah začíná cca 1 cm pod textem záhlaví, bez velké mezery */
+  @media (min-width: 1000px) { .phero--foto { padding-bottom: 6px; } .phero--foto :global(.hfoto) { height: 100%; } }
   .phero--foto .phero__in > * { max-width: 640px; }
   @media (min-width: 1000px) {
     .phero--wide { min-height: clamp(440px, 44vw, 640px); }
