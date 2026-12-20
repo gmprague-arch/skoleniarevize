@@ -263,7 +263,7 @@ const rychle = [
   @media (max-width: 620px) { .bento { grid-template-columns: 1fr; } }
   .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.4vw, 18px); counter-reset: f; }
   .flow__s { position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 22px; padding: 26px 22px 24px; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
-  .flow__s:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .flow__s:hover { box-shadow: var(--shadow-lg); }
   .flow__s:not(:last-child)::after { content: ''; position: absolute; right: -14px; top: 50px; width: 18px; height: 18px; border-top: 2px solid var(--blue); border-right: 2px solid var(--blue); rotate: 45deg; opacity: .45; z-index: 1; }
   .flow__n { position: absolute; right: 18px; top: 14px; font: 800 3.2rem/1 var(--font-head); color: var(--paper); letter-spacing: -.04em; -webkit-text-stroke: 1px var(--line); }
   .flow__ico { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--ink); color: var(--yellow); margin-bottom: 1.2rem; transition: background .3s, color .3s, transform .4s var(--ease); }

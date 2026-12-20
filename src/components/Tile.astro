@@ -31,7 +31,7 @@ const hasMid = !!foto && existsSync(`public/img/foto/${foto}-1600.webp`);
   </div>
 </a>
 <style is:global>
-  .tile { position: relative; display: block; border-radius: 26px; overflow: hidden; color: #fff; background: var(--ink); isolation: isolate; min-height: 300px; box-shadow: 0 1px 2px rgba(10,17,32,.06), 0 20px 40px -24px rgba(10,17,32,.45); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .tile { position: relative; display: block; border-radius: 26px; overflow: hidden; color: #fff; background: var(--ink); isolation: isolate; min-height: 300px; box-shadow: 0 1px 2px rgba(10,17,32,.06), 0 20px 40px -24px rgba(10,17,32,.45); transition: box-shadow .5s var(--ease); }
   /* Jemný skleněný okraj kolem fotek (18. 12.) */
   .tile--glass::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 70px 6px rgba(10,17,32,.42);
@@ -39,10 +39,10 @@ const hasMid = !!foto && existsSync(`public/img/foto/${foto}-1600.webp`);
   .tile--glass { box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 24px 50px -26px rgba(0,0,0,.55), 0 0 40px -10px rgba(120,170,255,.12); }
   .tile--lg { min-height: clamp(340px, 34vw, 460px); }
   .tile--sm { min-height: 240px; }
-  .tile:hover { transform: translateY(-6px); box-shadow: 0 2px 4px rgba(10,17,32,.06), 0 40px 70px -30px rgba(10,17,32,.6); }
+  .tile:hover { box-shadow: 0 2px 4px rgba(10,17,32,.06), 0 40px 70px -30px rgba(10,17,32,.6); }
   .tile__media { position: absolute; inset: 0; z-index: -1; }
-  .tile__media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform 1.2s var(--ease), filter .6s; filter: saturate(.9); }
-  .tile:hover .tile__media img { transform: scale(1.09); filter: saturate(1.05); }
+  .tile__media img { width: 100%; height: 100%; object-fit: cover; transform: translateZ(0) scale(1.02); transition: transform .9s cubic-bezier(.22,.61,.36,1); will-change: transform; backface-visibility: hidden; }
+  .tile:hover .tile__media img { transform: translateZ(0) scale(1.06); }
   .tile__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,17,32,.15) 0%, rgba(10,17,32,.25) 40%, rgba(10,17,32,.92) 100%); }
   .tile--doc .tile__media { background: radial-gradient(120% 90% at 100% 0%, #2a3a5c, #0a1120); }
   .tile--doc .tile__media img.tile__doc { width: 62%; height: auto; position: absolute; right: -4%; top: 8%; transform: rotate(6deg); border-radius: 8px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); filter: none; }

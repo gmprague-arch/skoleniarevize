@@ -9,12 +9,17 @@ document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
 // Lesk sledující kurzor
 if (!reduce && matchMedia('(hover: hover)').matches) {
+  // jen karty, které lesk opravdu kreslí (.card); max. jednou za snímek, ať se nic netřese
+  let raf = 0, last: PointerEvent | null = null;
   document.addEventListener('pointermove', (ev) => {
-    const card = (ev.target as Element)?.closest?.('.card, [data-shine]') as HTMLElement | null;
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${ev.clientX - r.left}px`);
-    card.style.setProperty('--my', `${ev.clientY - r.top}px`);
+    last = ev; if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0; const e = last!; const card = (e.target as Element)?.closest?.('.card') as HTMLElement | null;
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${Math.round(e.clientX - r.left)}px`);
+      card.style.setProperty('--my', `${Math.round(e.clientY - r.top)}px`);
+    });
   }, { passive: true });
 }
 
