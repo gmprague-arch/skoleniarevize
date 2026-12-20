@@ -1,10 +1,10 @@
 ---
 // Tři cesty kontaktu: 1) zavolat, 2) rychle zanechat kontakt, 3) poptávkový formulář
 import Icon from './Icon.astro';
-import { firma } from '../data/site';
+import { firma, WEB3_KEYS } from '../data/site';
 interface Props { title?: string; compact?: boolean; inline?: boolean }
 const { title = 'Nenašli jste, co hledáte? Nevadí.', compact = false, inline = false } = Astro.props;
-const WEB3 = 'a6655ebc-4e0a-4e82-a96c-0a6bb2c7967d';
+const WEB3 = WEB3_KEYS.join(',');
 ---
 <div class:list={['qc', { 'qc--compact': compact, 'qc--inline': inline }]} data-qc data-web3={WEB3}>
   {!compact && !inline && <h3 class="qc__title">{title}</h3>}
@@ -41,9 +41,10 @@ const WEB3 = 'a6655ebc-4e0a-4e82-a96c-0a6bb2c7967d';
       const btn = form.querySelector('button')!; btn.classList.add('is-loading');
       let ok = false;
       try {
-        const body = { access_key: root.dataset.web3, subject: 'Rychlý kontakt z webu: ozvěte se mi', from_name: 'Web Školení a revize (test)', 'Jméno': fd.get('jmeno') || '', 'Telefon nebo e-mail': kontakt, 'S čím pomoct': fd.get('zprava') || '', 'Stránka': location.pathname };
-        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body) });
-        ok = r.ok && (await r.json()).success;
+        const test = /github\.io$/.test(location.hostname) || !location.protocol.startsWith('http') ? ' (TEST)' : '';
+        const body = { subject: `🚨 OZVĚTE SE${test}: ${kontakt}${fd.get('jmeno') ? ' – ' + fd.get('jmeno') : ''}`, from_name: '🚨 Školení a revize: rychlý kontakt', replyto: isMail ? kontakt : undefined, '🚨 Co udělat': 'Zákazník chce, abyste se mu ozvali. Zavolejte nebo napište co nejdřív.', [isMail ? '✉️ E-mail' : '📞 Telefon']: kontakt, 'Jméno': fd.get('jmeno') || '', 'S čím pomoct': fd.get('zprava') || '', 'Stránka': location.pathname };
+        const rs = await Promise.allSettled((root.dataset.web3 || '').split(',').filter(Boolean).map(async (k) => { const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ access_key: k, ...body }) }); return r.ok && (await r.json()).success; }));
+        ok = rs.some((r) => r.status === 'fulfilled' && r.value);
       } catch {}
       btn.classList.remove('is-loading');
       if (ok) { form.reset(); show('Děkujeme, máme to. Ozveme se vám co nejdřív.', true); }

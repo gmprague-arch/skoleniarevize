@@ -2,7 +2,8 @@
 // Volitelné bindingy (nastavují se v Cloudflare dashboardu → Pages → Settings):
 //   KV namespace  POPTAVKY        – ukládání poptávek (zobrazí se v /admin)
 //   Secret        RESEND_API_KEY  – odeslání e‑mailu přes Resend (https://resend.com)
-//   Variable      MAIL_TO         – adresa příjemce (výchozí info@skoleniarevize.cz)
+//   Variable      MAIL_TO         – příjemci, víc adres oddělte čárkou (např. info@skoleniarevize.cz,mirek@…); výchozí info@skoleniarevize.cz
+//   Variable      MAIL_BCC        – skrytá kopie (Robert ji nevidí), víc adres oddělte čárkou
 //   Variable      MAIL_FROM       – odesílatel ověřený v Resendu (např. web@skoleniarevize.cz)
 //   Variable      NABIDKA_DNY     – za kolik pracovních dnů se ozveme (věta v kopii zákazníkovi, výchozí 2)
 //   Variable      KOPIE_ZAKAZNIKOVI – "ne" vypne kopii poptávky zákazníkovi (jinak se posílá, pokud zadal e‑mail)
@@ -41,8 +42,10 @@ export async function onRequestPost({ request, env }) {
     const from = env.MAIL_FROM || 'web@skoleniarevize.cz';
     const rows = Object.entries(data).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#5b6678;vertical-align:top">${esc(NAZVY[k] || k)}</td><td style="padding:4px 0;white-space:pre-line"><b>${esc(v)}</b></td></tr>`).join('');
     const kdo = data.firma || data.jmeno || data.email || data.telefon;
-    const subject = poradit ? `Nová poptávka „Poraďte mi“: ${kdo}` : `Nová poptávka: ${data.sluzba || 'bez položek'} – ${kdo}`;
-    const res = await send(env.RESEND_API_KEY, { from, to: [env.MAIL_TO || 'info@skoleniarevize.cz'], reply_to: data.email || undefined, subject, html: `<h2>Nová poptávka z webu</h2><table>${rows}</table>` });
+    const komu = (env.MAIL_TO || 'info@skoleniarevize.cz').split(',').map((a) => a.trim()).filter(Boolean);
+    const subject = `🚨 ${poradit ? 'PORADIT' : 'NOVÁ POPTÁVKA'}: volejte ${data.telefon || data.email} – ${kdo}`;
+    const bcc = (env.MAIL_BCC || '').split(',').map((a) => a.trim()).filter(Boolean);
+    const res = await send(env.RESEND_API_KEY, { from, to: komu, bcc: bcc.length ? bcc : undefined, reply_to: data.email || undefined, subject, html: alarm(data, rows, poradit) });
     odeslano = res.ok;
 
     // Kopie zákazníkovi: jen když zadal e‑mail (s jen telefonem se nic neposílá)
@@ -51,7 +54,7 @@ export async function onRequestPost({ request, env }) {
       const lhuta = `Ozveme se do ${dny} ${dny === 1 ? 'pracovního dne' : 'pracovních dnů'}.`;
       const hlid = data.hlidat ? '<p>Termíny revizí a školení za vás pohlídáme. Ozveme se vám dřív, než platnost skončí.</p>' : '';
       await send(env.RESEND_API_KEY, {
-        from, to: [data.email], reply_to: env.MAIL_TO || 'info@skoleniarevize.cz',
+        from, to: [data.email], reply_to: komu[0],
         subject: 'Děkujeme za poptávku – Školení a revize',
         html: `<p>Dobrý den${data.jmeno ? ', ' + esc(data.jmeno) : ''},</p><p>děkujeme za vaši poptávku. <b>${esc(lhuta)}</b></p>${hlid}<p>Pro kontrolu posíláme kopii toho, co jste nám poslali:</p><table>${rows}</table><p>Spěcháte? Volejte +420 602 713 877.</p><p>S pozdravem<br>REVIZE KUBÍČEK s.r.o.</p>`,
       }).catch(() => {});
@@ -59,6 +62,20 @@ export async function onRequestPost({ request, env }) {
   }
   if (!ulozeno && !odeslano) return json({ ok: false, error: 'backend_not_configured' }, 503);
   return json({ ok: true, id });
+}
+
+// E‑mail pro Roberta: červený pruh „alarm“, velká tlačítka Zavolat a Odpovědět, pod tím všechny údaje.
+function alarm(d, rows, poradit) {
+  const tel = (d.telefon || '').replace(/[^\d+]/g, '');
+  const btn = (href, text, bg) => `<a href="${href}" style="display:inline-block;margin:0 8px 8px 0;padding:14px 22px;border-radius:999px;background:${bg};color:#fff;font:700 17px Arial,sans-serif;text-decoration:none">${text}</a>`;
+  return `<div style="max-width:640px;margin:0 auto;font-family:Arial,sans-serif;color:#0a1120">
+  <div style="background:#d61f1f;color:#fff;padding:18px 22px;border-radius:14px 14px 0 0;font:800 22px Arial,sans-serif">🚨 ${poradit ? 'Zákazník chce poradit' : 'Nová poptávka z webu'}</div>
+  <div style="border:2px solid #d61f1f;border-top:0;border-radius:0 0 14px 14px;padding:20px 22px">
+    <p style="margin:0 0 6px;font-size:16px"><b>Ozvěte se zákazníkovi co nejdřív.</b></p>
+    <p style="margin:0 0 16px;font-size:20px"><b>${esc(d.firma || d.jmeno || '')}</b>${d.jmeno && d.firma ? ' · ' + esc(d.jmeno) : ''}</p>
+    ${tel ? btn('tel:' + tel, '📞 Zavolat ' + esc(d.telefon), '#d61f1f') : ''}${d.email ? btn('mailto:' + encodeURIComponent(d.email) + '?subject=' + encodeURIComponent('Vaše poptávka – Školení a revize'), '✉️ Odpovědět e‑mailem', '#1f6fd6') : ''}
+    <table style="margin-top:14px;font-size:15px">${rows}</table>
+  </div></div>`;
 }
 
 function send(key, msg) {

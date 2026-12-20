@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import QuickContact from '../components/QuickContact.astro';
-import { firma, revize, revizeKategorie, skoleni, skoleniKategorie, clenPro } from '../data/site';
-const WEB3 = 'a6655ebc-4e0a-4e82-a96c-0a6bb2c7967d';
+import { WEB3_KEYS, firma, revize, revizeKategorie, skoleni, skoleniKategorie, clenPro } from '../data/site';
+const WEB3 = WEB3_KEYS.join(',');
 const stromy = [
   { typ: 'revize', nazev: 'Revize', kat: revizeKategorie.map((k) => ({ ...k, pol: revize.filter((r) => r.kat === k.slug).map((r) => ({ id: `revize:${r.slug}`, nazev: r.nazev, kratce: r.kratce, ikona: r.ikona, stav: r.stav })) })) },
   { typ: 'skoleni', nazev: 'Školení', kat: skoleniKategorie.map((k) => ({ ...k, pol: skoleni.filter((s) => s.kat === k.slug).map((s) => ({ id: `skoleni:${s.slug}`, nazev: s.nazev, kratce: s.kratce, ikona: s.ikona, stav: undefined })) })) },
@@ -293,6 +293,12 @@ const volby = [
       <div class="pq-sum__box"><h3>Kontakt</h3><p><strong>${esc(d.jmeno || 'bez jména')}</strong>${d.firma ? `, ${esc(d.firma)}` : ''}${d.ico ? `, IČO ${esc(d.ico)}` : ''}<br>${[d.email, d.telefon].filter(Boolean).map(esc).join(' · ')}<br>Místo: ${esc(d.misto || 'neuvedeno')}${d.termin ? `<br>Termín: ${esc(d.termin)}` : ''}${d.zprava ? `<br>Poznámka: ${esc(d.zprava)}` : ''}${d.hlidat ? '<br>Hlídat termíny: ano' : ''}${d.konec_platnosti ? `<br>Konec platnosti: ${esc(d.konec_platnosti)}` : ''}</p></div>`;
   };
 
+  // Web3Forms: pošle na každý klíč (každý klíč = jiná adresa). Úspěch, když projde aspoň jeden.
+  async function web3All(keys: string, body: Record<string, unknown>) {
+    const rs = await Promise.allSettled(keys.split(',').filter(Boolean).map(async (k) => { const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ access_key: k, ...body }) }); return r.ok && (await r.json()).success; }));
+    return rs.some((r) => r.status === 'fulfilled' && r.value);
+  }
+
   // Krok 4: odeslání (backend → Web3Forms → e‑mail)
   root.querySelector('[data-send]')!.addEventListener('click', async (e) => {
     const btn = e.currentTarget as HTMLButtonElement;
@@ -304,9 +310,10 @@ const volby = [
     }
     if (!ok) {
       try {
-        const body = { access_key: root.dataset.web3, subject: `${d.volba === 'poradit' ? 'Poradit' : 'Poptávka'} z testovacího webu: ${d.firma || d.jmeno || d.email || d.telefon}`, from_name: 'Web Školení a revize (test)', replyto: d.email || undefined, 'Kontakt': d.jmeno, 'Firma': d.firma, 'IČO': d.ico || '', 'E-mail': d.email, 'Telefon': d.telefon, 'Místo': d.misto, 'Termín': d.termin || '', 'Fakturace': d.fakturace || '', 'Položky': d.polozky || '—', 'Jiné': d.jine || '', 'Poznámka': d.zprava || '', 'Hlídat termíny': d.hlidat ? 'ano' : 'ne', 'Konec platnosti': d.konec_platnosti || '', 'Typ': d.volba === 'poradit' ? 'Nevím, poraďte mi' : d.typ, 'S čím poradit': d.popis || '' };
-        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body) });
-        ok = r.ok && (await r.json()).success;
+        const test = /github\.io$/.test(location.hostname) || !location.protocol.startsWith('http') ? ' (TEST)' : '';
+        const kdo = d.firma || d.jmeno || d.email || d.telefon;
+        const body = { subject: `🚨 ${d.volba === 'poradit' ? 'PORADIT' : 'NOVÁ POPTÁVKA'}${test}: volejte ${d.telefon || d.email} – ${kdo}`, from_name: '🚨 Školení a revize: poptávka', replyto: d.email || undefined, '🚨 Co udělat': 'Zavolejte nebo odpovězte zákazníkovi co nejdřív.', '📞 Telefon': d.telefon || '—', '✉️ E-mail': d.email || '—', 'Kontakt': d.jmeno, 'Firma': d.firma, 'IČO': d.ico || '', 'Typ': d.volba === 'poradit' ? 'Nevím, poraďte mi' : d.typ, 'Položky': d.polozky || '—', 'Jiné': d.jine || '', 'S čím poradit': d.popis || '', 'Místo': d.misto, 'Termín': d.termin || '', 'Fakturace': d.fakturace || '', 'Poznámka': d.zprava || '', 'Hlídat termíny': d.hlidat ? 'ano' : 'ne', 'Konec platnosti': d.konec_platnosti || '' };
+        ok = await web3All(root.dataset.web3!, body);
       } catch {}
     }
     btn.disabled = false; btn.classList.remove('is-loading');

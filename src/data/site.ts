@@ -2,6 +2,9 @@
 
 // Google Analytics 4 – měřicí ID (G-XXXXXXX). Prázdné = měření vypnuté.
 export const GA_ID = '';
+// Web3Forms: jeden klíč = jedna adresa příjemce (zdarma bez kopie). Formulář odešle zprávu na každý klíč v seznamu.
+// Každý klíč odejde jako samostatný e‑mail, příjemci o sobě nevědí. 1. klíč: Mirkův e‑mail. Druhý klíč pro info@skoleniarevize.cz doplnit, až ho Robert vytvoří na web3forms.com.
+export const WEB3_KEYS = ['a6655ebc-4e0a-4e82-a96c-0a6bb2c7967d'];
 
 export const firma = {
   nazev: 'REVIZE KUBÍČEK s.r.o.',
