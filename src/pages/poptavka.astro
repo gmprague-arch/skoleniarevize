@@ -177,6 +177,7 @@ const volby = [
     root.classList.toggle('is-step1', n === 1);
     if (scroll) document.querySelector('.pq-hero')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (n === 4) renderSum();
+    try { (window as any).posthog?.capture?.(n === 5 ? 'poptavka_odeslana' : 'poptavka_krok', { krok: n, volba }); } catch {} // PostHog: kde lidé v poptávce končí
   };
   const filtr = (f: string) => {
     root.querySelectorAll<HTMLButtonElement>('[data-filtr]').forEach((b) => b.classList.toggle('is-on', b.dataset.filtr === f));

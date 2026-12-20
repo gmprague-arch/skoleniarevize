@@ -1,8 +1,8 @@
 ---
-// Malá lišta cookies. Google Analytics (GA4) se načte jen po souhlasu a jen když je vyplněné GA_ID.
-import { GA_ID } from '../data/site';
+// Malá lišta cookies. Google Analytics (GA4) a PostHog se načtou jen po souhlasu a jen když je vyplněné GA_ID / POSTHOG_KEY.
+import { GA_ID, POSTHOG_KEY } from '../data/site';
 ---
-<div class="ck" data-ck data-ga={GA_ID} role="dialog" aria-label="Souhlas s cookies" hidden>
+<div class="ck" data-ck data-ga={GA_ID} data-ph={POSTHOG_KEY} role="dialog" aria-label="Souhlas s cookies" hidden>
   <p>Používáme analytické cookies pro měření návštěvnosti. <a href="/ochrana-osobnich-udaju#cookies">Více</a></p>
   <div class="ck__btns">
     <button type="button" class="ck__no" data-ck-no>Odmítnout</button>
@@ -12,8 +12,15 @@ import { GA_ID } from '../data/site';
 <script is:inline>
   (function () {
     var bar = document.querySelector('[data-ck]'); if (!bar) return;
-    var KEY = 'cookie-souhlas-v1', ga = bar.getAttribute('data-ga');
-    function load() {
+    var KEY = 'cookie-souhlas-v1', ga = bar.getAttribute('data-ga'), ph = bar.getAttribute('data-ph');
+    function load() { loadPh(); loadGa(); }
+    function loadPh() {
+      if (!ph || window.__phLoaded || location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return; window.__phLoaded = true;
+      var s = document.createElement('script'); s.async = true; s.src = 'https://eu-assets.i.posthog.com/static/array.js';
+      s.onload = function () { if (window.posthog) window.posthog.init(ph, { api_host: 'https://eu.i.posthog.com', person_profiles: 'identified_only', session_recording: { maskAllInputs: true } }); };
+      document.head.appendChild(s);
+    }
+    function loadGa() {
       if (!ga || window.__gaLoaded) return; window.__gaLoaded = true;
       var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga; document.head.appendChild(s);
       window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
